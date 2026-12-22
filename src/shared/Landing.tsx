@@ -3,7 +3,7 @@ import { useApp } from '../app/context'
 import { restaurant } from '../lib/data'
 import { whatsappUrl } from '../lib/order'
 import { Brand, brandIcons } from './brand'
-import { CutleryIcon, PinIcon } from './icons'
+import { CutleryIcon, ForwardIcon, PinIcon } from './icons'
 
 interface Circle {
   id: string
@@ -58,11 +58,14 @@ export function Landing() {
       </nav>
 
       <a className="map-link" href={restaurant.mapsUrl} target="_blank" rel="noreferrer">
-        <PinIcon />
-        <span>
+        <span className="map-pin">
+          <PinIcon />
+        </span>
+        <span className="map-text">
           {t('location')}
           <small>{restaurant.area[lang]}</small>
         </span>
+        <ForwardIcon />
       </a>
     </main>
   )

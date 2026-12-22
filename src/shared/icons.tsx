@@ -73,6 +73,13 @@ export const TrashIcon = () => (
   </Line>
 )
 
+/** "This goes somewhere": points toward the reading end, mirrored by CSS in right-to-left pages. */
+export const ForwardIcon = () => (
+  <Line className="flip-rtl">
+    <path d="M9 5l7 7-7 7" />
+  </Line>
+)
+
 /** Points back toward the reading start: mirrored by CSS in right-to-left pages. */
 export const BackIcon = () => (
   <Line className="flip-rtl">

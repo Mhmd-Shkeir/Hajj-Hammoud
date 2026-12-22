@@ -305,21 +305,52 @@ button:disabled {
   margin-block: auto;
 }
 
+/* The location is a button: its own card, a large pin and an arrow. */
 .map-link {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 56px;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 2px solid var(--primary);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 6px 18px rgb(30 20 20 / 0.12);
   color: var(--primary);
-  font-weight: 600;
+  font-size: 1.0625rem;
+  font-weight: 700;
   text-decoration: none;
+  transition: transform 160ms ease-out;
 }
 
-.map-link small {
+.map-pin {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.map-pin svg {
+  width: 34px;
+  height: 34px;
+}
+
+.map-text {
+  flex: 1;
+}
+
+.map-text small {
   display: block;
   color: var(--muted);
+  font-size: 0.875rem;
   font-weight: 400;
+}
+
+.map-link:active {
+  transform: scale(0.98);
 }
 
 /* Menu page */
