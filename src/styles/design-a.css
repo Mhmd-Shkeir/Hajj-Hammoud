@@ -1,0 +1,65 @@
+/* Calm green: soft white, quiet corners, a short green rule under the name. */
+
+[data-design='a'] .landing-head {
+  align-items: flex-start;
+  text-align: start;
+}
+
+[data-design='a'] .landing-head p::before {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin: 8px 0 12px;
+  background: var(--primary);
+}
+
+/* Just a plus, large and green, with no circle behind it. The tap area stays 44px. */
+[data-design='a'] .add {
+  background: transparent;
+  color: var(--primary);
+}
+
+[data-design='a'] .add svg {
+  width: 30px;
+  height: 30px;
+  stroke-width: 2.4;
+}
+
+[data-design='a'] .menu-head-inner {
+  padding-block: 16px 20px;
+}
+
+[data-design='a'] .menu-head h1 {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+[data-design='a'] .menu-head p {
+  color: var(--muted);
+}
+
+[data-design='a'] .menu-head .lang-toggle {
+  border: 0;
+  background: transparent;
+}
+
+[data-design='a'] .menu-section h2 {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* The dish on a round plate, its details on a card with a green edge. */
+[data-design='a'] .item-photo {
+  align-self: center;
+  width: min(68vw, 260px);
+  margin: 16px 0 8px;
+  aspect-ratio: 1;
+  border: 14px solid var(--surface);
+  border-radius: 50%;
+  box-shadow: 0 16px 36px rgb(20 40 24 / 0.18);
+}
+
+[data-design='a'] .item-card {
+  border-inline-start: 8px solid var(--primary);
+}

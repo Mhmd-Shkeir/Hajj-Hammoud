@@ -1,0 +1,116 @@
+import { expect, test, type Page } from '@playwright/test'
+
+/** The message inside the "send on WhatsApp" link, as the restaurant would receive it. */
+async function orderMessage(page: Page) {
+  const href = await page.locator('a.send').getAttribute('href')
+  return new URL(href!).searchParams.get('text')!.replace(/[\u200E\u200F]/g, '')
+}
+
+async function addFromSheet(page: Page, itemId: string, note: string) {
+  await page.locator(`[data-item="${itemId}"] button`).first().click()
+  const sheet = page.locator('dialog.item-sheet')
+  await sheet.locator('textarea').fill(note)
+  await sheet.locator('button[type="submit"]').click()
+  await expect(sheet).toBeHidden()
+}
+
+for (const design of ['a', 'b']) {
+  test.describe(`design ${design}`, () => {
+    test('landing page has the four circles', async ({ page }) => {
+      await page.goto(`/#${design}`)
+      const circles = page.locator('.circles a')
+      await expect(circles).toHaveCount(4)
+      await expect(circles.nth(0)).toHaveAttribute('href', `#${design}-menu`)
+      await expect(circles.nth(1)).toHaveAttribute('href', /^https:\/\/wa\.me\/96179081951$/)
+      await circles.nth(0).click()
+      await expect(page.locator(`[data-item="classic-burger"]`)).toBeVisible()
+    })
+
+    test('Arabic first, English in one click, and it is remembered', async ({ page }) => {
+      await page.goto(`/#${design}-menu`)
+      const html = page.locator('html')
+      await expect(html).toHaveAttribute('dir', 'rtl')
+      await page.locator('.lang-toggle').click()
+      await expect(html).toHaveAttribute('dir', 'ltr')
+      await expect(page.getByRole('heading', { name: 'Classic Burger' })).toBeVisible()
+      await page.reload()
+      await expect(html).toHaveAttribute('lang', 'en')
+    })
+
+    test('notes keep items separate, and the order reads correctly', async ({ page }) => {
+      await page.goto(`/#${design}-menu`)
+      await addFromSheet(page, 'classic-burger', 'بدون بصل')
+      await addFromSheet(page, 'classic-burger', 'بدون كاتشب')
+      await addFromSheet(page, 'classic-burger', 'بدون بصل')
+
+      await page.reload()
+      await page.locator('.cart-bar').click()
+      await expect(page.locator('.cart-lines li')).toHaveCount(2)
+      await expect(page.locator('.cart-sheet .total-row strong')).toContainText('15.00')
+
+      // "Different note for one of these" turns 2 of a kind into 1 + 1.
+      await page.locator('.cart-lines li').first().locator('button.split').click()
+      await expect(page.locator('.cart-lines li')).toHaveCount(3)
+
+      // A line without a note offers to add one; the last piece of a line shows a bin instead of minus.
+      const bare = page.locator('.cart-lines li').filter({ has: page.getByRole('button', { name: 'أضف ملاحظة' }) })
+      await expect(bare).toHaveCount(1)
+      await expect(bare.getByRole('button', { name: 'حذف' })).toBeVisible()
+
+      await page.locator('.cart-next').click()
+      await page.locator('a.send').click()
+      await expect(page.locator('em[role="alert"]')).toBeVisible()
+
+      await page.locator('.checkout input[type="text"]').fill('أحمد')
+      const message = await orderMessage(page)
+      expect(message).toContain('الاسم: أحمد')
+      expect(message).toContain('نوع الطلب: استلام من المطعم')
+      expect(message).toContain('1. كلاسيك برغر | Classic Burger')
+      expect(message).toContain('ملاحظات: بدون بصل')
+      expect(message).toContain('ملاحظات: بدون كاتشب')
+      expect(message).toContain('المجموع: $15.00')
+      expect(message).toContain('طريقة الدفع: نقداً عند الاستلام')
+      expect(message).not.toContain('العنوان')
+    })
+
+    test('delivery asks for an address, adds the location and shows Whish', async ({ page, context }) => {
+      await context.grantPermissions(['geolocation', 'clipboard-read', 'clipboard-write'])
+      await context.setGeolocation({ latitude: 33.833, longitude: 35.544 })
+      await page.goto(`/#${design}-menu`)
+      await page.locator('[data-item="shawarma"] button.add').click()
+      await page.locator('.cart-bar').click()
+      await page.locator('.cart-next').click()
+
+      await page.locator('.checkout input[type="text"]').fill('أحمد')
+      await page.getByText('توصيل', { exact: true }).click()
+      await page.locator('a.send').click()
+      await expect(page.locator('em[role="alert"]')).toHaveText('اكتب العنوان للتوصيل')
+
+      await page.locator('.checkout textarea').fill('بعبدا، الشارع العام')
+      await page.locator('.location button').click()
+      await expect(page.locator('.location a')).toHaveAttribute('href', /q=33\.833000,35\.544000/)
+
+      await page.getByText('Whish Money', { exact: true }).click()
+      await page.locator('.whish button').click()
+      expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('79081951')
+
+      const message = await orderMessage(page)
+      expect(message).toContain('نوع الطلب: توصيل')
+      expect(message).toContain('طريقة الدفع: Whish Money')
+      expect(message).toContain('الدفع: بانتظار التأكيد')
+      expect(message).toContain('العنوان: بعبدا، الشارع العام')
+      expect(message).toContain('الموقع: https://www.google.com/maps?q=33.833000,35.544000')
+      expect(message).toContain('رسوم التوصيل: يحددها المطعم')
+    })
+
+    test('a refused location still lets the customer type an address', async ({ page }) => {
+      await page.goto(`/#${design}-menu`)
+      await page.locator('[data-item="fries"] button.add').click()
+      await page.locator('.cart-bar').click()
+      await page.locator('.cart-next').click()
+      await page.getByText('توصيل', { exact: true }).click()
+      await page.locator('.location button').click()
+      await expect(page.locator('.location em')).toBeVisible()
+    })
+  })
+}

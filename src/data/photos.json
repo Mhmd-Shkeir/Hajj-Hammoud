@@ -1,0 +1,14 @@
+{
+  "classic-burger": { "src": "images/classic-burger.webp" },
+  "crispy-chicken": { "src": "images/crispy-chicken.webp" },
+  "double-burger": { "src": "images/double-burger.webp" },
+  "shawarma": { "src": "images/shawarma.webp" },
+  "beef-shawarma": { "src": "images/beef-shawarma.webp" },
+  "falafel": { "src": "images/falafel.webp" },
+  "tawouk": { "src": "images/tawouk.webp" },
+  "hummus": { "src": "images/hummus.webp" },
+  "fries": { "src": "images/fries.webp" },
+  "lemonade": { "src": "images/lemonade.webp" },
+  "soft-drink": { "src": "images/soft-drink.webp" },
+  "fattoush": { "src": "images/fattoush.webp" }
+}

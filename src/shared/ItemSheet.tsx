@@ -1,0 +1,72 @@
+import { useState } from 'react'
+import { useApp } from '../app/context'
+import { formatPrice, type Item } from '../lib/data'
+import { Photo } from './Photo'
+import { Sheet } from './Sheet'
+import { Stepper } from './Stepper'
+
+interface ItemSheetProps {
+  item: Item | null
+  onClose: () => void
+  onAdded: () => void
+}
+
+export function ItemSheet({ item, onClose, onAdded }: ItemSheetProps) {
+  const { lang } = useApp()
+  return (
+    <Sheet open={item !== null} onClose={onClose} label={item?.name[lang] ?? ''} className="item-sheet">
+      {/* Keyed so quantity and note start fresh for every item. */}
+      {item && <ItemDetail key={item.id} item={item} onClose={onClose} onAdded={onAdded} />}
+    </Sheet>
+  )
+}
+
+function ItemDetail({ item, onClose, onAdded }: { item: Item; onClose: () => void; onAdded: () => void }) {
+  const { lang, t, dispatch } = useApp()
+  const [qty, setQty] = useState(1)
+  const [note, setNote] = useState('')
+
+  return (
+    <form
+      className="item-detail"
+      onSubmit={(event) => {
+        event.preventDefault()
+        dispatch({ type: 'add', itemId: item.id, qty, note })
+        onClose()
+        onAdded()
+      }}
+    >
+      <Photo id={item.image} alt={item.name[lang]} eager className="item-photo" />
+
+      <div className="item-card">
+        <div className="item-heading">
+          <h2>{item.name[lang]}</h2>
+          <strong className="price">{formatPrice(item.price)}</strong>
+        </div>
+        <p>{item.description[lang]}</p>
+        <p className="ingredients">
+          <b>{t('ingredients')}:</b> {item.ingredients[lang]}
+        </p>
+      </div>
+
+      <label className="field">
+        <span>{t('note')}</span>
+        <textarea
+          rows={2}
+          maxLength={200}
+          value={note}
+          placeholder={t('notePlaceholder')}
+          onChange={(event) => setNote(event.target.value)}
+        />
+      </label>
+
+      <div className="item-actions">
+        <Stepper value={qty} onChange={setQty} min={1} label={item.name[lang]} />
+        <button type="submit" className="button-primary">
+          <span>{t('addToCart')}</span>
+          <span>{formatPrice(item.price * qty)}</span>
+        </button>
+      </div>
+    </form>
+  )
+}

@@ -1,0 +1,27 @@
+/* Red and black: the logo sits on a black top bar, red actions, gold details. */
+
+[data-design='b'] .menu-head {
+  margin-bottom: 16px;
+  border-bottom: 3px solid var(--primary);
+  background: #000;
+  color: #fff;
+}
+
+.head-logo {
+  flex: none;
+  width: 76px;
+}
+
+[data-design='b'] .menu-head p {
+  color: var(--accent);
+}
+
+[data-design='b'] .menu-head .lang-toggle {
+  border-color: #4a4440;
+  background: transparent;
+  color: #fff;
+}
+
+[data-design='b'] .menu-head :focus-visible {
+  outline-color: var(--accent);
+}
