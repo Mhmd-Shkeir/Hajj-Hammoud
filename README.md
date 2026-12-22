@@ -39,8 +39,9 @@ order. After a change, build and publish again.
 
 ## Put it online
 
-The site is served by GitHub Pages from the `gh-pages` branch:
-https://mhmd-shkeir.github.io/Hajj-Hammoud/
+The site is served by GitHub Pages at https://hajj-hamoud.github.io (built files only, in the
+`hajj-hamoud` organization). The source stays in this repository, whose `gh-pages` branch also
+serves a copy at https://mhmd-shkeir.github.io/Hajj-Hammoud/
 
 ```powershell
 npm run deploy

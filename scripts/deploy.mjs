@@ -1,4 +1,8 @@
-// Puts the built site online on GitHub Pages: it pushes the contents of dist/ to the gh-pages branch.
+// Puts the built site online on GitHub Pages, in both places it is served from:
+//   https://hajj-hamoud.github.io                  (remote "site", the address to give customers)
+//   https://mhmd-shkeir.github.io/Hajj-Hammoud/    (remote "origin", gh-pages branch)
+// Add the first remote once after cloning:
+//   git remote add site https://github.com/hajj-hamoud/hajj-hamoud.github.io.git
 // Usage:  npm run deploy
 import { execFileSync } from 'node:child_process'
 import { existsSync, rmSync, writeFileSync } from 'node:fs'
@@ -17,6 +21,7 @@ const git = (...args) =>
 git('--work-tree=dist', 'add', '--all', '--force')
 const tree = git('write-tree')
 const commit = git('commit-tree', tree, '-m', 'Publish the site')
+git('push', '--force', 'site', `${commit}:refs/heads/main`)
 git('push', '--force', 'origin', `${commit}:refs/heads/gh-pages`)
 rmSync(index, { force: true })
-console.log('Pushed to gh-pages. GitHub takes a minute or two to update the page.')
+console.log('Published. GitHub takes a minute or two to update both pages.')
