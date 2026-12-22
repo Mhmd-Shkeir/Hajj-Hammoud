@@ -15,8 +15,6 @@ export function CartSheet({ open, onClose }: { open: boolean; onClose: () => voi
   const { lang, t, lines, dispatch } = useApp()
   const [step, setStep] = useState<'cart' | 'checkout'>('cart')
   const [order, setOrder] = useState<OrderDetails>(emptyOrder)
-  // Note fields stay closed until asked for, so the cart stays short.
-  const [noting, setNoting] = useState<string[]>([])
   const empty = lines.length === 0
   const checkout = step === 'checkout' && !empty
   const title = checkout ? t('checkout') : t('cart')
@@ -51,7 +49,6 @@ export function CartSheet({ open, onClose }: { open: boolean; onClose: () => voi
           <ul className="cart-lines">
             {lines.map((line) => {
               const item = findItem(line.itemId)!
-              const noteOpen = line.note !== '' || noting.includes(line.key)
               return (
                 <li key={line.key}>
                   <Photo id={item.image} alt="" small />
@@ -67,39 +64,25 @@ export function CartSheet({ open, onClose }: { open: boolean; onClose: () => voi
                       onChange={(qty) => dispatch({ type: 'qty', key: line.key, qty })}
                     />
                   </div>
-                  {noteOpen && (
-                    <label className="field cart-note">
-                      <span className="visually-hidden">{t('note')}</span>
-                      <input
-                        type="text"
-                        maxLength={200}
-                        autoFocus={noting.includes(line.key)}
-                        value={line.note}
-                        placeholder={t('notePlaceholder')}
-                        onChange={(event) => {
-                          // Stays open while being typed in, even when emptied.
-                          if (!noting.includes(line.key)) setNoting([...noting, line.key])
-                          dispatch({ type: 'note', key: line.key, note: event.target.value })
-                        }}
-                      />
-                    </label>
-                  )}
-                  {(!noteOpen || line.qty > 1) && (
+                  <label className="field cart-note">
+                    <span>{t('note')}</span>
+                    <input
+                      type="text"
+                      maxLength={200}
+                      value={line.note}
+                      placeholder={t('notePlaceholder')}
+                      onChange={(event) => dispatch({ type: 'note', key: line.key, note: event.target.value })}
+                    />
+                  </label>
+                  {line.qty > 1 && (
                     <div className="cart-extra">
-                      {!noteOpen && (
-                        <button type="button" className="button-text" onClick={() => setNoting([...noting, line.key])}>
-                          {t('addNote')}
-                        </button>
-                      )}
-                      {line.qty > 1 && (
-                        <button
-                          type="button"
-                          className="button-text split"
-                          onClick={() => dispatch({ type: 'split', key: line.key })}
-                        >
-                          {t('splitOne')}
-                        </button>
-                      )}
+                      <button
+                        type="button"
+                        className="button-text split"
+                        onClick={() => dispatch({ type: 'split', key: line.key })}
+                      >
+                        {t('splitOne')}
+                      </button>
                     </div>
                   )}
                 </li>

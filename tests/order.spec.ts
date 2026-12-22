@@ -52,10 +52,11 @@ for (const design of ['a', 'b']) {
       await page.locator('.cart-lines li').first().locator('button.split').click()
       await expect(page.locator('.cart-lines li')).toHaveCount(3)
 
-      // A line without a note offers to add one; the last piece of a line shows a bin instead of minus.
-      const bare = page.locator('.cart-lines li').filter({ has: page.getByRole('button', { name: 'أضف ملاحظة' }) })
-      await expect(bare).toHaveCount(1)
-      await expect(bare.getByRole('button', { name: 'حذف' })).toBeVisible()
+      // Every line shows its note box with an example; the last piece of a line shows a bin instead of minus.
+      const notes = page.locator('.cart-lines .cart-note input')
+      await expect(notes).toHaveCount(3)
+      await expect(notes.first()).toHaveAttribute('placeholder', /بدون بصل/)
+      await expect(page.locator('.cart-lines li').first().getByRole('button', { name: 'حذف' })).toBeVisible()
 
       await page.locator('.cart-next').click()
       await page.locator('a.send').click()
