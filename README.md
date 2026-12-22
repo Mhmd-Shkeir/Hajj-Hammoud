@@ -37,6 +37,15 @@ opens WhatsApp and asks which chat to send to, which is handy for showing the sa
 the restaurant's number there (country code first, digits only) before anyone places a real
 order. After a change, build and publish again.
 
+## Put it online
+
+The site is served by GitHub Pages from the `gh-pages` branch:
+https://mhmd-shkeir.github.io/Hajj-Hammoud/
+
+```powershell
+npm run deploy
+```
+
 ## Photos
 
 Put each original photo (JPG, PNG or WebP, portrait 4:5) in `photos-original/`, then list
