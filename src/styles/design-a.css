@@ -64,13 +64,13 @@
   border-inline-start: 8px solid var(--primary);
 }
 
-/* The first page serves the dish on the same round plate as the dish page. */
-[data-design='a'] .landing-photo .photo {
-  inset: 0;
+/* On the first page the logo sits on the same round plate as the dish page. */
+[data-design='a'] .landing-logo .logo-img {
   width: auto;
   height: 100%;
   max-height: 260px;
   margin: auto;
+  padding: 10px;
   aspect-ratio: 1;
   border: 10px solid var(--surface);
   border-radius: 50%;

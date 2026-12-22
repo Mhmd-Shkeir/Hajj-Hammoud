@@ -300,20 +300,23 @@ button:disabled {
   }
 }
 
-/* One picture of the grill. On short screens there is no room for it, and the buttons come first. */
-.landing-photo {
+/* The restaurant's logo. On short screens there is no room for it, and the buttons come first. */
+.landing-logo {
   position: relative;
   flex: 1 1 0;
   min-height: 90px;
 }
 
-.landing-photo .photo {
+/* The logo is drawn on black, so its box is black too. */
+.landing-logo .logo-img {
   position: absolute;
   inset: 0;
+  height: 100%;
+  object-fit: contain;
 }
 
 @media (max-height: 689px) {
-  .landing-photo {
+  .landing-logo {
     display: none;
   }
 

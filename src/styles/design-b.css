@@ -26,11 +26,10 @@
   outline-color: var(--accent);
 }
 
-/* The first page is a poster: the name on the black bar, the grill right under it. */
+/* The first page is a poster: the name and the logo on one black block, closed by the red rule. */
 [data-design='b'] .landing-head {
   margin: 0 -20px;
-  padding: 14px 20px 18px;
-  border-bottom: 3px solid var(--primary);
+  padding: 14px 20px 8px;
   background: #000;
 }
 
@@ -42,6 +41,20 @@
   color: var(--accent);
 }
 
-[data-design='b'] .landing-photo {
-  margin: -20px -20px 0;
+[data-design='b'] .landing-logo {
+  margin: -16px -20px 0;
+  border-bottom: 3px solid var(--primary);
+  background: #000;
+}
+
+[data-design='b'] .landing-logo .logo-img {
+  border-radius: 0;
+}
+
+/* Without room for the logo, the red rule stays under the name. */
+@media (max-height: 689px) {
+  [data-design='b'] .landing-head {
+    padding-bottom: 18px;
+    border-bottom: 3px solid var(--primary);
+  }
 }

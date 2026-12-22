@@ -9,7 +9,7 @@ for (const design of ['a', 'b']) {
     await expect(circles.nth(3)).toHaveAttribute('href', 'https://www.facebook.com/share/1PGqkafQkH/')
     await expect(page.locator('.map-link')).toHaveAttribute('href', /RGQ8%2BV27/)
     await expect(page.getByRole('heading', { level: 1, name: 'الحج حمود' })).toBeVisible()
-    await expect(page.locator('.logo-img')).toHaveCount(0)
+    await expect(page.locator('.landing .logo-img')).toHaveCount(1)
   })
 
   test(`design ${design}: footer has the language switch and the social links`, async ({ page }) => {
