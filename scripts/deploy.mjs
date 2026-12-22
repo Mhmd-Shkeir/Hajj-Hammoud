@@ -19,6 +19,20 @@ const git = (...args) =>
   execFileSync('git', args, { env: { ...process.env, GIT_INDEX_FILE: index }, encoding: 'utf8' }).trim()
 
 git('--work-tree=dist', 'add', '--all', '--force')
+
+// Keep the files of earlier publishes. Browsers reuse the old page for about ten minutes, and it
+// would come up blank if the script and styles it names were gone.
+git('fetch', '--quiet', 'site', 'main')
+const current = new Set(git('ls-files').split('\n'))
+for (const earlier of ['site/main', ...process.argv.slice(2)]) {
+  for (const line of git('ls-tree', '-r', earlier, 'assets').split('\n').filter(Boolean)) {
+    const [info, name] = line.split('\t')
+    if (current.has(name)) continue
+    const [mode, , sha] = info.split(' ')
+    git('update-index', '--add', '--cacheinfo', `${mode},${sha},${name}`)
+    current.add(name)
+  }
+}
 const tree = git('write-tree')
 const commit = git('commit-tree', tree, '-m', 'Publish the site')
 git('push', '--force', 'site', `${commit}:refs/heads/main`)
