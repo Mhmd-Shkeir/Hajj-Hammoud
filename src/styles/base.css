@@ -221,11 +221,11 @@ button:disabled {
 .landing {
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 16px;
   max-width: 440px;
   min-height: 100dvh;
   margin: 0 auto;
-  padding: 16px 20px 32px;
+  padding: 16px 20px 20px;
 }
 
 .landing-top {
@@ -256,14 +256,14 @@ button:disabled {
 .circles {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 24px 16px;
+  gap: 12px;
 }
 
 .circle {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
   font-weight: 500;
   text-decoration: none;
 }
@@ -271,8 +271,8 @@ button:disabled {
 .circle-face {
   display: grid;
   place-items: center;
-  width: 104px;
-  height: 104px;
+  width: 84px;
+  height: 84px;
   border: 1px solid var(--line);
   border-radius: 50%;
   background: var(--surface);
@@ -300,9 +300,26 @@ button:disabled {
   }
 }
 
-/* The circles sit in the middle of the space between the name and the map link. */
-.landing nav {
-  margin-block: auto;
+/* One picture of the grill. On short screens there is no room for it, and the buttons come first. */
+.landing-photo {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 90px;
+}
+
+.landing-photo .photo {
+  position: absolute;
+  inset: 0;
+}
+
+@media (max-height: 689px) {
+  .landing-photo {
+    display: none;
+  }
+
+  .landing nav {
+    margin-block: auto;
+  }
 }
 
 /* The location is a button: its own card, a large pin and an arrow. */
@@ -1133,4 +1150,28 @@ em[role='alert'] {
     scroll-behavior: auto !important;
     transition: none !important;
   }
+}
+
+/* A dish left alone on its row takes the whole row. */
+@media (max-width: 639px) {
+  .grid > .card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .grid > .card:last-child:nth-child(odd) .photo {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* The quantity and the add button stay in reach on short phones. */
+.item-sheet .sheet-body {
+  padding-bottom: 0;
+}
+
+.item-actions {
+  position: sticky;
+  bottom: 0;
+  margin: 0 -16px;
+  padding: 10px 16px calc(16px + env(safe-area-inset-bottom));
+  background: var(--bg);
 }

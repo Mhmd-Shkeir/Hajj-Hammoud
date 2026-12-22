@@ -4,6 +4,7 @@ import { restaurant } from '../lib/data'
 import { whatsappUrl } from '../lib/order'
 import { Brand, brandIcons } from './brand'
 import { CutleryIcon, ForwardIcon, PinIcon } from './icons'
+import { Photo } from './Photo'
 
 interface Circle {
   id: string
@@ -39,6 +40,11 @@ export function Landing() {
         <h1>{restaurant.name[lang]}</h1>
         <p>{restaurant.tagline[lang]}</p>
       </header>
+
+      {/* Takes whatever height is left over, so it never pushes the buttons off the screen. */}
+      <div className="landing-photo" aria-hidden="true">
+        <Photo id="tawouk" alt="" eager />
+      </div>
 
       <nav>
         <ul className="circles">

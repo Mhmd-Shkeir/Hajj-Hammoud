@@ -63,3 +63,16 @@
 [data-design='a'] .item-card {
   border-inline-start: 8px solid var(--primary);
 }
+
+/* The first page serves the dish on the same round plate as the dish page. */
+[data-design='a'] .landing-photo .photo {
+  inset: 0;
+  width: auto;
+  height: 100%;
+  max-height: 260px;
+  margin: auto;
+  aspect-ratio: 1;
+  border: 10px solid var(--surface);
+  border-radius: 50%;
+  box-shadow: 0 16px 36px rgb(20 40 24 / 0.18);
+}
