@@ -1,0 +1,30 @@
+[
+  {
+    "id": "burgers",
+    "name": {
+      "ar": "برغر",
+      "en": "Burgers"
+    }
+  },
+  {
+    "id": "sandwiches",
+    "name": {
+      "ar": "ساندويش",
+      "en": "Sandwiches"
+    }
+  },
+  {
+    "id": "meals",
+    "name": {
+      "ar": "وجبات",
+      "en": "Meals"
+    }
+  },
+  {
+    "id": "drinks",
+    "name": {
+      "ar": "مشروبات",
+      "en": "Drinks"
+    }
+  }
+]

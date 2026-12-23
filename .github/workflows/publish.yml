@@ -1,0 +1,41 @@
+# Publishes https://hajj-hamoud.github.io after every change to main, including saves from the admin form.
+# Needs the secret SITE_DEPLOY_KEY: the private half of a deploy key with write access on
+# hajj-hamoud/hajj-hamoud.github.io.
+name: Publish the site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: publish
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run photos
+      - run: npm run build
+      - name: Publish
+        env:
+          KEY: ${{ secrets.SITE_DEPLOY_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then echo "::error::The SITE_DEPLOY_KEY secret is not set"; exit 1; fi
+          mkdir -p ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts
+          git config user.name "Publisher"
+          git config user.email "publisher@users.noreply.github.com"
+          git remote add site git@github.com:hajj-hamoud/hajj-hamoud.github.io.git
+          node scripts/deploy.mjs

@@ -1,4 +1,6 @@
-import menuJson from '../data/menu.json'
+import categoriesJson from '../data/categories.json'
+import itemsJson from '../data/items.json'
+import offersJson from '../data/offers.json'
 import restaurantJson from '../data/restaurant.json'
 import stringsJson from '../data/strings.json'
 
@@ -41,14 +43,47 @@ export interface Restaurant {
   deliveryFee: number | null
 }
 
-export const restaurant: Restaurant = restaurantJson
-export const categories: Category[] = menuJson.categories
-export const items: Item[] = menuJson.items
-export const offers: Offer[] = menuJson.offers
-export const strings: Record<Lang, Record<StringKey, string>> = stringsJson
+// These files are edited through the admin form (.pages.yml), so nothing in them is taken for
+// granted: an empty box must never leave customers with a blank page.
+const text = (value?: Partial<Localized>): Localized => ({
+  ar: value?.ar ?? value?.en ?? '',
+  en: value?.en ?? value?.ar ?? '',
+})
+
+export const restaurant: Restaurant = {
+  ...restaurantJson,
+  deliveryFee: (restaurantJson as Partial<Restaurant>).deliveryFee ?? null,
+}
+
+export const categories: Category[] = (categoriesJson as Partial<Category>[]).map((category) => ({
+  id: category.id || text(category.name).en,
+  name: text(category.name),
+}))
+
+export const items: Item[] = (itemsJson as Partial<Item>[]).map((item) => ({
+  id: item.id || text(item.name).en,
+  category: item.category ?? '',
+  price: Number(item.price) || 0,
+  image: item.image ?? '',
+  name: text(item.name),
+  description: text(item.description),
+  ingredients: text(item.ingredients),
+}))
 
 const itemsById = new Map(items.map((item) => [item.id, item]))
 export const findItem = (id: string) => itemsById.get(id)
+
+// An offer for a dish that has since been removed is left out.
+export const offers: Offer[] = (offersJson as Partial<Offer>[])
+  .filter((offer) => itemsById.has(offer.itemId ?? ''))
+  .map((offer, index) => ({
+    id: offer.id || String(index),
+    itemId: offer.itemId!,
+    title: text(offer.title),
+    text: text(offer.text),
+  }))
+
+export const strings: Record<Lang, Record<StringKey, string>> = stringsJson
 
 /** Left-to-right marks keep "$5.00" from turning into "5.00$" inside Arabic text. */
 export const formatPrice = (value: number) => `\u200E${restaurant.currency}${value.toFixed(2)}\u200E`

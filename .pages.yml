@@ -1,0 +1,127 @@
+# The admin form at https://app.pagescms.org. Each entry below is one screen there.
+media:
+  input: photos-original
+  output: photos-original
+  categories: [image]
+  extensions: [jpg, jpeg, png, webp]
+  rename: random
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: items
+    label: Dishes - الأطباق
+    type: file
+    path: src/data/items.json
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{fields.name.ar} - ${fields.price}"
+    fields:
+      - { name: id, label: ID (filled in automatically), type: uuid }
+      - name: name
+        label: Name
+        type: object
+        fields:
+          - { name: ar, label: Arabic - عربي, type: string, required: true }
+          - { name: en, label: English, type: string, required: true }
+      - { name: price, label: Price in dollars, type: number, required: true, options: { min: 0 } }
+      - name: category
+        label: Category
+        type: reference
+        required: true
+        options:
+          collection: categories
+          value: "{id}"
+          label: "{fields.name.ar}"
+      - { name: image, label: Photo, type: image, required: true }
+      - name: description
+        label: Short description
+        type: object
+        fields:
+          - { name: ar, label: Arabic - عربي, type: string, required: false }
+          - { name: en, label: English, type: string, required: false }
+      - name: ingredients
+        label: Ingredients
+        type: object
+        fields:
+          - { name: ar, label: Arabic - عربي, type: string, required: false }
+          - { name: en, label: English, type: string, required: false }
+
+  - name: offers
+    label: Offers - العروض
+    type: file
+    path: src/data/offers.json
+    list: true
+    fields:
+      - { name: id, label: ID (filled in automatically), type: uuid }
+      - name: itemId
+        label: Dish
+        type: reference
+        required: true
+        options:
+          collection: items
+          value: "{id}"
+          label: "{fields.name.ar}"
+      - name: title
+        label: Title
+        type: object
+        fields:
+          - { name: ar, label: Arabic - عربي, type: string, required: true }
+          - { name: en, label: English, type: string, required: true }
+      - name: text
+        label: Line under the title
+        type: object
+        fields:
+          - { name: ar, label: Arabic - عربي, type: string, required: true }
+          - { name: en, label: English, type: string, required: true }
+
+  - name: categories
+    label: Categories - الأقسام
+    type: file
+    path: src/data/categories.json
+    list: true
+    fields:
+      - { name: id, label: ID (filled in automatically), type: uuid }
+      - name: name
+        label: Name
+        type: object
+        fields:
+          - { name: ar, label: Arabic - عربي, type: string, required: true }
+          - { name: en, label: English, type: string, required: true }
+
+  - name: restaurant
+    label: Restaurant details - معلومات المطعم
+    type: file
+    path: src/data/restaurant.json
+    fields:
+      - name: name
+        label: Restaurant name
+        type: object
+        fields:
+          - { name: ar, label: Arabic - عربي, type: string, required: true }
+          - { name: en, label: English, type: string, required: true }
+      - name: tagline
+        label: Line under the name
+        type: object
+        fields:
+          - { name: ar, label: Arabic - عربي, type: string, required: true }
+          - { name: en, label: English, type: string, required: true }
+      - name: area
+        label: Area
+        type: object
+        fields:
+          - { name: ar, label: Arabic - عربي, type: string, required: true }
+          - { name: en, label: English, type: string, required: true }
+      - name: whatsappNumber
+        label: WhatsApp number that receives orders (digits with country code)
+        type: string
+        required: true
+        pattern: { regex: "^[0-9]{8,15}$", message: Digits only, for example 96179081951 }
+      - { name: whishNumber, label: Whish Money number, type: string, required: true }
+      - { name: instagramUrl, label: Instagram link, type: string, required: true, pattern: "^https://" }
+      - { name: facebookUrl, label: Facebook link, type: string, required: true, pattern: "^https://" }
+      - { name: mapsUrl, label: Google Maps link, type: string, required: true, pattern: "^https://" }
+      - { name: deliveryFee, label: Delivery fee in dollars (leave empty if it varies), type: number, options: { min: 0 } }

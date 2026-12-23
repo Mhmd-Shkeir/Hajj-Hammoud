@@ -24,6 +24,8 @@ export function Offers({ onOpen }: { onOpen: (item: Item) => void }) {
   const show = (index: number) =>
     slides()[index]?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' })
 
+  if (offers.length === 0) return null
+
   return (
     <section className="offers" aria-label={t('offers')}>
       <h2>{t('offers')}</h2>

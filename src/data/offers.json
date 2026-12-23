@@ -1,0 +1,38 @@
+[
+  {
+    "id": "offer-burger",
+    "itemId": "double-burger",
+    "title": {
+      "ar": "دبل تشيز برغر",
+      "en": "Double Cheeseburger"
+    },
+    "text": {
+      "ar": "لمحبّي اللحم والجبنة",
+      "en": "For beef and cheese lovers"
+    }
+  },
+  {
+    "id": "offer-tawouk",
+    "itemId": "tawouk-plate",
+    "title": {
+      "ar": "صحن طاووق",
+      "en": "Tawouk Plate"
+    },
+    "text": {
+      "ar": "وجبة كاملة من الفحم",
+      "en": "A full meal off the charcoal"
+    }
+  },
+  {
+    "id": "offer-lemonade",
+    "itemId": "lemonade",
+    "title": {
+      "ar": "ليموناضة بالنعنع",
+      "en": "Mint Lemonade"
+    },
+    "text": {
+      "ar": "باردة ومنعشة",
+      "en": "Cold and refreshing"
+    }
+  }
+]

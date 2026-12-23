@@ -36,6 +36,8 @@ for (const earlier of ['site/main', ...process.argv.slice(2)]) {
 const tree = git('write-tree')
 const commit = git('commit-tree', tree, '-m', 'Publish the site')
 git('push', '--force', 'site', `${commit}:refs/heads/main`)
-git('push', '--force', 'origin', `${commit}:refs/heads/gh-pages`)
+// GitHub does not rebuild a Pages branch pushed by its own workflow, so the old link is only
+// updated from a computer.
+if (!process.env.CI) git('push', '--force', 'origin', `${commit}:refs/heads/gh-pages`)
 rmSync(index, { force: true })
 console.log('Published. GitHub takes a minute or two to update both pages.')

@@ -1,8 +1,9 @@
 // Makes the two light copies the site uses from every photo in photos-original:
 // public/images/<name>.webp (640 px wide) and <name>-sm.webp (420 px, for grids and thumbnails).
-// Put new or replaced photos in photos-original, then run:  node scripts/make-photos.mjs
+// The admin form uploads into photos-original, and GitHub runs this before publishing.
+// To see newly uploaded photos on this computer, run:  npm run photos
 //
-// It encodes WebP with the Edge browser already on Windows, so nothing has to be installed.
+// It encodes WebP with a browser that is already installed (Edge here, Chrome on GitHub).
 import { chromium } from '@playwright/test'
 import { readdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
@@ -15,7 +16,7 @@ const sizes = [
 ]
 const types = { '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png' }
 
-const browser = await chromium.launch({ channel: 'msedge' })
+const browser = await chromium.launch({ channel: process.env.CI ? 'chrome' : 'msedge' })
 const page = await browser.newPage()
 
 for (const name of await readdir(from)) {

@@ -1,10 +1,8 @@
 import { useState } from 'react'
-import photos from '../data/photos.json'
 import { CutleryIcon } from './icons'
 
-const sources: Record<string, { src: string } | undefined> = photos
-
 interface PhotoProps {
+  /** The uploaded picture, e.g. "photos-original/falafel.jpg". The site shows its light copies. */
   id: string
   alt: string
   /** Set for pictures on the first screen; everything else loads as it is scrolled to. */
@@ -16,8 +14,8 @@ interface PhotoProps {
 
 export function Photo({ id, alt, eager = false, small = false, className = '' }: PhotoProps) {
   const [failed, setFailed] = useState(false)
-  const full = sources[id]?.src
-  const source = full && small ? full.replace(/\.webp$/, '-sm.webp') : full
+  const name = id.split('/').pop()?.replace(/\.[^.]*$/, '')
+  const source = name ? `images/${name}${small ? '-sm' : ''}.webp` : ''
 
   return (
     <span className={`photo ${className}`}>

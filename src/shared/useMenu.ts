@@ -23,7 +23,8 @@ export function useMenu() {
     setCategory,
     sections: categories
       .filter((entry) => category === 'all' || entry.id === category)
-      .map((entry) => ({ ...entry, items: items.filter((item) => item.category === entry.id) })),
+      .map((entry) => ({ ...entry, items: items.filter((item) => item.category === entry.id) }))
+      .filter((section) => section.items.length > 0),
     openItem,
     setOpenItem,
     cartOpen,
