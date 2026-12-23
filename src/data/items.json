@@ -1,13 +1,13 @@
 [
   {
     "id": "54435ffc-347e-43dd-8eee-c704a18cd508",
-    "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
-    "price": 5,
-    "image": "photos-original/classic-burger.webp",
     "name": {
       "ar": "كلاسيك برغر",
       "en": "Classic Burger"
     },
+    "price": 5,
+    "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
+    "image": "photos-original/classic-burger.webp",
     "description": {
       "ar": "برغر لحم مشوي على الطلب",
       "en": "Beef patty grilled to order"
@@ -19,13 +19,13 @@
   },
   {
     "id": "d0d20441-47c4-4454-8674-6d239df265d1",
-    "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
-    "price": 4.5,
-    "image": "photos-original/crispy-chicken.webp",
     "name": {
       "ar": "كرسبي تشيكن",
       "en": "Crispy Chicken"
     },
+    "price": 4.5,
+    "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
+    "image": "photos-original/crispy-chicken.webp",
     "description": {
       "ar": "صدر دجاج مقرمش",
       "en": "Crunchy fried chicken breast"
@@ -37,13 +37,13 @@
   },
   {
     "id": "4383987a-0d58-48bb-905b-163fa5b3658e",
-    "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
-    "price": 7,
-    "image": "photos-original/double-burger.webp",
     "name": {
       "ar": "دبل تشيز برغر",
       "en": "Double Cheeseburger"
     },
+    "price": 7,
+    "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
+    "image": "photos-original/double-burger.webp",
     "description": {
       "ar": "قطعتين لحم وجبنة دوبل",
       "en": "Two patties with double cheese"
@@ -55,13 +55,13 @@
   },
   {
     "id": "047b57d0-dd69-4a4e-bbdf-fec1a76c90a1",
-    "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
-    "price": 3.5,
-    "image": "photos-original/shawarma.webp",
     "name": {
       "ar": "شاورما دجاج",
       "en": "Chicken Shawarma"
     },
+    "price": 3.5,
+    "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
+    "image": "photos-original/shawarma.webp",
     "description": {
       "ar": "بخبز عربي محمّص",
       "en": "In toasted Arabic bread"
@@ -73,13 +73,13 @@
   },
   {
     "id": "097c8b8d-0a66-4cf7-bd7c-3f9c6b315633",
-    "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
-    "price": 4,
-    "image": "photos-original/beef-shawarma.webp",
     "name": {
       "ar": "شاورما لحمة",
       "en": "Beef Shawarma"
     },
+    "price": 4,
+    "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
+    "image": "photos-original/beef-shawarma.webp",
     "description": {
       "ar": "لحمة متبّلة مع طرطور",
       "en": "Marinated beef with tahini"
@@ -91,13 +91,13 @@
   },
   {
     "id": "fd627444-971b-4a84-a9f7-086291e2e072",
-    "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
-    "price": 4,
-    "image": "photos-original/falafel.webp",
     "name": {
       "ar": "صحن فلافل",
       "en": "Falafel Plate"
     },
+    "price": 4,
+    "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
+    "image": "photos-original/falafel.webp",
     "description": {
       "ar": "فلافل سخنة مع خضار وأرز",
       "en": "Hot falafel with vegetables and rice"
@@ -109,13 +109,13 @@
   },
   {
     "id": "c1b76e37-c793-4660-a235-d9db9f0e650b",
-    "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
-    "price": 8,
-    "image": "photos-original/tawouk.webp",
     "name": {
       "ar": "صحن طاووق",
       "en": "Tawouk Plate"
     },
+    "price": 8,
+    "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
+    "image": "photos-original/tawouk.webp",
     "description": {
       "ar": "أسياخ دجاج مشوية على الفحم",
       "en": "Charcoal grilled chicken skewers"
@@ -127,13 +127,13 @@
   },
   {
     "id": "ec51f8f5-5443-43fc-959c-2c837496ac23",
-    "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
-    "price": 4,
-    "image": "photos-original/fattoush.webp",
     "name": {
       "ar": "فتوش",
       "en": "Fattoush"
     },
+    "price": 4,
+    "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
+    "image": "photos-original/fattoush.webp",
     "description": {
       "ar": "سلطة طازجة مع خبز مقرمش",
       "en": "Fresh salad with crispy bread"
@@ -145,13 +145,13 @@
   },
   {
     "id": "513057b9-d34f-4408-9756-d0bed8ff4cc9",
-    "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
-    "price": 3.5,
-    "image": "photos-original/hummus.webp",
     "name": {
       "ar": "حمص بالطحينة",
       "en": "Hummus"
     },
+    "price": 3.5,
+    "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
+    "image": "photos-original/hummus.webp",
     "description": {
       "ar": "مع زيت زيتون بلدي",
       "en": "With local olive oil"
@@ -163,13 +163,13 @@
   },
   {
     "id": "6295118d-1d1c-46e6-82fa-82829180a636",
-    "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
-    "price": 2,
-    "image": "photos-original/fries.webp",
     "name": {
       "ar": "بطاطا مقلية",
       "en": "French Fries"
     },
+    "price": 2,
+    "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
+    "image": "photos-original/fries.webp",
     "description": {
       "ar": "صحن للمشاركة",
       "en": "A plate to share"
@@ -181,13 +181,13 @@
   },
   {
     "id": "7355f258-4120-4a8b-9d23-bb62f065665a",
-    "category": "232145bd-d69a-41da-9371-d026a653b157",
-    "price": 2,
-    "image": "photos-original/lemonade.webp",
     "name": {
       "ar": "ليموناضة بالنعنع",
       "en": "Mint Lemonade"
     },
+    "price": 2,
+    "category": "232145bd-d69a-41da-9371-d026a653b157",
+    "image": "photos-original/lemonade.webp",
     "description": {
       "ar": "معصورة طازجة",
       "en": "Freshly squeezed"
@@ -199,13 +199,13 @@
   },
   {
     "id": "05ba3a89-909e-4112-98cd-4b0727844dbf",
-    "category": "232145bd-d69a-41da-9371-d026a653b157",
-    "price": 1,
-    "image": "photos-original/soft-drink.webp",
     "name": {
       "ar": "مشروب غازي",
       "en": "Soft Drink"
     },
+    "price": 5,
+    "category": "232145bd-d69a-41da-9371-d026a653b157",
+    "image": "photos-original/soft-drink.webp",
     "description": {
       "ar": "عبوة باردة",
       "en": "Served cold"
