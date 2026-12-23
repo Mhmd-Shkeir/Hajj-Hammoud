@@ -17,7 +17,7 @@ for (const design of ['a', 'b']) {
 
   test(`design ${design}: a whole order can be made with taps only`, async ({ page }) => {
     await page.goto(`/#${design}-menu`)
-    await page.locator('[data-item="classic-burger"] button.add').tap()
+    await page.locator('[data-item="54435ffc-347e-43dd-8eee-c704a18cd508"] button.add').tap()
     await expect(page.locator('.toast')).toHaveText('انضاف إلى طلبك')
     await page.locator('.cart-bar').tap()
     await page.locator('.cart-next').tap()

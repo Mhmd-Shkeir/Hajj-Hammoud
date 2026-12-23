@@ -23,7 +23,7 @@ for (const design of ['a', 'b']) {
       await expect(circles.nth(0)).toHaveAttribute('href', `#${design}-menu`)
       await expect(circles.nth(1)).toHaveAttribute('href', /^https:\/\/wa\.me\/96179081951$/)
       await circles.nth(0).click()
-      await expect(page.locator(`[data-item="classic-burger"]`)).toBeVisible()
+      await expect(page.locator(`[data-item="54435ffc-347e-43dd-8eee-c704a18cd508"]`)).toBeVisible()
     })
 
     test('Arabic first, English in one click, and it is remembered', async ({ page }) => {
@@ -39,9 +39,9 @@ for (const design of ['a', 'b']) {
 
     test('notes keep items separate, and the order reads correctly', async ({ page }) => {
       await page.goto(`/#${design}-menu`)
-      await addFromSheet(page, 'classic-burger', 'بدون بصل')
-      await addFromSheet(page, 'classic-burger', 'بدون كاتشب')
-      await addFromSheet(page, 'classic-burger', 'بدون بصل')
+      await addFromSheet(page, '54435ffc-347e-43dd-8eee-c704a18cd508', 'بدون بصل')
+      await addFromSheet(page, '54435ffc-347e-43dd-8eee-c704a18cd508', 'بدون كاتشب')
+      await addFromSheet(page, '54435ffc-347e-43dd-8eee-c704a18cd508', 'بدون بصل')
 
       await page.reload()
       await page.locator('.cart-bar').click()
@@ -78,7 +78,7 @@ for (const design of ['a', 'b']) {
       await context.grantPermissions(['geolocation', 'clipboard-read', 'clipboard-write'])
       await context.setGeolocation({ latitude: 33.833, longitude: 35.544 })
       await page.goto(`/#${design}-menu`)
-      await page.locator('[data-item="shawarma"] button.add').click()
+      await page.locator('[data-item="047b57d0-dd69-4a4e-bbdf-fec1a76c90a1"] button.add').click()
       await page.locator('.cart-bar').click()
       await page.locator('.cart-next').click()
 
@@ -106,7 +106,7 @@ for (const design of ['a', 'b']) {
 
     test('a refused location still lets the customer type an address', async ({ page }) => {
       await page.goto(`/#${design}-menu`)
-      await page.locator('[data-item="fries"] button.add').click()
+      await page.locator('[data-item="6295118d-1d1c-46e6-82fa-82829180a636"] button.add').click()
       await page.locator('.cart-bar').click()
       await page.locator('.cart-next').click()
       await page.getByText('توصيل', { exact: true }).click()

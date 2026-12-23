@@ -1,7 +1,7 @@
 [
   {
-    "id": "offer-burger",
-    "itemId": "double-burger",
+    "id": "1fb17642-9eb3-452f-b0c2-ca9dc9aa9a12",
+    "itemId": "4383987a-0d58-48bb-905b-163fa5b3658e",
     "title": {
       "ar": "دبل تشيز برغر",
       "en": "Double Cheeseburger"
@@ -12,8 +12,8 @@
     }
   },
   {
-    "id": "offer-tawouk",
-    "itemId": "tawouk-plate",
+    "id": "f86dc6da-6588-40b0-9d33-5d80bbeac784",
+    "itemId": "c1b76e37-c793-4660-a235-d9db9f0e650b",
     "title": {
       "ar": "صحن طاووق",
       "en": "Tawouk Plate"
@@ -24,8 +24,8 @@
     }
   },
   {
-    "id": "offer-lemonade",
-    "itemId": "lemonade",
+    "id": "8c5c545f-d684-4795-981e-8112fe303a3c",
+    "itemId": "7355f258-4120-4a8b-9d23-bb62f065665a",
     "title": {
       "ar": "ليموناضة بالنعنع",
       "en": "Mint Lemonade"

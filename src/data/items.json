@@ -1,7 +1,7 @@
 [
   {
-    "id": "classic-burger",
-    "category": "burgers",
+    "id": "54435ffc-347e-43dd-8eee-c704a18cd508",
+    "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
     "price": 5,
     "image": "photos-original/classic-burger.webp",
     "name": {
@@ -18,8 +18,8 @@
     }
   },
   {
-    "id": "crispy-chicken",
-    "category": "burgers",
+    "id": "d0d20441-47c4-4454-8674-6d239df265d1",
+    "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
     "price": 4.5,
     "image": "photos-original/crispy-chicken.webp",
     "name": {
@@ -36,8 +36,8 @@
     }
   },
   {
-    "id": "double-burger",
-    "category": "burgers",
+    "id": "4383987a-0d58-48bb-905b-163fa5b3658e",
+    "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
     "price": 7,
     "image": "photos-original/double-burger.webp",
     "name": {
@@ -54,8 +54,8 @@
     }
   },
   {
-    "id": "shawarma",
-    "category": "sandwiches",
+    "id": "047b57d0-dd69-4a4e-bbdf-fec1a76c90a1",
+    "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
     "price": 3.5,
     "image": "photos-original/shawarma.webp",
     "name": {
@@ -72,8 +72,8 @@
     }
   },
   {
-    "id": "beef-shawarma",
-    "category": "sandwiches",
+    "id": "097c8b8d-0a66-4cf7-bd7c-3f9c6b315633",
+    "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
     "price": 4,
     "image": "photos-original/beef-shawarma.webp",
     "name": {
@@ -90,8 +90,8 @@
     }
   },
   {
-    "id": "falafel",
-    "category": "meals",
+    "id": "fd627444-971b-4a84-a9f7-086291e2e072",
+    "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
     "price": 4,
     "image": "photos-original/falafel.webp",
     "name": {
@@ -108,8 +108,8 @@
     }
   },
   {
-    "id": "tawouk-plate",
-    "category": "meals",
+    "id": "c1b76e37-c793-4660-a235-d9db9f0e650b",
+    "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
     "price": 8,
     "image": "photos-original/tawouk.webp",
     "name": {
@@ -126,8 +126,8 @@
     }
   },
   {
-    "id": "fattoush",
-    "category": "meals",
+    "id": "ec51f8f5-5443-43fc-959c-2c837496ac23",
+    "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
     "price": 4,
     "image": "photos-original/fattoush.webp",
     "name": {
@@ -144,8 +144,8 @@
     }
   },
   {
-    "id": "hummus",
-    "category": "meals",
+    "id": "513057b9-d34f-4408-9756-d0bed8ff4cc9",
+    "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
     "price": 3.5,
     "image": "photos-original/hummus.webp",
     "name": {
@@ -162,8 +162,8 @@
     }
   },
   {
-    "id": "fries",
-    "category": "meals",
+    "id": "6295118d-1d1c-46e6-82fa-82829180a636",
+    "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
     "price": 2,
     "image": "photos-original/fries.webp",
     "name": {
@@ -180,8 +180,8 @@
     }
   },
   {
-    "id": "lemonade",
-    "category": "drinks",
+    "id": "7355f258-4120-4a8b-9d23-bb62f065665a",
+    "category": "232145bd-d69a-41da-9371-d026a653b157",
     "price": 2,
     "image": "photos-original/lemonade.webp",
     "name": {
@@ -198,8 +198,8 @@
     }
   },
   {
-    "id": "soft-drink",
-    "category": "drinks",
+    "id": "05ba3a89-909e-4112-98cd-4b0727844dbf",
+    "category": "232145bd-d69a-41da-9371-d026a653b157",
     "price": 1,
     "image": "photos-original/soft-drink.webp",
     "name": {
