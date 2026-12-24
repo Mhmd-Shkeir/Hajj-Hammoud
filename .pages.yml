@@ -36,7 +36,7 @@ content:
           collection: categories
           value: "{id}"
           label: "{fields.name.ar}"
-      - { name: image, label: Photo, type: image, required: true }
+      - { name: image, label: Photo (optional), type: image }
       - name: description
         label: Short description
         type: object
@@ -85,6 +85,7 @@ content:
     list: true
     fields:
       - { name: id, label: ID (filled in automatically), type: uuid, readonly: true }
+      - { name: compact, label: Short list without photos - قائمة دون صور, type: boolean }
       - name: name
         label: Name
         type: object

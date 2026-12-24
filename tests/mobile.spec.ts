@@ -17,7 +17,7 @@ test('offers swipe and the dots follow', async ({ page }) => {
 test('a whole order can be made with taps only', async ({ page }) => {
   await page.goto('/#menu')
   await page.locator('[data-item="54435ffc-347e-43dd-8eee-c704a18cd508"] button.add').tap()
-  await expect(page.locator('.toast')).toHaveText('انضاف إلى طلبك')
+  await expect(page.locator('.toast')).toHaveText('أُضيف إلى طلبك')
   await page.locator('.cart-bar').tap()
   await page.locator('.cart-next').tap()
   await page.locator('.checkout input[type="text"]').fill('أحمد')

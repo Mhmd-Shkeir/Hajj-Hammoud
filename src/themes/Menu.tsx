@@ -55,28 +55,35 @@ export function Menu() {
         {menu.sections.map((section) => (
           <section key={section.id} className="menu-section">
             <h2>{section.name[lang]}</h2>
-            <div className="grid">
-              {section.items.map((item) => (
-                <article key={item.id} className="card" data-item={item.id}>
-                  <button type="button" className="card-open" onClick={() => menu.setOpenItem(item)}>
-                    <Photo id={item.image} alt="" small />
-                    <h3>{item.name[lang]}</h3>
-                    <span className="ingredients">{item.ingredients[lang]}</span>
-                  </button>
-                  <div className="card-foot">
-                    <span className="price">{formatPrice(item.price)}</span>
-                    <button
-                      type="button"
-                      className="add"
-                      onClick={() => menu.quickAdd(item)}
-                      aria-label={`${t('add')} ${item.name[lang]}`}
-                    >
-                      <PlusIcon />
-                    </button>
-                  </div>
-                </article>
-              ))}
-            </div>
+            {/* Photo cards first, then short rows, each in its own grid so neither leaves holes. */}
+            {[false, true].map((row) => {
+              const group = section.items.filter((item) => (section.compact || !item.image) === row)
+              if (group.length === 0) return null
+              return (
+                <div key={String(row)} className={row ? 'grid grid-list' : 'grid'}>
+                  {group.map((item) => (
+                    <article key={item.id} className={row ? 'card card-row' : 'card'} data-item={item.id}>
+                      <button type="button" className="card-open" onClick={() => menu.setOpenItem(item)}>
+                        {!row && <Photo id={item.image} alt="" small />}
+                        <h3>{item.name[lang]}</h3>
+                        <span className="ingredients">{item.ingredients[lang]}</span>
+                      </button>
+                      <div className="card-foot">
+                        <span className="price">{formatPrice(item.price)}</span>
+                        <button
+                          type="button"
+                          className="add"
+                          onClick={() => menu.quickAdd(item)}
+                          aria-label={`${t('add')} ${item.name[lang]}`}
+                        >
+                          <PlusIcon />
+                        </button>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )
+            })}
           </section>
         ))}
 

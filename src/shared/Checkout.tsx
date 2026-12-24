@@ -137,7 +137,7 @@ export function Checkout({ order, onChange }: CheckoutProps) {
 
       {order.payment === 'whish' && (
         <div className="whish">
-          <p>{t('whishSteps')}</p>
+          <p>{t(delivery && restaurant.deliveryFee === null ? 'whishStepsDelivery' : 'whishSteps')}</p>
           <p className="whish-number" dir="ltr">
             {restaurant.whishNumber}
           </p>

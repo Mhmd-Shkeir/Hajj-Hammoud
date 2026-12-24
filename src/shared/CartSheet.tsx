@@ -4,6 +4,7 @@ import { cartTotal } from '../lib/cart'
 import { findItem, formatPrice } from '../lib/data'
 import type { OrderDetails } from '../lib/order'
 import { Checkout } from './Checkout'
+import { EmptyOrder } from './EmptyOrder'
 import { BackIcon, TrashIcon } from './icons'
 import { Photo } from './Photo'
 import { Sheet } from './Sheet'
@@ -38,12 +39,8 @@ export function CartSheet({ open, onClose }: { open: boolean; onClose: () => voi
       {checkout ? (
         <Checkout order={order} onChange={setOrder} />
       ) : empty ? (
-        <div className="empty">
-          <p>{t('emptyCart')}</p>
-          <button type="button" className="button-primary" onClick={close}>
-            {t('backToMenu')}
-          </button>
-        </div>
+        // Only while the sheet is open, so its pictures are not fetched behind a closed one.
+        open && <EmptyOrder onClose={close} />
       ) : (
         <>
           <ul className="cart-lines">

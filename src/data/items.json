@@ -13,7 +13,7 @@
       "en": "Beef patty grilled to order"
     },
     "ingredients": {
-      "ar": "لحم، جبنة، خس، بندورة، بصل، صوص",
+      "ar": "لحم، جبنة، خس، طماطم، بصل، صلصة",
       "en": "Beef, cheese, lettuce, tomato, onion, sauce"
     }
   },
@@ -31,7 +31,7 @@
       "en": "Crunchy fried chicken breast"
     },
     "ingredients": {
-      "ar": "دجاج، خس، مخلل، صوص",
+      "ar": "دجاج، خس، مخلل، صلصة",
       "en": "Chicken, lettuce, pickles, sauce"
     }
   },
@@ -45,11 +45,11 @@
     "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
     "image": "photos-original/double-burger.webp",
     "description": {
-      "ar": "قطعتين لحم وجبنة دوبل",
+      "ar": "قطعتان من اللحم مع جبنة مضاعفة",
       "en": "Two patties with double cheese"
     },
     "ingredients": {
-      "ar": "لحم، جبنة شيدر، مخلل، بصل، صوص",
+      "ar": "لحم، جبنة شيدر، مخلل، بصل، صلصة",
       "en": "Beef, cheddar, pickles, onion, sauce"
     }
   },
@@ -74,18 +74,18 @@
   {
     "id": "097c8b8d-0a66-4cf7-bd7c-3f9c6b315633",
     "name": {
-      "ar": "شاورما لحمة",
+      "ar": "شاورما لحم",
       "en": "Beef Shawarma"
     },
     "price": 4,
     "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
     "image": "photos-original/beef-shawarma.webp",
     "description": {
-      "ar": "لحمة متبّلة مع طرطور",
+      "ar": "لحم متبّل مع صلصة الطحينة",
       "en": "Marinated beef with tahini"
     },
     "ingredients": {
-      "ar": "لحمة، طرطور، بقدونس، بصل، بندورة",
+      "ar": "لحم، صلصة الطحينة، بقدونس، بصل، طماطم",
       "en": "Beef, tahini, parsley, onion, tomato"
     }
   },
@@ -99,11 +99,11 @@
     "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
     "image": "photos-original/falafel.webp",
     "description": {
-      "ar": "فلافل سخنة مع خضار وأرز",
+      "ar": "فلافل ساخنة مع الخضار والأرز",
       "en": "Hot falafel with vegetables and rice"
     },
     "ingredients": {
-      "ar": "فلافل، طرطور، أرز، خضار، مخلل",
+      "ar": "فلافل، صلصة الطحينة، أرز، خضار، مخلل",
       "en": "Falafel, tahini, rice, vegetables, pickles"
     }
   },
@@ -139,7 +139,7 @@
       "en": "Fresh salad with crispy bread"
     },
     "ingredients": {
-      "ar": "خس، بندورة، خيار، فجل، سمّاق، دبس رمان",
+      "ar": "خس، طماطم، خيار، فجل، سمّاق، دبس رمان",
       "en": "Lettuce, tomato, cucumber, radish, sumac, pomegranate molasses"
     }
   },
@@ -157,7 +157,7 @@
       "en": "With local olive oil"
     },
     "ingredients": {
-      "ar": "حمص، طحينة، حامض، ثوم، زيت زيتون",
+      "ar": "حمص، طحينة، ليمون، ثوم، زيت زيتون",
       "en": "Chickpeas, tahini, lemon, garlic, olive oil"
     }
   },
@@ -189,11 +189,11 @@
     "category": "232145bd-d69a-41da-9371-d026a653b157",
     "image": "photos-original/lemonade.webp",
     "description": {
-      "ar": "معصورة طازجة",
+      "ar": "عصير طازج",
       "en": "Freshly squeezed"
     },
     "ingredients": {
-      "ar": "حامض، نعنع، سكر، ثلج",
+      "ar": "ليمون، نعنع، سكر، ثلج",
       "en": "Lemon, mint, sugar, ice"
     }
   },
@@ -211,7 +211,7 @@
       "en": "Served cold"
     },
     "ingredients": {
-      "ar": "حسب المتوفر",
+      "ar": "حسب المتوفّر",
       "en": "Ask for the available flavors"
     }
   }

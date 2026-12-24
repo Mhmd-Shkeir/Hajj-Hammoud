@@ -35,7 +35,7 @@ export function Offers({ onOpen }: { onOpen: (item: Item) => void }) {
           return (
             <li key={offer.id}>
               <button type="button" onClick={() => onOpen(item)}>
-                <Photo id={item.image} alt={item.name[lang]} eager={offer === offers[0]} />
+                {item.image && <Photo id={item.image} alt={item.name[lang]} eager={offer === offers[0]} />}
                 <span className="offer-text">
                   <strong>{offer.title[lang]}</strong>
                   <span>{offer.text[lang]}</span>

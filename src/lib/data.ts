@@ -21,6 +21,8 @@ export interface Item {
 export interface Category {
   id: string
   name: Localized
+  /** Listed as short rows; a dish's photo then shows only when it is opened. */
+  compact: boolean
 }
 
 export interface Offer {
@@ -58,6 +60,7 @@ export const restaurant: Restaurant = {
 export const categories: Category[] = (categoriesJson as Partial<Category>[]).map((category) => ({
   id: category.id || text(category.name).en,
   name: text(category.name),
+  compact: category.compact === true,
 }))
 
 export const items: Item[] = (itemsJson as Partial<Item>[]).map((item) => ({

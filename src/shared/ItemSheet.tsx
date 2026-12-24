@@ -28,7 +28,7 @@ function ItemDetail({ item, onClose, onAdded }: { item: Item; onClose: () => voi
 
   return (
     <form
-      className="item-detail"
+      className={item.image ? 'item-detail' : 'item-detail no-photo'}
       onSubmit={(event) => {
         event.preventDefault()
         dispatch({ type: 'add', itemId: item.id, qty, note })
@@ -36,7 +36,7 @@ function ItemDetail({ item, onClose, onAdded }: { item: Item; onClose: () => voi
         onAdded()
       }}
     >
-      <Photo id={item.image} alt={item.name[lang]} eager className="item-photo" />
+      {item.image && <Photo id={item.image} alt={item.name[lang]} eager className="item-photo" />}
 
       <div className="item-card">
         <div className="item-heading">

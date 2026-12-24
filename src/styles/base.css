@@ -902,9 +902,79 @@ em[role='alert'] {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
-  padding: 24px 0;
+  gap: 8px;
+  padding: 32px 0 0;
   text-align: center;
+}
+
+.empty h3 {
+  font-size: 1.375rem;
+}
+
+.empty > p {
+  color: var(--muted);
+}
+
+/* The bag in the logo's gold on black, like the top bar. */
+.empty-mark {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  margin-bottom: 8px;
+  border-bottom: 3px solid var(--primary);
+  border-radius: 50%;
+  background: #000;
+  color: var(--accent);
+}
+
+.empty-mark svg {
+  width: 40px;
+  height: 40px;
+}
+
+.empty-offers {
+  align-self: stretch;
+  margin-top: 20px;
+  text-align: start;
+}
+
+.empty-offers h4 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.empty-offers ul {
+  display: grid;
+  gap: 8px;
+}
+
+.empty-offers li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  padding-inline-end: 10px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.empty-offers .photo {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+}
+
+.empty-offer-text {
+  display: grid;
+  flex: 1;
+}
+
+.empty > .button-quiet {
+  align-self: stretch;
+  justify-content: center;
+  margin-top: 16px;
 }
 
 /* Checkout */
@@ -1107,4 +1177,40 @@ em[role='alert'] {
   margin: 0 -16px;
   padding: 10px 16px calc(16px + env(safe-area-inset-bottom));
   background: var(--bg);
+}
+
+/* Short rows: name and ingredients, then price and add. Tapping the row opens the dish. */
+.card-row {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+}
+
+.card-row .card-open {
+  min-width: 0;
+  padding-block: 6px 10px;
+}
+
+.card-row .card-foot {
+  flex: none;
+  gap: 12px;
+}
+
+@media (min-width: 900px) {
+  .grid-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-list .card-row {
+    grid-column: auto;
+  }
+}
+
+/* Without a photo the close button needs its own line. */
+.item-detail.no-photo {
+  padding-top: 52px;
+}
+
+.grid + .grid {
+  margin-top: 12px;
 }

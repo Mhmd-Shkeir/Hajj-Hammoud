@@ -53,7 +53,7 @@ test('notes keep items separate, and the order reads correctly', async ({ page }
   // Every line shows its note box with an example; the last piece of a line shows a bin instead of minus.
   const notes = page.locator('.cart-lines .cart-note input')
   await expect(notes).toHaveCount(3)
-  await expect(notes.first()).toHaveAttribute('placeholder', /بدون بصل/)
+  await expect(notes.first()).toHaveAttribute('placeholder', /دون بصل/)
   await expect(page.locator('.cart-lines li').first().getByRole('button', { name: 'حذف' })).toBeVisible()
 
   await page.locator('.cart-next').click()
@@ -83,7 +83,7 @@ test('delivery asks for an address, adds the location and shows Whish', async ({
   await page.locator('.checkout input[type="text"]').fill('أحمد')
   await page.getByText('توصيل', { exact: true }).click()
   await page.locator('a.send').click()
-  await expect(page.locator('em[role="alert"]')).toHaveText('اكتب العنوان للتوصيل')
+  await expect(page.locator('em[role="alert"]')).toHaveText('اكتب عنوان التوصيل')
 
   await page.locator('.checkout textarea').fill('بعبدا، الشارع العام')
   await page.locator('.location button').click()
@@ -110,4 +110,34 @@ test('a refused location still lets the customer type an address', async ({ page
   await page.getByText('توصيل', { exact: true }).click()
   await page.locator('.location button').click()
   await expect(page.locator('.location em')).toBeVisible()
+})
+
+test('drinks are short rows, and opening one shows its photo', async ({ page }) => {
+  await page.goto('/#menu')
+  const drink = page.locator('[data-item="7355f258-4120-4a8b-9d23-bb62f065665a"]')
+  await expect(drink).toHaveClass(/card-row/)
+  await expect(drink.locator('img')).toHaveCount(0)
+  await drink.locator('.card-open').click()
+  await expect(page.locator('dialog.item-sheet img')).toBeVisible()
+})
+
+test('an emptied order offers today\'s dishes', async ({ page }) => {
+  await page.goto('/#menu')
+  await page.locator('[data-item="54435ffc-347e-43dd-8eee-c704a18cd508"] button.add').click()
+  await page.locator('.cart-bar').click()
+  await page.locator('.cart-lines li').getByRole('button', { name: 'حذف' }).click()
+  await expect(page.locator('.empty-offers li')).toHaveCount(3)
+  await page.locator('.empty-offers button').first().click()
+  await expect(page.locator('.cart-lines li')).toHaveCount(1)
+})
+
+test('paying by Whish on delivery waits for the confirmed total', async ({ page }) => {
+  await page.goto('/#menu')
+  await page.locator('[data-item="54435ffc-347e-43dd-8eee-c704a18cd508"] button.add').click()
+  await page.locator('.cart-bar').click()
+  await page.locator('.cart-next').click()
+  await page.getByText('Whish Money', { exact: true }).click()
+  await expect(page.locator('.whish p').first()).toContainText('حوّل المبلغ إلى هذا الرقم عبر')
+  await page.getByText('توصيل', { exact: true }).click()
+  await expect(page.locator('.whish p').first()).toContainText('أرسل الطلب أولاً')
 })
