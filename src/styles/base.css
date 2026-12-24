@@ -922,7 +922,6 @@ em[role='alert'] {
   width: 88px;
   height: 88px;
   margin-bottom: 8px;
-  border-bottom: 3px solid var(--primary);
   border-radius: 50%;
   background: #000;
   color: var(--accent);
