@@ -1,4 +1,4 @@
-# Restaurant menu: two design samples
+# Hajj Hamoud menu
 
 A front-end only menu with a cart. Orders are sent as a pre-filled WhatsApp message.
 No server, no database, no subscription.
@@ -9,7 +9,7 @@ No server, no database, no subscription.
 npm run dev
 ```
 
-Then open the address it prints. `#/a` is Design A, `#/b` is Design B.
+Then open the address it prints. `#menu` is the menu page.
 
 ## Check it
 
@@ -33,7 +33,7 @@ The tests use the Edge that comes with Windows, and save screenshots in `screens
 | Which photo each dish uses | the `image` of each dish; files in `photos-original/` |
 
 Everything in those files is placeholder data. While `whatsappNumber` is empty, "send order"
-opens WhatsApp and asks which chat to send to, which is handy for showing the samples. Put
+opens WhatsApp and asks which chat to send to, which is handy for trying it out. Put
 the restaurant's number there (country code first, digits only) before anyone places a real
 order. After a change, build and publish again.
 
@@ -62,8 +62,3 @@ photos, make them on this computer too:
 ```powershell
 npm run photos
 ```
-
-## Once the owner picks a design
-
-Delete the other `src/themes/Menu*.tsx` and `src/styles/design-*.css`, and the chooser in
-`src/App.tsx`.

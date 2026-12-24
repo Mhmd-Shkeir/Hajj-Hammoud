@@ -1,6 +1,6 @@
-/* Shared structure. Each design only changes tokens here and its details in its own file. */
+/* Layout and colours. The red and black details are in theme.css. */
 
-/* Red and black (design b): the logo's red, a little deeper so white text reads well, and its gold. */
+/* The logo's red, a little deeper so white text reads well, and its gold. */
 :root {
   --bg: #f8f4ec;
   --surface: #fffdf9;
@@ -15,19 +15,6 @@
   --logo-radius: 8px;
   --font: 'IBM Plex Sans Arabic', system-ui, sans-serif;
   color-scheme: light;
-}
-
-/* Calm green (design a). */
-:root[data-design='a'] {
-  --bg: #f3f3f3;
-  --surface: #ffffff;
-  --ink: #1e2620;
-  --muted: #565e57;
-  --primary: #08431d;
-  --accent: #9eb19e;
-  --line: #dfe2de;
-  --radius: 6px;
-  --font: 'Alexandria Variable', system-ui, sans-serif;
 }
 
 * {
@@ -151,16 +138,6 @@ button:disabled {
 }
 
 .button-text,
-.quiet-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--primary);
-  font-size: 0.875rem;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
 .icon-button {
   display: grid;
   place-items: center;
@@ -231,7 +208,7 @@ button:disabled {
 .landing-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
 }
 
 .landing-head {
@@ -1028,53 +1005,6 @@ em[role='alert'] {
   color: var(--muted);
   font-size: 0.875rem;
   text-align: center;
-}
-
-/* Design chooser (presentation only) */
-
-.chooser {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  max-width: 440px;
-  margin: 0 auto;
-  padding: 16px 20px;
-}
-
-.chooser .lang-toggle {
-  align-self: flex-end;
-}
-
-.choice {
-  display: flex;
-  flex-direction: column;
-  padding: 28px 20px;
-  border-radius: 14px;
-  color: #fff;
-  text-decoration: none;
-}
-
-.choice strong {
-  font-size: 1.25rem;
-}
-
-.chooser ul {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.choice-a {
-  border-radius: 6px;
-  background: #08431d;
-}
-
-.choice-b {
-  border-bottom: 6px solid #c92a45;
-  background: #000;
 }
 
 /* Footer: centred and stacked */

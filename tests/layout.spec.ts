@@ -1,4 +1,4 @@
-﻿import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
 async function scrollThrough(page: Page) {
   // Lazy photographs only load once they have been near the screen.
@@ -11,16 +11,16 @@ async function scrollThrough(page: Page) {
   })
 }
 
-const pages = ['', 'a', 'a/menu', 'b', 'b/menu']
+const pages = ['', 'menu']
 
 for (const path of pages) {
   for (const lang of ['ar', 'en']) {
-    test(`/${path} (${lang}) fits the screen, loads its photos and logs no errors`, async ({ page }, info) => {
+    test(`/#${path} (${lang}) fits the screen, loads its photos and logs no errors`, async ({ page }, info) => {
       const errors: string[] = []
       page.on('console', (message) => message.type() === 'error' && errors.push(message.text()))
       page.on('pageerror', (error) => errors.push(error.message))
       await page.addInitScript((value) => localStorage.setItem('lang', value), lang)
-      await page.goto(`/#${path.replace('/', '-')}`)
+      await page.goto(`/#${path}`)
       await page.evaluate(() => document.fonts.ready)
       await scrollThrough(page)
 
@@ -31,7 +31,7 @@ for (const path of pages) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
       expect(errors).toEqual([])
 
-      const name = `${path.replace('/', '-') || 'chooser'}-${lang}-${info.project.name}`
+      const name = `${path || 'landing'}-${lang}-${info.project.name}`
       await page.screenshot({ path: `screenshots/${name}.png`, fullPage: false })
     })
   }
@@ -39,8 +39,8 @@ for (const path of pages) {
 
 test('controls are big enough to tap, also on the smallest phones', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 })
-  for (const path of ['a', 'a/menu', 'b', 'b/menu']) {
-    await page.goto(`/#${path.replace('/', '-')}`)
+  for (const path of ['', 'menu']) {
+    await page.goto(`/#${path}`)
     const small = await page.evaluate(() =>
       Array.from(document.querySelectorAll<HTMLElement>('button, a, input, textarea'))
         .filter((el) => el.offsetParent !== null && !el.closest('dialog, .dots'))

@@ -2,11 +2,8 @@ import { createContext, useContext, type Dispatch } from 'react'
 import type { CartAction, CartLine } from '../lib/cart'
 import type { Lang, StringKey } from '../lib/data'
 
-export type Design = 'a' | 'b'
-
 export interface AppState {
-  design: Design
-  /** Page addresses. They are plain names (#a, #a-menu) so they also work inside a Claude link. */
+  /** Page addresses: plain names after the #. */
   homeHref: string
   menuHref: string
   lang: Lang

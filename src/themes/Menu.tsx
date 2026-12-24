@@ -10,9 +10,9 @@ import { Offers } from '../shared/Offers'
 import { Photo } from '../shared/Photo'
 import { useMenu } from '../shared/useMenu'
 
-/** The menu both designs share. Colours, type and the top bar come from each design's stylesheet. */
+/** The menu page. */
 export function Menu() {
-  const { design, homeHref, lang, t, toggleLang } = useApp()
+  const { homeHref, lang, t, toggleLang } = useApp()
   const menu = useMenu()
 
   return (
@@ -20,11 +20,9 @@ export function Menu() {
       <header className="menu-head">
         <div className="menu-head-inner">
           {/* The logo is drawn on black, so it only goes on the black bar. */}
-          {design === 'b' && (
-            <span className="head-logo" aria-hidden="true">
-              <Logo />
-            </span>
-          )}
+          <span className="head-logo" aria-hidden="true">
+            <Logo />
+          </span>
           <div className="head-name">
             <h1>{restaurant.name[lang]}</h1>
             <p>{restaurant.tagline[lang]}</p>

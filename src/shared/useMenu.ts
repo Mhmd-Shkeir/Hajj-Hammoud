@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useApp } from '../app/context'
 import { categories, items, type Item } from '../lib/data'
 
-/** The behaviour both designs share: category filter, open item, cart sheet and the "added" message. */
+/** The menu page's behaviour: category filter, open item, cart sheet and the "added" message. */
 export function useMenu() {
   const { t, dispatch } = useApp()
   const [category, setCategory] = useState('all')

@@ -28,9 +28,6 @@ export function Landing() {
   return (
     <main className="landing">
       <div className="landing-top">
-        <a className="quiet-link" href="#">
-          {t('sampleChooser')}
-        </a>
         <button type="button" className="lang-toggle" onClick={toggleLang} lang={lang === 'ar' ? 'en' : 'ar'}>
           {t('switchLanguage')}
         </button>

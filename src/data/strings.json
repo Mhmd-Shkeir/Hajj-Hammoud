@@ -58,12 +58,7 @@
     "details": "التفاصيل",
     "offer": "عرض",
     "language": "اللغة",
-    "follow": "تابعنا",
-    "sampleChooser": "اختر التصميم",
-    "sampleA": "الأخضر الهادئ",
-    "sampleB": "الأحمر والأسود",
-    "sampleAText": "ألوان هادئة وزوايا بسيطة",
-    "sampleBText": "شعار المطعم وألوانه"
+    "follow": "تابعنا"
   },
   "en": {
     "switchLanguage": "العربية",
@@ -124,11 +119,6 @@
     "details": "Details",
     "offer": "Offer",
     "language": "Language",
-    "follow": "Follow us",
-    "sampleChooser": "Choose a design",
-    "sampleA": "Calm green",
-    "sampleB": "Red and black",
-    "sampleAText": "Quiet colours, simple corners",
-    "sampleBText": "The restaurant's logo and colours"
+    "follow": "Follow us"
   }
 }

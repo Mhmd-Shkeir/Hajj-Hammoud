@@ -1,12 +1,12 @@
 import { useEffect, useLayoutEffect, useReducer, useState, useSyncExternalStore } from 'react'
-import { AppContext, useApp, type AppState, type Design } from './app/context'
+import { AppContext, type AppState } from './app/context'
 import { cartReducer, loadCart, STORAGE_KEY } from './lib/cart'
 import { restaurant, strings, type Lang } from './lib/data'
 import { Landing } from './shared/Landing'
 import { Menu } from './themes/Menu'
 
-// Page addresses are plain names after the #, so they work on any static host and inside a
-// Claude link:  #a  #a-menu  #b  #b-menu
+// Page addresses are plain names after the #, so they work on any static host:  #  #menu
+// Older links (#b, #b-menu) still open the same pages.
 const subscribe = (notify: () => void) => {
   window.addEventListener('hashchange', notify)
   return () => window.removeEventListener('hashchange', notify)
@@ -14,10 +14,7 @@ const subscribe = (notify: () => void) => {
 
 function useRoute() {
   const hash = useSyncExternalStore(subscribe, () => window.location.hash)
-  // "#/a/menu" (an older style) still works: slashes count as dashes.
-  const words = hash.replace(/^#/, '').replace(/\//g, '-').split('-').filter(Boolean)
-  const design: Design | null = words[0] === 'a' || words[0] === 'b' ? words[0] : null
-  return { design, menu: words.includes('menu') }
+  return { menu: hash.includes('menu') }
 }
 
 /** Storage can be unavailable (private browsing, blocked cookies): the site still has to work. */
@@ -41,7 +38,6 @@ export function App() {
   const route = useRoute()
   const [lang, setLang] = useState<Lang>(savedLang)
   const [lines, dispatch] = useReducer(cartReducer, undefined, loadCart)
-  const design = route.design ?? 'b'
 
   useEffect(() => save(STORAGE_KEY, JSON.stringify(lines)), [lines])
 
@@ -49,25 +45,21 @@ export function App() {
     const root = document.documentElement
     root.lang = lang
     root.dir = lang === 'ar' ? 'rtl' : 'ltr'
-    root.dataset.design = route.design ?? 'chooser'
     document.title = restaurant.name[lang]
     // The phone's address bar takes the page's own background colour.
     const bar = getComputedStyle(root).getPropertyValue('--bg').trim()
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bar)
     save('lang', lang)
-  }, [lang, route.design])
+  }, [lang])
 
   useEffect(() => {
     // Braces matter: newer browsers return a promise here, which React would treat as a cleanup.
     window.scrollTo(0, 0)
-  }, [route.design, route.menu])
-
-  const homeHref = `#${design}`
+  }, [route.menu])
 
   const state: AppState = {
-    design,
-    homeHref,
-    menuHref: `${homeHref}-menu`,
+    homeHref: '#',
+    menuHref: '#menu',
     lang,
     setLang,
     toggleLang: () => setLang(lang === 'ar' ? 'en' : 'ar'),
@@ -78,30 +70,7 @@ export function App() {
 
   return (
     <AppContext.Provider value={state}>
-      {route.design === null ? <Chooser /> : route.menu ? <Menu key={design} /> : <Landing />}
+      {route.menu ? <Menu /> : <Landing />}
     </AppContext.Provider>
-  )
-}
-
-/** Only for showing the designs to the owner. It goes once he picks one. */
-function Chooser() {
-  const { lang, t, toggleLang } = useApp()
-  return (
-    <main className="chooser">
-      <button type="button" className="lang-toggle" onClick={toggleLang} lang={lang === 'ar' ? 'en' : 'ar'}>
-        {t('switchLanguage')}
-      </button>
-      <h1>{t('sampleChooser')}</h1>
-      <ul>
-        {(['a', 'b'] as const).map((id) => (
-          <li key={id}>
-            <a href={`#${id}`} className={`choice choice-${id}`}>
-              <strong>{t(id === 'a' ? 'sampleA' : 'sampleB')}</strong>
-              <span>{t(id === 'a' ? 'sampleAText' : 'sampleBText')}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </main>
   )
 }
