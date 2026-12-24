@@ -51,8 +51,18 @@
   border-radius: 0;
 }
 
+.landing-top .lang-toggle {
+  border-color: #4a4440;
+  background: transparent;
+  color: #fff;
+}
+
+.landing-top :focus-visible {
+  outline-color: var(--accent);
+}
+
 /* Without room for the logo, the red rule stays under the name. */
-@media (max-height: 689px) {
+@media (max-height: 559px) {
   .landing-head {
     padding-bottom: 18px;
     border-bottom: 3px solid var(--primary);

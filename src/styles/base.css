@@ -216,6 +216,9 @@ button:disabled {
 }
 
 .landing-top {
+  margin: -16px -20px -16px;
+  padding: 12px 20px 0;
+  background: #000;
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -302,7 +305,36 @@ button:disabled {
   object-fit: contain;
 }
 
-@media (max-height: 689px) {
+@media (max-height: 719px) {
+  .landing {
+    gap: 12px;
+  }
+
+  .landing-top {
+    margin-block: -16px -12px;
+  }
+
+  .landing-logo {
+    min-height: 64px;
+  }
+
+  .circle-face {
+    width: 68px;
+    height: 68px;
+  }
+
+  .circle-face svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  .map-pin {
+    width: 48px;
+    height: 48px;
+  }
+}
+
+@media (max-height: 559px) {
   .landing-logo {
     display: none;
   }
@@ -446,26 +478,23 @@ button:disabled {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 700px) {
   .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (min-width: 900px) {
-  .grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
+/* One row per dish: small photo, name, ingredients and price, then add. Tapping opens the big photo. */
 .card {
   display: flex;
-  flex-direction: column;
-  overflow: hidden;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  padding-inline-end: 10px;
   border-radius: var(--radius);
   background: var(--surface);
 }
@@ -473,19 +502,26 @@ button:disabled {
 .card-open {
   display: flex;
   flex: 1;
-  flex-direction: column;
-  justify-content: flex-start;
-  width: 100%;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
   text-align: start;
 }
 
 .card .photo {
-  width: 100%;
-  aspect-ratio: 1;
+  flex: none;
+  width: 88px;
+  height: 88px;
+  border-radius: 10px;
+}
+
+.card-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
 }
 
 .card h3 {
-  padding: 8px 10px 0;
   font-size: 1rem;
   line-height: 1.5;
 }
@@ -493,18 +529,9 @@ button:disabled {
 .card .ingredients {
   display: -webkit-box;
   overflow: hidden;
-  padding: 0 10px;
   line-height: 1.5;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-}
-
-.card-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px;
-  padding-inline-start: 10px;
 }
 
 /* Offers */
@@ -1164,16 +1191,6 @@ em[role='alert'] {
 }
 
 /* A dish left alone on its row takes the whole row. */
-@media (max-width: 639px) {
-  .grid > .card:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
-
-  .grid > .card:last-child:nth-child(odd) .photo {
-    aspect-ratio: 16 / 9;
-  }
-}
-
 /* The quantity and the add button stay in reach on short phones. */
 .item-sheet .sheet-body {
   padding-bottom: 0;
@@ -1187,40 +1204,9 @@ em[role='alert'] {
   background: var(--bg);
 }
 
-/* Short rows: name and ingredients, then price and add. Tapping the row opens the dish. */
-.card-row {
-  grid-column: 1 / -1;
-  flex-direction: row;
-  align-items: center;
-}
-
-.card-row .card-open {
-  min-width: 0;
-  padding-block: 6px 10px;
-}
-
-.card-row .card-foot {
-  flex: none;
-  gap: 12px;
-}
-
-@media (min-width: 900px) {
-  .grid-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .grid-list .card-row {
-    grid-column: auto;
-  }
-}
-
 /* Without a photo the close button needs its own line. */
 .item-detail.no-photo {
   padding-top: 52px;
-}
-
-.grid + .grid {
-  margin-top: 12px;
 }
 
 /* Very narrow screens: keep the restaurant's name on one line. */
@@ -1244,5 +1230,38 @@ em[role='alert'] {
 
   .menu-head .lang-toggle {
     padding-inline: 8px;
+  }
+}
+
+.item-actions {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.item-actions .button-primary {
+  flex: 1 1 200px;
+  white-space: nowrap;
+}
+
+.item-sheet textarea {
+  resize: none;
+}
+
+@media (max-width: 359px) {
+  .card .photo {
+    width: 72px;
+    height: 72px;
+  }
+}
+
+@media (max-width: 359px) {
+  .map-link {
+    gap: 8px;
+    padding-inline: 10px;
+    font-size: 0.9375rem;
+  }
+
+  .item-actions {
+    gap: 8px;
   }
 }

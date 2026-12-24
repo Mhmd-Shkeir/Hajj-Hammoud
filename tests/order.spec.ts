@@ -112,13 +112,15 @@ test('a refused location still lets the customer type an address', async ({ page
   await expect(page.locator('.location em')).toBeVisible()
 })
 
-test('drinks are short rows, and opening one shows its photo', async ({ page }) => {
+test('every dish is a row with a small photo that opens big', async ({ page }) => {
   await page.goto('/#menu')
+  const rows = page.locator('.card')
+  await expect(rows.first()).toBeVisible()
+  expect(await rows.locator('.photo').count()).toBe(await rows.count())
   const drink = page.locator('[data-item="7355f258-4120-4a8b-9d23-bb62f065665a"]')
-  await expect(drink).toHaveClass(/card-row/)
-  await expect(drink.locator('img')).toHaveCount(0)
+  expect((await drink.locator('.photo').boundingBox())!.width).toBeLessThanOrEqual(90)
   await drink.locator('.card-open').click()
-  await expect(page.locator('dialog.item-sheet img')).toBeVisible()
+  expect((await page.locator('dialog.item-sheet img').boundingBox())!.width).toBeGreaterThan(250)
 })
 
 test('an emptied order offers today\'s dishes', async ({ page }) => {
