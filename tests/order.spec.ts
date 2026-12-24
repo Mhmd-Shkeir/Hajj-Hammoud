@@ -53,7 +53,7 @@ test('notes keep items separate, and the order reads correctly', async ({ page }
   // Every line shows its note box with an example; the last piece of a line shows a bin instead of minus.
   const notes = page.locator('.cart-lines .cart-note input')
   await expect(notes).toHaveCount(3)
-  await expect(notes.first()).toHaveAttribute('placeholder', /دون بصل/)
+  await expect(notes.first()).toHaveAttribute('placeholder', /بلا بصل/)
   await expect(page.locator('.cart-lines li').first().getByRole('button', { name: 'حذف' })).toBeVisible()
 
   await page.locator('.cart-next').click()
@@ -140,4 +140,15 @@ test('paying by Whish on delivery waits for the confirmed total', async ({ page 
   await expect(page.locator('.whish p').first()).toContainText('حوّل المبلغ إلى هذا الرقم عبر')
   await page.getByText('توصيل', { exact: true }).click()
   await expect(page.locator('.whish p').first()).toContainText('أرسل الطلب أولاً')
+})
+
+test('worded buttons in the order stay on one line', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.goto('/#menu')
+  await page.locator('[data-item="54435ffc-347e-43dd-8eee-c704a18cd508"] button.add').click()
+  await page.locator('[data-item="54435ffc-347e-43dd-8eee-c704a18cd508"] button.add').click()
+  await page.locator('.cart-bar').click()
+  for (const button of await page.locator('.cart-sheet .button-text').all()) {
+    expect((await button.boundingBox())!.height).toBeLessThanOrEqual(48)
+  }
 })

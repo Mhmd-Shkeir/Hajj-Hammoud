@@ -137,7 +137,17 @@ button:disabled {
   transform: translateY(1px);
 }
 
-.button-text,
+.button-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .icon-button {
   display: grid;
   place-items: center;
@@ -893,8 +903,7 @@ em[role='alert'] {
 }
 
 .clear {
-  display: flex;
-  margin: 0 auto;
+  margin: 4px auto;
   color: var(--muted);
 }
 
@@ -1212,4 +1221,28 @@ em[role='alert'] {
 
 .grid + .grid {
   margin-top: 12px;
+}
+
+/* Very narrow screens: keep the restaurant's name on one line. */
+@media (max-width: 359px) {
+  .menu-head-inner {
+    gap: 4px;
+    padding-inline: 10px;
+  }
+
+  .menu-head .head-logo {
+    width: 56px;
+  }
+
+  .menu-head h1 {
+    font-size: 1rem;
+  }
+
+  .menu-head p {
+    font-size: 0.75rem;
+  }
+
+  .menu-head .lang-toggle {
+    padding-inline: 8px;
+  }
 }
