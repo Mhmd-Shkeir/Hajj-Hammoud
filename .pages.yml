@@ -27,7 +27,7 @@ content:
         fields:
           - { name: ar, label: Arabic - عربي, type: string, required: true }
           - { name: en, label: English, type: string, required: true }
-      - { name: price, label: Price in Lebanese pounds (L.L.), type: number, required: true, options: { min: 0 } }
+      - { name: price, label: "Price in Lebanese pounds (L.L.) - 0 hides the dish until you know it", type: number, required: true, options: { min: 0 } }
       - name: category
         label: Category
         type: reference
@@ -37,6 +37,7 @@ content:
           value: "{id}"
           label: "{fields.name.ar}"
       - { name: image, label: Photo (optional), type: image }
+      - { name: topSeller, label: "Top seller - الأكثر مبيعاً (shows a star)", type: boolean }
       - name: description
         label: Short description
         type: object

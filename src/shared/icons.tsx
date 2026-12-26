@@ -19,6 +19,12 @@ function Line({ children, ...props }: SVGProps<SVGSVGElement>) {
   )
 }
 
+export const StarIcon = () => (
+  <Line fill="currentColor" strokeWidth="1">
+    <path d="M12 3l2.700 5.700 6.300.800-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.800z" />
+  </Line>
+)
+
 export const PlusIcon = () => (
   <Line>
     <path d="M12 5v14M5 12h14" />

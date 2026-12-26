@@ -16,6 +16,7 @@ export interface Item {
   name: Localized
   description: Localized
   ingredients: Localized
+  topSeller: boolean
 }
 
 export interface Category {
@@ -55,11 +56,7 @@ export const restaurant: Restaurant = {
   deliveryFee: (restaurantJson as Partial<Restaurant>).deliveryFee ?? null,
 }
 
-export const categories: Category[] = (categoriesJson as Partial<Category>[]).map((category) => ({
-  id: category.id || text(category.name).en,
-  name: text(category.name),
-}))
-
+// A dish without a price is not shown yet, so nobody can order it for nothing.
 export const items: Item[] = (itemsJson as Partial<Item>[]).map((item) => ({
   id: item.id || text(item.name).en,
   category: item.category ?? '',
@@ -68,7 +65,16 @@ export const items: Item[] = (itemsJson as Partial<Item>[]).map((item) => ({
   name: text(item.name),
   description: text(item.description),
   ingredients: text(item.ingredients),
-}))
+  topSeller: item.topSeller === true,
+})).filter((item) => item.price > 0)
+
+// A section with nothing to show is left out of the menu and its tabs.
+export const categories: Category[] = (categoriesJson as Partial<Category>[])
+  .map((category) => ({
+    id: category.id || text(category.name).en,
+    name: text(category.name),
+  }))
+  .filter((category) => items.some((item) => item.category === category.id))
 
 const itemsById = new Map(items.map((item) => [item.id, item]))
 export const findItem = (id: string) => itemsById.get(id)

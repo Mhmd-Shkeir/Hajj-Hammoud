@@ -4,6 +4,7 @@ import { formatPrice, type Item } from '../lib/data'
 import { Photo } from './Photo'
 import { Sheet } from './Sheet'
 import { Stepper } from './Stepper'
+import { TopSeller } from './TopSeller'
 
 interface ItemSheetProps {
   item: Item | null
@@ -39,6 +40,7 @@ function ItemDetail({ item, onClose, onAdded }: { item: Item; onClose: () => voi
       {item.image && <Photo id={item.image} alt={item.name[lang]} eager className="item-photo" />}
 
       <div className="item-card">
+        {item.topSeller && <TopSeller />}
         <div className="item-heading">
           <h2>{item.name[lang]}</h2>
           <strong className="price">{formatPrice(item.price)}</strong>

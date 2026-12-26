@@ -7,7 +7,7 @@
     },
     "price": 450000,
     "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
-    "image": "photos-original/dish-lebanese-burger.jpg",
+    "image": "photos-original/burger-lebanese-burger.jpg",
     "description": {
       "ar": "",
       "en": ""
@@ -25,7 +25,7 @@
     },
     "price": 490000,
     "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
-    "image": "photos-original/dish-classic-burger.jpg",
+    "image": "photos-original/burger-classic-burger.jpg",
     "description": {
       "ar": "",
       "en": ""
@@ -43,7 +43,7 @@
     },
     "price": 480000,
     "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
-    "image": "photos-original/dish-chicken-breast-burger.jpg",
+    "image": "photos-original/burger-chicken-breast-burger.jpg",
     "description": {
       "ar": "",
       "en": ""
@@ -61,7 +61,7 @@
     },
     "price": 590000,
     "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
-    "image": "photos-original/dish-hajj-hamoud-burger.jpg",
+    "image": "photos-original/burger-hajj-hamoud-burger.jpg",
     "description": {
       "ar": "",
       "en": ""
@@ -69,7 +69,8 @@
     "ingredients": {
       "ar": "قطعة لحمة مشوية، موزريلا باتي، تشيبس، صوص كوكتيل، كبيس، هالبينو، خس أيسبرغ، هاني ماستارد",
       "en": "Grilled beef patty, mozzarella patty, chips, cocktail sauce, pickles, jalapeño, iceberg lettuce, honey mustard"
-    }
+    },
+    "topSeller": true
   },
   {
     "id": "9f16d2ef-7184-4498-a49d-cc4e9c5afc36",
@@ -79,7 +80,7 @@
     },
     "price": 750000,
     "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
-    "image": "photos-original/dish-double-cheese-burger.jpg",
+    "image": "photos-original/burger-double-cheese-burger.jpg",
     "description": {
       "ar": "",
       "en": ""
@@ -87,7 +88,8 @@
     "ingredients": {
       "ar": "قطعتان من اللحم، ميكس جبنة بين كل قطعة، خس، تشيبس، صوص الحج حمود، كبيس",
       "en": "Two beef patties with mixed cheese between them, lettuce, chips, Hajj Hamoud sauce, pickles"
-    }
+    },
+    "topSeller": true
   },
   {
     "id": "61d4eecb-4fdf-4d3c-a6e7-6dcb6fe5e121",
@@ -97,7 +99,7 @@
     },
     "price": 690000,
     "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
-    "image": "photos-original/dish-mushroom-burger.jpg",
+    "image": "photos-original/burger-mushroom-burger.jpg",
     "description": {
       "ar": "",
       "en": ""
@@ -105,7 +107,8 @@
     "ingredients": {
       "ar": "قطعة لحمة، صوص فطر طبيعي، كريمة فطر، فطر مشوي، جبنة إمنتال، خس، صوص حج حمود",
       "en": "Beef patty, mushroom sauce, mushroom cream, grilled mushrooms, emmental, lettuce, Hajj Hamoud sauce"
-    }
+    },
+    "topSeller": true
   },
   {
     "id": "1d4bc9c7-5e31-44da-9a60-000ccdd4875c",
@@ -115,7 +118,7 @@
     },
     "price": 450000,
     "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
-    "image": "photos-original/dish-zinger.jpg",
+    "image": "photos-original/burger-zinger.jpg",
     "description": {
       "ar": "",
       "en": ""
@@ -133,7 +136,7 @@
     },
     "price": 470000,
     "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
-    "image": "photos-original/dish-bbq-zinger.jpg",
+    "image": "photos-original/burger-bbq-zinger.jpg",
     "description": {
       "ar": "",
       "en": ""
@@ -151,7 +154,7 @@
     },
     "price": 470000,
     "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
-    "image": "photos-original/dish-spicy-zinger.jpg",
+    "image": "photos-original/burger-spicy-zinger.jpg",
     "description": {
       "ar": "",
       "en": ""
@@ -169,7 +172,7 @@
     },
     "price": 590000,
     "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
-    "image": "photos-original/dish-zinger-supreme.jpg",
+    "image": "photos-original/burger-zinger-supreme.jpg",
     "description": {
       "ar": "",
       "en": ""
@@ -177,7 +180,8 @@
     "ingredients": {
       "ar": "صدر دجاج مقرمش، موزريلا باتي، حبش مدخن، صوص حج حمود، خردل، صوص باربكيو، خس، كبيس",
       "en": "Crispy chicken breast, mozzarella patty, smoked turkey, Hajj Hamoud sauce, mustard, BBQ sauce, lettuce, pickles"
-    }
+    },
+    "topSeller": true
   },
   {
     "id": "50659ec9-321a-4594-8348-6531b7924931",
@@ -187,7 +191,7 @@
     },
     "price": 500000,
     "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
-    "image": "photos-original/dish-escalope-burger.jpg",
+    "image": "photos-original/burger-escalope-burger.jpg",
     "description": {
       "ar": "",
       "en": ""
@@ -205,7 +209,7 @@
     },
     "price": 550000,
     "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
-    "image": "photos-original/sandwich-fahita.jpg",
+    "image": "photos-original/sandwich-fahita-4.jpg",
     "description": {
       "ar": "",
       "en": ""
@@ -213,7 +217,8 @@
     "ingredients": {
       "ar": "دجاج مشوي، جبنة موزريلا، فليفلة، بصل، صوص أفوكا",
       "en": "Grilled chicken, mozzarella, peppers, onion, avocado sauce"
-    }
+    },
+    "topSeller": true
   },
   {
     "id": "b808f1bd-b96e-4561-94b2-aa4d96c07b29",
@@ -367,7 +372,7 @@
     },
     "price": 700000,
     "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
-    "image": "photos-original/sandwich-philadelphia-2.jpg",
+    "image": "photos-original/sandwich-philadelphia-4.jpg",
     "description": {
       "ar": "",
       "en": ""
@@ -375,7 +380,8 @@
     "ingredients": {
       "ar": "قطع لحمة، جبنة موزريلا، صوص كوكتيل، صوص أفوكا، بصل مشوي",
       "en": "Beef pieces, mozzarella, cocktail sauce, avocado sauce, grilled onion"
-    }
+    },
+    "topSeller": true
   },
   {
     "id": "4f6219a0-23a0-4396-b64f-8869166b613c",
@@ -385,7 +391,7 @@
     },
     "price": 750000,
     "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
-    "image": "photos-original/sandwich-steak-mushroom.jpg",
+    "image": "photos-original/sandwich-steak-mushroom-4.jpg",
     "description": {
       "ar": "",
       "en": ""
@@ -393,7 +399,8 @@
     "ingredients": {
       "ar": "قطع لحم، صوص فطر، فطر مشوي، جبنة إمنتال، صوص حج حمود، خبز باغيت",
       "en": "Beef pieces, mushroom sauce, grilled mushrooms, emmental, Hajj Hamoud sauce, baguette"
-    }
+    },
+    "topSeller": true
   },
   {
     "id": "fefac97f-20f2-416a-973f-dbdb35db43ac",
@@ -501,7 +508,8 @@
     "ingredients": {
       "ar": "دجاج مقرمش، خبز تورتيلا، خس، كبيس، تشدر مبروش، باربكيو، صوص كوكتيل، صوص هاني ماستر",
       "en": "Crispy chicken, tortilla, lettuce, pickles, grated cheddar, BBQ, cocktail and honey mustard sauce"
-    }
+    },
+    "topSeller": true
   },
   {
     "id": "42db2734-45f4-4637-829d-2945f2beb8c0",
@@ -519,7 +527,8 @@
     "ingredients": {
       "ar": "كرسبي مقرمش، بطاطا، سلطة مايونيز، ثوم، صوص كوكتيل",
       "en": "Crispy chicken, fries, mayo salad, garlic, cocktail sauce"
-    }
+    },
+    "topSeller": true
   },
   {
     "id": "51b8482a-24b0-45f0-9d80-d27be13d5be8",
@@ -573,7 +582,8 @@
     "ingredients": {
       "ar": "صدر دجاج مقرمش اسكالوب، ثوم، مايونيز، جبنة بخبزة فرنجية مقطعة. سرفيس: كبيس، ثوم، بطاطا، سلطة مايونيز",
       "en": "Crispy escalope, garlic, mayonnaise and cheese in sliced French bread. Served with pickles, garlic, fries, mayo salad"
-    }
+    },
+    "topSeller": true
   },
   {
     "id": "f1d2b65b-0de7-440c-aa03-4f4289e2d256",
@@ -645,7 +655,8 @@
     "ingredients": {
       "ar": "٢٥٠ غرام صدر دجاج مشوي، خضار مشوي، بطاطا مشوية، بروكلي، جزر، كوسى",
       "en": "250 g grilled chicken breast, grilled vegetables and potato, broccoli, carrot, zucchini"
-    }
+    },
+    "topSeller": true
   },
   {
     "id": "f9ad044b-59bd-4d67-a375-8f6205b26456",
@@ -735,6 +746,186 @@
     "ingredients": {
       "ar": "دجاج فروج مشوي، ٢٥٠ غرام رز أصفر مدخن، صوص رز، ثوم، صوص حر",
       "en": "Grilled chicken, 250 g smoked rice, rice sauce, garlic, hot sauce"
+    }
+  },
+  {
+    "id": "c1b9b55b-9151-4997-ae51-a290f4e6f76b",
+    "name": {
+      "ar": "حج حمود تشيكن فرايز",
+      "en": "Hajj Hamoud Chicken Fries"
+    },
+    "price": 700000,
+    "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
+    "image": "photos-original/meal-chicken-fries.jpg",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "بطاطا مقلية، قطع دجاج كرسبي مقرمش، مغطى بالصوصات، صوص كوكتيل، صوص باربكيو، صوص هاني ماستر، صوص تشدر، كاتشب، كبيس، هالبينو",
+      "en": "Fries and crispy chicken pieces covered in sauce: cocktail, barbecue, honey mustard and cheddar sauces, ketchup, pickles, jalapeño"
+    }
+  },
+  {
+    "id": "651f79ed-8995-4589-ba39-99ce5e95c5ec",
+    "name": {
+      "ar": "حج حمود صوص فرايز",
+      "en": "Hajj Hamoud Sauce Fries"
+    },
+    "price": 480000,
+    "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
+    "image": "photos-original/meal-sauce-fries.jpg",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "بطاطا مقلية مغطسة بالصوصات، صوص كوكتيل، صوص باربكيو، صوص هاني ماستر، صوص تشدر، كاتشب، كبيس، هالبينو",
+      "en": "Fries dipped in sauce: cocktail, barbecue, honey mustard and cheddar sauces, ketchup, pickles, jalapeño"
+    }
+  },
+  {
+    "id": "3c2aa0ed-6bc1-4ec2-bcaf-bc82995ffccc",
+    "name": {
+      "ar": "فروج غاز",
+      "en": "Gas-grilled Chicken"
+    },
+    "price": 0,
+    "category": "4a15bb8d-f60e-4ccb-b8f5-6ee0f5ac2d19",
+    "image": "photos-original/farrouj-whole.jpg",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "ثوم، كبيس، صوص حر",
+      "en": "Garlic, pickles, hot sauce"
+    }
+  },
+  {
+    "id": "3a823a6a-e404-4df3-92a1-afd58f860d70",
+    "name": {
+      "ar": "فروج غاز مع بطاطا",
+      "en": "Gas-grilled Chicken with Fries"
+    },
+    "price": 0,
+    "category": "4a15bb8d-f60e-4ccb-b8f5-6ee0f5ac2d19",
+    "image": "photos-original/farrouj-fries.jpg",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "بطاطا مقلية، ثوم، كبيس، صوص حر",
+      "en": "Fries, garlic, pickles, hot sauce"
+    }
+  },
+  {
+    "id": "7cf68225-ef95-4495-b9b0-e231da12c23d",
+    "name": {
+      "ar": "فروج غاز مع رز و بطاطا",
+      "en": "Gas-grilled Chicken with Rice and Fries"
+    },
+    "price": 0,
+    "category": "4a15bb8d-f60e-4ccb-b8f5-6ee0f5ac2d19",
+    "image": "photos-original/farrouj-rice-fries.jpg",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "رز أصفر مدخن، بطاطا مقلية، ثوم، كبيس، صوص حر",
+      "en": "Smoked yellow rice, fries, garlic, pickles, hot sauce"
+    }
+  },
+  {
+    "id": "98724d0f-5d49-4dcf-b3d1-9d33ff841d92",
+    "name": {
+      "ar": "٢ فروج غاز مع رز و بطاطا",
+      "en": "2 Gas-grilled Chickens with Rice and Fries"
+    },
+    "price": 0,
+    "category": "4a15bb8d-f60e-4ccb-b8f5-6ee0f5ac2d19",
+    "image": "photos-original/farrouj-two.jpg",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "ثوم، كبيس، صوص حر",
+      "en": "Garlic, pickles, hot sauce"
+    }
+  },
+  {
+    "id": "00e6627a-cbb2-4f42-bcc2-8915e33b5f41",
+    "name": {
+      "ar": "نص فروج",
+      "en": "Half Chicken"
+    },
+    "price": 0,
+    "category": "4a15bb8d-f60e-4ccb-b8f5-6ee0f5ac2d19",
+    "image": "photos-original/farrouj-half.jpg",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "ثوم، كبيس، صوص حر",
+      "en": "Garlic, pickles, hot sauce"
+    }
+  },
+  {
+    "id": "7dc823fd-ae86-4b17-83ab-afb6c3692adc",
+    "name": {
+      "ar": "نص فروج مع رز و بطاطا",
+      "en": "Half Chicken with Rice and Fries"
+    },
+    "price": 0,
+    "category": "4a15bb8d-f60e-4ccb-b8f5-6ee0f5ac2d19",
+    "image": "photos-original/farrouj-half-rice-fries.jpg",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "رز أصفر مدخن، بطاطا مقلية، ثوم، كبيس، صوص حر",
+      "en": "Smoked yellow rice, fries, garlic, pickles, hot sauce"
+    }
+  },
+  {
+    "id": "95848007-63a4-4de3-a118-01f724603fe2",
+    "name": {
+      "ar": "نص فروج مع رز",
+      "en": "Half Chicken with Rice"
+    },
+    "price": 0,
+    "category": "4a15bb8d-f60e-4ccb-b8f5-6ee0f5ac2d19",
+    "image": "photos-original/farrouj-half-rice.jpg",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "رز أصفر مدخن، بطاطا مقلية، ثوم، كبيس، صوص حر",
+      "en": "Smoked yellow rice, fries, garlic, pickles, hot sauce"
+    }
+  },
+  {
+    "id": "29a661c7-fc09-4ac1-86df-609b6ec62be2",
+    "name": {
+      "ar": "نص فروج مع بطاطا",
+      "en": "Half Chicken with Fries"
+    },
+    "price": 0,
+    "category": "4a15bb8d-f60e-4ccb-b8f5-6ee0f5ac2d19",
+    "image": "photos-original/farrouj-half-fries.jpg",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "بطاطا مقلية، ثوم، كبيس، صوص حر",
+      "en": "Fries, garlic, pickles, hot sauce"
     }
   },
   {

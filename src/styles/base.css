@@ -557,6 +557,27 @@ button:disabled {
   min-width: 0;
 }
 
+/* The logo's gold on black, like the printed menu's star. */
+.top-seller {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  align-self: flex-start;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #000;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.top-seller svg {
+  width: 12px;
+  height: 12px;
+}
+
 .card h3 {
   font-size: 1rem;
   line-height: 1.5;

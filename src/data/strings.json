@@ -61,7 +61,8 @@
     "details": "التفاصيل",
     "offer": "عرض",
     "language": "اللغة",
-    "follow": "تابعنا"
+    "follow": "تابعنا",
+    "topSeller": "الأكثر مبيعاً"
   },
   "en": {
     "emptyTitle": "Your order is empty",
@@ -125,6 +126,7 @@
     "details": "Details",
     "offer": "Offer",
     "language": "Language",
-    "follow": "Follow us"
+    "follow": "Follow us",
+    "topSeller": "Top seller"
   }
 }

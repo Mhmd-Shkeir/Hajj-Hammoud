@@ -8,6 +8,7 @@ import { ItemSheet } from '../shared/ItemSheet'
 import { Logo } from '../shared/Logo'
 import { Offers } from '../shared/Offers'
 import { Photo } from '../shared/Photo'
+import { TopSeller } from '../shared/TopSeller'
 import { useMenu } from '../shared/useMenu'
 
 /** The menu page. */
@@ -61,6 +62,7 @@ export function Menu() {
                   <button type="button" className="card-open" onClick={() => menu.setOpenItem(item)}>
                     <Photo id={item.image} alt="" small />
                     <span className="card-text">
+                      {item.topSeller && <TopSeller />}
                       <h3>{item.name[lang]}</h3>
                       <span className="ingredients">{item.ingredients[lang]}</span>
                       <span className="price">{formatPrice(item.price)}</span>
