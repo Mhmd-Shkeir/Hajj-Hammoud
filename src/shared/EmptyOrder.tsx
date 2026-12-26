@@ -1,5 +1,5 @@
 import { useApp } from '../app/context'
-import { findItem, formatPrice, offers } from '../lib/data'
+import { findItem, offers, priceText } from '../lib/data'
 import { BagIcon, PlusIcon } from './icons'
 import { Photo } from './Photo'
 
@@ -26,7 +26,7 @@ export function EmptyOrder({ onClose }: { onClose: () => void }) {
                   <Photo id={item.image} alt="" small />
                   <span className="empty-offer-text">
                     <strong>{offer.title[lang]}</strong>
-                    <span className="price">{formatPrice(item.price)}</span>
+                    <span className="price">{priceText(item, lang)}</span>
                   </span>
                   <button
                     type="button"

@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { useApp } from '../app/context'
-import { findItem, formatPrice, offers, type Item } from '../lib/data'
+import { findItem, offers, priceText, type Item } from '../lib/data'
 import { Photo } from './Photo'
 
 /** A swipeable strip. It never moves on its own. */
@@ -39,7 +39,7 @@ export function Offers({ onOpen }: { onOpen: (item: Item) => void }) {
                 <span className="offer-text">
                   <strong>{offer.title[lang]}</strong>
                   <span>{offer.text[lang]}</span>
-                  <b>{formatPrice(item.price)}</b>
+                  <b>{priceText(item, lang)}</b>
                 </span>
               </button>
             </li>

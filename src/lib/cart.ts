@@ -73,5 +73,7 @@ export function loadCart(): CartLine[] {
 
 export const cartCount = (lines: CartLine[]) => lines.reduce((sum, line) => sum + line.qty, 0)
 
+export const hasDailyPrice = (lines: CartLine[]) => lines.some((line) => findItem(line.itemId)?.dailyPrice)
+
 export const cartTotal = (lines: CartLine[]) =>
   lines.reduce((sum, line) => sum + line.qty * (findItem(line.itemId)?.price ?? 0), 0)

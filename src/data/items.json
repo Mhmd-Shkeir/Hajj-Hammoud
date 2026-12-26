@@ -202,6 +202,24 @@
     }
   },
   {
+    "id": "df743a52-b475-4570-8114-9728ff98b785",
+    "name": {
+      "ar": "برغر سجق",
+      "en": "Sujuk Burger"
+    },
+    "price": 450000,
+    "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
+    "image": "photos-original/burger-sujuk.jpg",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "سجق لحمة، خس، كبيس، مايونيز، بندورة، ثوم على الطلب",
+      "en": "Beef sujuk sausage, lettuce, pickles, mayonnaise, tomato, garlic on request"
+    }
+  },
+  {
     "id": "1cc38017-461b-4822-9d44-a0dccd42633b",
     "name": {
       "ar": "فاهيتا",
@@ -512,6 +530,24 @@
     "topSeller": true
   },
   {
+    "id": "90adf496-0109-415a-9b26-371862b299b7",
+    "name": {
+      "ar": "ساندويش سجق",
+      "en": "Sujuk Sandwich"
+    },
+    "price": 450000,
+    "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
+    "image": "photos-original/sandwich-sujuk.jpg",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "سجق لحمة، خس، كبيس، مايونيز، بندورة، ثوم على الطلب",
+      "en": "Beef sujuk sausage, lettuce, pickles, mayonnaise, tomato, garlic on request"
+    }
+  },
+  {
     "id": "42db2734-45f4-4637-829d-2945f2beb8c0",
     "name": {
       "ar": "كرسبي ٣ قطع",
@@ -800,7 +836,8 @@
     "ingredients": {
       "ar": "ثوم، كبيس، صوص حر",
       "en": "Garlic, pickles, hot sauce"
-    }
+    },
+    "dailyPrice": true
   },
   {
     "id": "3a823a6a-e404-4df3-92a1-afd58f860d70",
@@ -818,7 +855,8 @@
     "ingredients": {
       "ar": "بطاطا مقلية، ثوم، كبيس، صوص حر",
       "en": "Fries, garlic, pickles, hot sauce"
-    }
+    },
+    "dailyPrice": true
   },
   {
     "id": "7cf68225-ef95-4495-b9b0-e231da12c23d",
@@ -834,9 +872,10 @@
       "en": ""
     },
     "ingredients": {
-      "ar": "رز أصفر مدخن، بطاطا مقلية، ثوم، كبيس، صوص حر",
-      "en": "Smoked yellow rice, fries, garlic, pickles, hot sauce"
-    }
+      "ar": "رز أصفر مدخن، بطاطا مقلية، ثوم، كبيس، صوص حر، صوص رز",
+      "en": "Smoked yellow rice, fries, garlic, pickles, hot sauce, rice sauce"
+    },
+    "dailyPrice": true
   },
   {
     "id": "98724d0f-5d49-4dcf-b3d1-9d33ff841d92",
@@ -852,9 +891,10 @@
       "en": ""
     },
     "ingredients": {
-      "ar": "ثوم، كبيس، صوص حر",
-      "en": "Garlic, pickles, hot sauce"
-    }
+      "ar": "ثوم، كبيس، صوص حر، صوص رز",
+      "en": "Garlic, pickles, hot sauce, rice sauce"
+    },
+    "dailyPrice": true
   },
   {
     "id": "00e6627a-cbb2-4f42-bcc2-8915e33b5f41",
@@ -872,7 +912,8 @@
     "ingredients": {
       "ar": "ثوم، كبيس، صوص حر",
       "en": "Garlic, pickles, hot sauce"
-    }
+    },
+    "dailyPrice": true
   },
   {
     "id": "7dc823fd-ae86-4b17-83ab-afb6c3692adc",
@@ -888,9 +929,10 @@
       "en": ""
     },
     "ingredients": {
-      "ar": "رز أصفر مدخن، بطاطا مقلية، ثوم، كبيس، صوص حر",
-      "en": "Smoked yellow rice, fries, garlic, pickles, hot sauce"
-    }
+      "ar": "رز أصفر مدخن، بطاطا مقلية، ثوم، كبيس، صوص حر، صوص رز",
+      "en": "Smoked yellow rice, fries, garlic, pickles, hot sauce, rice sauce"
+    },
+    "dailyPrice": true
   },
   {
     "id": "95848007-63a4-4de3-a118-01f724603fe2",
@@ -906,9 +948,10 @@
       "en": ""
     },
     "ingredients": {
-      "ar": "رز أصفر مدخن، بطاطا مقلية، ثوم، كبيس، صوص حر",
-      "en": "Smoked yellow rice, fries, garlic, pickles, hot sauce"
-    }
+      "ar": "رز أصفر مدخن، بطاطا مقلية، ثوم، كبيس، صوص حر، صوص رز",
+      "en": "Smoked yellow rice, fries, garlic, pickles, hot sauce, rice sauce"
+    },
+    "dailyPrice": true
   },
   {
     "id": "29a661c7-fc09-4ac1-86df-609b6ec62be2",
@@ -926,7 +969,8 @@
     "ingredients": {
       "ar": "بطاطا مقلية، ثوم، كبيس، صوص حر",
       "en": "Fries, garlic, pickles, hot sauce"
-    }
+    },
+    "dailyPrice": true
   },
   {
     "id": "31d3d368-aeae-4f84-9102-c0b7baca268a",

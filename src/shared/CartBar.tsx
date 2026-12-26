@@ -1,10 +1,10 @@
 import { useApp } from '../app/context'
-import { cartCount, cartTotal } from '../lib/cart'
-import { formatPrice } from '../lib/data'
+import { cartCount, cartTotal, hasDailyPrice } from '../lib/cart'
+import { totalText } from '../lib/data'
 import { BagIcon } from './icons'
 
 export function CartBar({ onOpen, toast }: { onOpen: () => void; toast: string }) {
-  const { t, lines } = useApp()
+  const { lang, t, lines } = useApp()
   const count = cartCount(lines)
 
   return (
@@ -18,7 +18,7 @@ export function CartBar({ onOpen, toast }: { onOpen: () => void; toast: string }
           <span>
             {t('viewCart')} ({count})
           </span>
-          <strong>{formatPrice(cartTotal(lines))}</strong>
+          <strong>{totalText(cartTotal(lines), hasDailyPrice(lines), lang, true)}</strong>
         </button>
       )}
     </div>

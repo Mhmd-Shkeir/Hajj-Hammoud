@@ -62,7 +62,12 @@
     "offer": "عرض",
     "language": "اللغة",
     "follow": "تابعنا",
-    "topSeller": "الأكثر مبيعاً"
+    "topSeller": "الأكثر مبيعاً",
+    "dailyPrice": "السعر حسب اليوم",
+    "toConfirm": "يحدده المطعم",
+    "dailyShort": "سعر اليوم",
+    "dailyNote": "أصناف «السعر حسب اليوم» غير محسوبة في المجموع، يؤكد المطعم سعرها على واتساب.",
+    "whishStepsConfirm": "أرسل الطلب أولاً، وسيؤكد لك المطعم المجموع على واتساب. بعدها حوّل المبلغ إلى هذا الرقم وأرسل صورة التحويل."
   },
   "en": {
     "emptyTitle": "Your order is empty",
@@ -127,6 +132,11 @@
     "offer": "Offer",
     "language": "Language",
     "follow": "Follow us",
-    "topSeller": "Top seller"
+    "topSeller": "Top seller",
+    "dailyPrice": "Price of the day",
+    "toConfirm": "Confirmed by us",
+    "dailyShort": "daily price",
+    "dailyNote": "Price-of-the-day dishes are not in the total. The restaurant confirms their price on WhatsApp.",
+    "whishStepsConfirm": "Send your order first. The restaurant confirms the total on WhatsApp, then you transfer it to this number and send a screenshot."
   }
 }

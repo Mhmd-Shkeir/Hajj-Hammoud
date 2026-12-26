@@ -9,6 +9,8 @@
   --primary: #c92a45;
   --on-primary: #ffffff;
   --accent: #edcd63;
+  /* Behind the best sellers: a deeper red than the buttons, so white and gold both read on it. */
+  --top: #a3172f;
   --line: #e8e0d2;
   --error: #8f2418;
   --radius: 14px;
@@ -557,17 +559,18 @@ button:disabled {
   min-width: 0;
 }
 
-/* The logo's gold on black, like the printed menu's star. */
+/* A best seller: the whole card turns red, with the logo's gold for its mark and price. */
 .top-seller {
   display: inline-flex;
   align-items: center;
   justify-self: start;
   align-self: flex-start;
   gap: 4px;
-  padding: 1px 8px;
+  margin-bottom: 2px;
+  padding: 2px 10px;
   border-radius: 999px;
-  background: #000;
-  color: var(--accent);
+  background: var(--accent);
+  color: var(--ink);
   font-size: 0.75rem;
   font-weight: 700;
   line-height: 1.7;
@@ -576,6 +579,37 @@ button:disabled {
 .top-seller svg {
   width: 12px;
   height: 12px;
+}
+
+.card.is-top,
+.item-card.is-top {
+  background: var(--top);
+  color: #fff;
+}
+
+.card.is-top .ingredients,
+.item-card.is-top .ingredients {
+  color: #ffe1e5;
+}
+
+.card.is-top .price,
+.item-card.is-top .price {
+  color: var(--accent);
+}
+
+.card.is-top .photo {
+  width: 100px;
+  height: 100px;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.card.is-top .add {
+  background: #fff;
+  color: var(--top);
+}
+
+.card.is-top :focus-visible {
+  outline-color: var(--accent);
 }
 
 .card h3 {
@@ -822,9 +856,14 @@ button:disabled {
 
 .item-heading {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
+}
+
+.item-heading .price {
+  white-space: nowrap;
 }
 
 .item-heading h2 {
@@ -834,6 +873,11 @@ button:disabled {
 .ingredients {
   color: var(--muted);
   font-size: 0.875rem;
+}
+
+/* A price-of-the-day dish has no price on its button. */
+.item-actions .button-primary > :only-child {
+  margin-inline: auto;
 }
 
 .item-actions {
@@ -938,8 +982,14 @@ em[role='alert'] {
 
 .cart-line-top {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px;
+}
+
+.cart-line-top .price {
+  flex: none;
+  white-space: nowrap;
 }
 
 .cart-line-top h3 {

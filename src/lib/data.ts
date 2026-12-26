@@ -17,6 +17,8 @@ export interface Item {
   description: Localized
   ingredients: Localized
   topSeller: boolean
+  /** The price changes during the day, so none is shown; the restaurant confirms it on WhatsApp. */
+  dailyPrice: boolean
 }
 
 export interface Category {
@@ -56,17 +58,19 @@ export const restaurant: Restaurant = {
   deliveryFee: (restaurantJson as Partial<Restaurant>).deliveryFee ?? null,
 }
 
-// A dish without a price is not shown yet, so nobody can order it for nothing.
+// A dish without a price is not shown yet, so nobody can order it for nothing, unless it is
+// marked as priced by the day.
 export const items: Item[] = (itemsJson as Partial<Item>[]).map((item) => ({
   id: item.id || text(item.name).en,
   category: item.category ?? '',
-  price: Number(item.price) || 0,
+  price: item.dailyPrice === true ? 0 : Number(item.price) || 0,
   image: item.image ?? '',
   name: text(item.name),
   description: text(item.description),
   ingredients: text(item.ingredients),
   topSeller: item.topSeller === true,
-})).filter((item) => item.price > 0)
+  dailyPrice: item.dailyPrice === true,
+})).filter((item) => item.dailyPrice || item.price > 0)
 
 // A section with nothing to show is left out of the menu and its tabs.
 export const categories: Category[] = (categoriesJson as Partial<Category>[])
@@ -93,3 +97,15 @@ export const strings: Record<Lang, Record<StringKey, string>> = stringsJson
 
 /** Left-to-right marks keep "450,000 L.L." in that order inside Arabic text. */
 export const formatPrice = (value: number) => `\u200E${value.toLocaleString('en-US')} ${restaurant.currency}\u200E`
+
+/** What a dish shows where its price goes. */
+export const priceText = (item: Item, lang: Lang, qty = 1) =>
+  item.dailyPrice ? strings[lang].dailyPrice : formatPrice(item.price * qty)
+
+/** A sum that leaves out dishes priced by the day says so instead of passing for the whole amount. */
+export const totalText = (sum: number, daily: boolean, lang: Lang, short = false) => {
+  if (!daily) return formatPrice(sum)
+  if (sum === 0) return strings[lang].toConfirm
+  // The order bar has room for the plus only; the order itself explains it.
+  return short ? `${formatPrice(sum)} +` : `${formatPrice(sum)} + ${strings[lang].dailyShort}`
+}

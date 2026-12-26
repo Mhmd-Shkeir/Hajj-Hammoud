@@ -1,5 +1,5 @@
 import { useApp } from '../app/context'
-import { categories, formatPrice, restaurant } from '../lib/data'
+import { categories, priceText, restaurant } from '../lib/data'
 import { CartBar } from '../shared/CartBar'
 import { CartSheet } from '../shared/CartSheet'
 import { Footer } from '../shared/Footer'
@@ -58,14 +58,14 @@ export function Menu() {
             <h2>{section.name[lang]}</h2>
             <div className="grid">
               {section.items.map((item) => (
-                <article key={item.id} className="card" data-item={item.id}>
+                <article key={item.id} className={item.topSeller ? 'card is-top' : 'card'} data-item={item.id}>
                   <button type="button" className="card-open" onClick={() => menu.setOpenItem(item)}>
                     <Photo id={item.image} alt="" small />
                     <span className="card-text">
                       {item.topSeller && <TopSeller />}
                       <h3>{item.name[lang]}</h3>
                       <span className="ingredients">{item.ingredients[lang]}</span>
-                      <span className="price">{formatPrice(item.price)}</span>
+                      <span className="price">{priceText(item, lang)}</span>
                     </span>
                   </button>
                   <button

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useApp } from '../app/context'
-import { cartTotal } from '../lib/cart'
-import { findItem, formatPrice } from '../lib/data'
+import { cartTotal, hasDailyPrice } from '../lib/cart'
+import { findItem, priceText, totalText } from '../lib/data'
 import type { OrderDetails } from '../lib/order'
 import { Checkout } from './Checkout'
 import { EmptyOrder } from './EmptyOrder'
@@ -52,7 +52,7 @@ export function CartSheet({ open, onClose }: { open: boolean; onClose: () => voi
                   <div className="cart-line-main">
                     <div className="cart-line-top">
                       <h3>{item.name[lang]}</h3>
-                      <span className="price">{formatPrice(item.price * line.qty)}</span>
+                      <span className="price">{priceText(item, lang, line.qty)}</span>
                     </div>
                     <Stepper
                       value={line.qty}
@@ -94,8 +94,9 @@ export function CartSheet({ open, onClose }: { open: boolean; onClose: () => voi
           <div className="cart-foot">
             <div className="total-row">
               <span>{t('total')}</span>
-              <strong>{formatPrice(cartTotal(lines))}</strong>
+              <strong>{totalText(cartTotal(lines), hasDailyPrice(lines), lang)}</strong>
             </div>
+            {hasDailyPrice(lines) && <p className="hint">{t('dailyNote')}</p>}
             <button type="button" className="button-primary cart-next" onClick={() => setStep('checkout')}>
               {t('toCheckout')}
             </button>

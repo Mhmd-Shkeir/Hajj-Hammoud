@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { useApp } from '../app/context'
-import { cartTotal } from '../lib/cart'
-import { formatPrice, restaurant } from '../lib/data'
+import { cartTotal, hasDailyPrice } from '../lib/cart'
+import { restaurant, totalText } from '../lib/data'
 import { buildOrderMessage, mapLink, whatsappUrl, type OrderDetails } from '../lib/order'
 import { PinIcon } from './icons'
 
@@ -29,7 +29,7 @@ async function copyText(text: string) {
 }
 
 export function Checkout({ order, onChange }: CheckoutProps) {
-  const { t, lines } = useApp()
+  const { lang, t, lines } = useApp()
   const [location, setLocation] = useState<LocationState>('idle')
   const [copied, setCopied] = useState(false)
   const [tried, setTried] = useState(false)
@@ -44,6 +44,13 @@ export function Checkout({ order, onChange }: CheckoutProps) {
   const nameMissing = order.name.trim() === ''
   const addressMissing = delivery && order.address.trim() === ''
   const total = cartTotal(lines) + (delivery ? (restaurant.deliveryFee ?? 0) : 0)
+  const daily = hasDailyPrice(lines)
+  // Nothing is transferred before the restaurant has said what the order comes to.
+  const whishSteps = daily
+    ? 'whishStepsConfirm'
+    : delivery && restaurant.deliveryFee === null
+      ? 'whishStepsDelivery'
+      : 'whishSteps'
 
   const locate = () => {
     if (!navigator.geolocation) return setLocation('denied')
@@ -137,7 +144,7 @@ export function Checkout({ order, onChange }: CheckoutProps) {
 
       {order.payment === 'whish' && (
         <div className="whish">
-          <p>{t(delivery && restaurant.deliveryFee === null ? 'whishStepsDelivery' : 'whishSteps')}</p>
+          <p>{t(whishSteps)}</p>
           <p className="whish-number" dir="ltr">
             {restaurant.whishNumber}
           </p>
@@ -158,8 +165,9 @@ export function Checkout({ order, onChange }: CheckoutProps) {
 
       <div className="total-row">
         <span>{t('total')}</span>
-        <strong>{formatPrice(total)}</strong>
+        <strong>{totalText(total, daily, lang)}</strong>
       </div>
+      {daily && <p className="hint">{t('dailyNote')}</p>}
       {delivery && restaurant.deliveryFee === null && <p className="hint">{t('deliveryExtra')}</p>}
 
       <a

@@ -154,3 +154,23 @@ test('worded buttons in the order stay on one line', async ({ page }) => {
     expect((await button.boundingBox())!.height).toBeLessThanOrEqual(48)
   }
 })
+
+test('a dish priced by the day shows no price and is left out of the total', async ({ page }) => {
+  await page.goto('/#menu')
+  const chicken = page.locator('.card', { has: page.getByRole('heading', { name: 'فروج غاز', exact: true }) })
+  await expect(chicken.locator('.price')).toHaveText('السعر حسب اليوم')
+  await chicken.locator('button.add').click()
+  await expect(page.locator('.cart-bar strong')).toHaveText('يحدده المطعم')
+
+  await page.locator('[data-item="54435ffc-347e-43dd-8eee-c704a18cd508"] button.add').click()
+  await page.locator('.cart-bar').click()
+  await expect(page.locator('.cart-sheet .total-row strong')).toContainText('+')
+  await page.locator('.cart-next').click()
+  await page.getByText('Whish Money', { exact: true }).click()
+  await expect(page.locator('.whish p').first()).toContainText('أرسل الطلب أولاً')
+
+  const message = await orderMessage(page)
+  expect(message).toContain('السعر: حسب اليوم')
+  expect(message).toContain('يحدد المطعم سعرها')
+  expect(message).not.toMatch(/(^|\s)0 L\.L\./)
+})

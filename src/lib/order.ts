@@ -1,5 +1,5 @@
-import { cartTotal, type CartLine } from './cart'
-import { findItem, formatPrice, restaurant } from './data'
+import { cartTotal, hasDailyPrice, type CartLine } from './cart'
+import { findItem, formatPrice, priceText, restaurant, totalText } from './data'
 
 export type OrderType = 'pickup' | 'delivery'
 export type Payment = 'cash' | 'whish'
@@ -40,12 +40,14 @@ export function buildOrderMessage(lines: CartLine[], order: OrderDetails): strin
     out.push(`${index + 1}. ${item.name.ar} | ${item.name.en}`)
     out.push(`الكمية: ${line.qty}`)
     if (line.note.trim()) out.push(`ملاحظات: ${line.note.trim()}`)
-    out.push(`السعر: ${formatPrice(item.price * line.qty)}`, '')
+    out.push(`السعر: ${item.dailyPrice ? 'حسب اليوم' : priceText(item, 'ar', line.qty)}`, '')
   })
 
   const fee = delivery ? restaurant.deliveryFee : null
   if (fee !== null) out.push(`رسوم التوصيل: ${formatPrice(fee)}`)
-  out.push(`المجموع: ${formatPrice(cartTotal(lines) + (fee ?? 0))}`)
+  const daily = hasDailyPrice(lines)
+  out.push(`المجموع: ${totalText(cartTotal(lines) + (fee ?? 0), daily, 'ar')}`)
+  if (daily) out.push('أصناف «السعر حسب اليوم» غير محسوبة، يحدد المطعم سعرها')
   if (delivery && fee === null) out.push('رسوم التوصيل: يحددها المطعم')
 
   if (order.payment === 'whish') {
