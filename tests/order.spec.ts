@@ -44,7 +44,7 @@ test('notes keep items separate, and the order reads correctly', async ({ page }
   await page.reload()
   await page.locator('.cart-bar').click()
   await expect(page.locator('.cart-lines li')).toHaveCount(2)
-  await expect(page.locator('.cart-sheet .total-row strong')).toContainText('15.00')
+  await expect(page.locator('.cart-sheet .total-row strong')).toContainText('1,470,000')
 
   // "Different note for one of these" turns 2 of a kind into 1 + 1.
   await page.locator('.cart-lines li').first().locator('button.split').click()
@@ -67,7 +67,7 @@ test('notes keep items separate, and the order reads correctly', async ({ page }
   expect(message).toContain('1. كلاسيك برغر | Classic Burger')
   expect(message).toContain('ملاحظات: بدون بصل')
   expect(message).toContain('ملاحظات: بدون كاتشب')
-  expect(message).toContain('المجموع: $15.00')
+  expect(message).toContain('المجموع: 1,470,000 L.L.')
   expect(message).toContain('طريقة الدفع: نقداً عند الاستلام')
   expect(message).not.toContain('العنوان')
 })
@@ -76,7 +76,7 @@ test('delivery asks for an address, adds the location and shows Whish', async ({
   await context.grantPermissions(['geolocation', 'clipboard-read', 'clipboard-write'])
   await context.setGeolocation({ latitude: 33.833, longitude: 35.544 })
   await page.goto('/#menu')
-  await page.locator('[data-item="047b57d0-dd69-4a4e-bbdf-fec1a76c90a1"] button.add').click()
+  await page.locator('[data-item="12fddb05-0e82-49ec-b06c-4ea8b23cc085"] button.add').click()
   await page.locator('.cart-bar').click()
   await page.locator('.cart-next').click()
 
@@ -104,7 +104,7 @@ test('delivery asks for an address, adds the location and shows Whish', async ({
 
 test('a refused location still lets the customer type an address', async ({ page }) => {
   await page.goto('/#menu')
-  await page.locator('[data-item="6295118d-1d1c-46e6-82fa-82829180a636"] button.add').click()
+  await page.locator('[data-item="31d3d368-aeae-4f84-9102-c0b7baca268a"] button.add').click()
   await page.locator('.cart-bar').click()
   await page.locator('.cart-next').click()
   await page.getByText('توصيل', { exact: true }).click()
@@ -117,7 +117,7 @@ test('every dish is a row with a small photo that opens big', async ({ page }) =
   const rows = page.locator('.card')
   await expect(rows.first()).toBeVisible()
   expect(await rows.locator('.photo').count()).toBe(await rows.count())
-  const drink = page.locator('[data-item="7355f258-4120-4a8b-9d23-bb62f065665a"]')
+  const drink = page.locator('[data-item="90c0b93d-8495-44b3-ade4-119a3ab4bfa8"]')
   expect((await drink.locator('.photo').boundingBox())!.width).toBeLessThanOrEqual(90)
   await drink.locator('.card-open').click()
   expect((await page.locator('dialog.item-sheet img').boundingBox())!.width).toBeGreaterThan(250)

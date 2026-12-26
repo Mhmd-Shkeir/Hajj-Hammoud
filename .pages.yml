@@ -27,7 +27,7 @@ content:
         fields:
           - { name: ar, label: Arabic - عربي, type: string, required: true }
           - { name: en, label: English, type: string, required: true }
-      - { name: price, label: Price in dollars, type: number, required: true, options: { min: 0 } }
+      - { name: price, label: Price in Lebanese pounds (L.L.), type: number, required: true, options: { min: 0 } }
       - name: category
         label: Category
         type: reference
@@ -124,4 +124,4 @@ content:
       - { name: instagramUrl, label: Instagram link, type: string, required: true, pattern: "^https://" }
       - { name: facebookUrl, label: Facebook link, type: string, required: true, pattern: "^https://" }
       - { name: mapsUrl, label: Google Maps link, type: string, required: true, pattern: "^https://" }
-      - { name: deliveryFee, label: Delivery fee in dollars (leave empty if it varies), type: number, options: { min: 0 } }
+      - { name: deliveryFee, label: Delivery fee in L.L. (leave empty if it varies), type: number, options: { min: 0 } }

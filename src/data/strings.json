@@ -1,7 +1,7 @@
 {
   "ar": {
     "emptyTitle": "طلبك فارغ",
-    "emptyOffers": "ابدأ بأحد عروض اليوم",
+    "emptyOffers": "جرّب أحد اختياراتنا",
     "whishStepsDelivery": "أرسل الطلب أولاً، وسيؤكد لك المطعم المجموع مع رسوم التوصيل على واتساب. بعدها حوّل المبلغ إلى هذا الرقم وأرسل صورة التحويل.",
     "switchLanguage": "English",
     "menu": "قائمة الطعام",
@@ -10,7 +10,7 @@
     "facebook": "فيسبوك",
     "location": "موقعنا على الخريطة",
     "home": "الرئيسية",
-    "offers": "عروض اليوم",
+    "offers": "من اختياراتنا",
     "all": "الكل",
     "categories": "الأقسام",
     "add": "أضف",
@@ -65,7 +65,7 @@
   },
   "en": {
     "emptyTitle": "Your order is empty",
-    "emptyOffers": "Start with one of today's offers",
+    "emptyOffers": "Try one of our picks",
     "whishStepsDelivery": "Send your order first. The restaurant confirms the total with delivery on WhatsApp, then you transfer it to this number and send a screenshot.",
     "switchLanguage": "العربية",
     "menu": "Menu",
@@ -74,7 +74,7 @@
     "facebook": "Facebook",
     "location": "Find us on the map",
     "home": "Home",
-    "offers": "Today's offers",
+    "offers": "Our picks",
     "all": "All",
     "categories": "Categories",
     "add": "Add",

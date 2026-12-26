@@ -1,218 +1,1100 @@
 [
   {
+    "id": "be6882de-c37e-485b-a2ec-035a8ceff515",
+    "name": {
+      "ar": "برغر لبنانية",
+      "en": "Lebanese Burger"
+    },
+    "price": 450000,
+    "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
+    "image": "",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "قطعة لحمة مشوية، سلطة ملفوف، كاتشب، خردل، بطاطا",
+      "en": "Grilled beef patty, coleslaw, ketchup, mustard, fries"
+    }
+  },
+  {
     "id": "54435ffc-347e-43dd-8eee-c704a18cd508",
     "name": {
       "ar": "كلاسيك برغر",
       "en": "Classic Burger"
     },
-    "price": 5,
+    "price": 490000,
     "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
-    "image": "photos-original/classic-burger.webp",
+    "image": "photos-original/menu-beef-burger.webp",
     "description": {
-      "ar": "برغر لحم مشوي على الطلب",
-      "en": "Beef patty grilled to order"
+      "ar": "",
+      "en": ""
     },
     "ingredients": {
-      "ar": "لحم، جبنة، خس، طماطم، بصل، صلصة",
-      "en": "Beef, cheese, lettuce, tomato, onion, sauce"
+      "ar": "قطعة لحمة مشوية، ميكس جبنة تشدر وموزريلا، صوص كوكتيل، تشيبس، كبيس، خس",
+      "en": "Grilled beef patty, cheddar and mozzarella, cocktail sauce, chips, pickles, lettuce"
     }
   },
   {
-    "id": "d0d20441-47c4-4454-8674-6d239df265d1",
+    "id": "38869e35-b4a9-4e22-824b-a732fb6b5596",
     "name": {
-      "ar": "كرسبي تشيكن",
-      "en": "Crispy Chicken"
+      "ar": "برغر دجاج",
+      "en": "Chicken Breast Burger"
     },
-    "price": 4.5,
+    "price": 480000,
     "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
-    "image": "photos-original/crispy-chicken.webp",
+    "image": "",
     "description": {
-      "ar": "صدر دجاج مقرمش",
-      "en": "Crunchy fried chicken breast"
+      "ar": "",
+      "en": ""
     },
     "ingredients": {
-      "ar": "دجاج، خس، مخلل، صلصة",
-      "en": "Chicken, lettuce, pickles, sauce"
+      "ar": "صدر دجاج مشوي، ميكس جبنة تشدر وموزريلا، صوص كوكتيل، كبيس، تشيبس، خس",
+      "en": "Grilled chicken breast, cheddar and mozzarella, cocktail sauce, pickles, chips, lettuce"
     }
   },
   {
-    "id": "4383987a-0d58-48bb-905b-163fa5b3658e",
+    "id": "f618d68d-28e2-4f86-b28b-82bc8f772132",
+    "name": {
+      "ar": "حج حمود برغر",
+      "en": "Hajj Hamoud Burger"
+    },
+    "price": 590000,
+    "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
+    "image": "photos-original/menu-beef-burger.webp",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "قطعة لحمة مشوية، موزريلا باتي، تشيبس، صوص كوكتيل، كبيس، هالبينو، خس أيسبرغ، هاني ماستارد",
+      "en": "Grilled beef patty, mozzarella patty, chips, cocktail sauce, pickles, jalapeño, iceberg lettuce, honey mustard"
+    }
+  },
+  {
+    "id": "9f16d2ef-7184-4498-a49d-cc4e9c5afc36",
     "name": {
       "ar": "دبل تشيز برغر",
-      "en": "Double Cheeseburger"
+      "en": "Double Cheese Burger"
     },
-    "price": 7,
+    "price": 750000,
     "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
-    "image": "photos-original/double-burger.webp",
+    "image": "",
     "description": {
-      "ar": "قطعتان من اللحم مع جبنة مضاعفة",
-      "en": "Two patties with double cheese"
+      "ar": "",
+      "en": ""
     },
     "ingredients": {
-      "ar": "لحم، جبنة شيدر، مخلل، بصل، صلصة",
-      "en": "Beef, cheddar, pickles, onion, sauce"
+      "ar": "قطعتان من اللحم، ميكس جبنة بين كل قطعة، خس، تشيبس، صوص الحج حمود، كبيس",
+      "en": "Two beef patties with mixed cheese between them, lettuce, chips, Hajj Hamoud sauce, pickles"
     }
   },
   {
-    "id": "047b57d0-dd69-4a4e-bbdf-fec1a76c90a1",
+    "id": "61d4eecb-4fdf-4d3c-a6e7-6dcb6fe5e121",
     "name": {
-      "ar": "شاورما دجاج",
-      "en": "Chicken Shawarma"
+      "ar": "برغر فطر",
+      "en": "Mushroom Burger"
     },
-    "price": 3.5,
+    "price": 690000,
+    "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
+    "image": "",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "قطعة لحمة، صوص فطر طبيعي، كريمة فطر، فطر مشوي، جبنة إمنتال، خس، صوص حج حمود",
+      "en": "Beef patty, mushroom sauce, mushroom cream, grilled mushrooms, emmental, lettuce, Hajj Hamoud sauce"
+    }
+  },
+  {
+    "id": "1d4bc9c7-5e31-44da-9a60-000ccdd4875c",
+    "name": {
+      "ar": "زنجر",
+      "en": "Zinger"
+    },
+    "price": 450000,
+    "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
+    "image": "photos-original/menu-zinger-burger.webp",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "صدر دجاج مقرمش، جبنة تشدر، خس أيسبرغ، صوص كوكتيل، هاني ماستارد، كبيس",
+      "en": "Crispy chicken breast, cheddar, iceberg lettuce, cocktail sauce, honey mustard, pickles"
+    }
+  },
+  {
+    "id": "ae563557-e3df-495a-a7eb-cec140347a2a",
+    "name": {
+      "ar": "باربكيو زنجر",
+      "en": "BBQ Zinger"
+    },
+    "price": 470000,
+    "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
+    "image": "",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "صدر دجاج مقرمش، صوص باربكيو، جبنة تشدر، صوص كوكتيل، خس أيسبرغ، كبيس",
+      "en": "Crispy chicken breast, BBQ sauce, cheddar, cocktail sauce, iceberg lettuce, pickles"
+    }
+  },
+  {
+    "id": "3506e5c9-be81-47b5-bb98-5b0da2be4453",
+    "name": {
+      "ar": "زنجر حر",
+      "en": "Spicy Zinger"
+    },
+    "price": 470000,
+    "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
+    "image": "",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "صدر دجاج مقرمش، صوص بافالو، هاليبينو، جبنة تشدر، صوص كوكتيل، خس، كبيس",
+      "en": "Crispy chicken breast, buffalo sauce, jalapeño, cheddar, cocktail sauce, lettuce, pickles"
+    }
+  },
+  {
+    "id": "4246edc5-c7ba-4578-b87f-cf314bdb81ee",
+    "name": {
+      "ar": "زنجر سوبريم",
+      "en": "Zinger Supreme"
+    },
+    "price": 590000,
+    "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
+    "image": "photos-original/menu-zinger-burger.webp",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "صدر دجاج مقرمش، موزريلا باتي، حبش مدخن، صوص حج حمود، خردل، صوص باربكيو، خس، كبيس",
+      "en": "Crispy chicken breast, mozzarella patty, smoked turkey, Hajj Hamoud sauce, mustard, BBQ sauce, lettuce, pickles"
+    }
+  },
+  {
+    "id": "50659ec9-321a-4594-8348-6531b7924931",
+    "name": {
+      "ar": "اسكالوب برغر",
+      "en": "Escalope Burger"
+    },
+    "price": 500000,
+    "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
+    "image": "",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "صدر دجاج مقرمش، ثوم، ذرة، سلطة ملفوف، كاتشب، صوص كوكتيل، بطاطا مقلية",
+      "en": "Crispy chicken breast, garlic, corn, coleslaw, ketchup, cocktail sauce, fries"
+    }
+  },
+  {
+    "id": "1cc38017-461b-4822-9d44-a0dccd42633b",
+    "name": {
+      "ar": "فاهيتا",
+      "en": "Fahita"
+    },
+    "price": 550000,
     "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
-    "image": "photos-original/shawarma.webp",
+    "image": "",
     "description": {
-      "ar": "بخبز عربي محمّص",
-      "en": "In toasted Arabic bread"
+      "ar": "",
+      "en": ""
     },
     "ingredients": {
-      "ar": "دجاج، ثوم، مخلل، بطاطا",
-      "en": "Chicken, garlic sauce, pickles, fries"
+      "ar": "دجاج مشوي، جبنة موزريلا، فليفلة، بصل، صوص أفوكا",
+      "en": "Grilled chicken, mozzarella, peppers, onion, avocado sauce"
     }
   },
   {
-    "id": "097c8b8d-0a66-4cf7-bd7c-3f9c6b315633",
+    "id": "b808f1bd-b96e-4561-94b2-aa4d96c07b29",
     "name": {
-      "ar": "شاورما لحم",
-      "en": "Beef Shawarma"
+      "ar": "فرانسيسكو",
+      "en": "Francisco"
     },
-    "price": 4,
+    "price": 480000,
     "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
-    "image": "photos-original/beef-shawarma.webp",
+    "image": "",
     "description": {
-      "ar": "لحم متبّل مع صلصة الطحينة",
-      "en": "Marinated beef with tahini"
+      "ar": "",
+      "en": ""
     },
     "ingredients": {
-      "ar": "لحم، صلصة الطحينة، بقدونس، بصل، طماطم",
-      "en": "Beef, tahini, parsley, onion, tomato"
+      "ar": "دجاج مشوي، خس، ذرة، كبيس، جبنة موزريلا، صويا صوص",
+      "en": "Grilled chicken, lettuce, corn, pickles, mozzarella, soy sauce"
     }
   },
   {
-    "id": "fd627444-971b-4a84-a9f7-086291e2e072",
+    "id": "a453f620-f09f-4729-bc6b-56c9283d56ac",
     "name": {
-      "ar": "صحن فلافل",
-      "en": "Falafel Plate"
+      "ar": "تشكن ساب",
+      "en": "Chicken Sub"
     },
-    "price": 4,
+    "price": 480000,
+    "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
+    "image": "photos-original/menu-sub.webp",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "فيليه دجاج، جبنة موزريلا، خس، كبيس، ذرة، مايونيز",
+      "en": "Chicken fillet, mozzarella, lettuce, pickles, corn, mayonnaise"
+    }
+  },
+  {
+    "id": "e80c9025-62ed-4980-8b17-8fb982ce4df4",
+    "name": {
+      "ar": "ترياكي ساب",
+      "en": "Teriyaki Sub"
+    },
+    "price": 480000,
+    "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
+    "image": "",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "فيليه دجاج، ترياكي صوص، جبنة موزريلا، ذرة، خس، كبيس، مايونيز",
+      "en": "Chicken fillet, teriyaki sauce, mozzarella, corn, lettuce, pickles, mayonnaise"
+    }
+  },
+  {
+    "id": "b61ad746-0a81-4fe1-b0ac-4b54f7a882ef",
+    "name": {
+      "ar": "طاووق",
+      "en": "Tawouk"
+    },
+    "price": 380000,
+    "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
+    "image": "",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "طاووق، ثوم، كبيس، بطاطا. بخبز فرنجي أو عربي أو مرقوق",
+      "en": "Tawouk, garlic, pickles, fries. French, Arabic or markouk bread"
+    }
+  },
+  {
+    "id": "12fddb05-0e82-49ec-b06c-4ea8b23cc085",
+    "name": {
+      "ar": "شاورما",
+      "en": "Shawarma"
+    },
+    "price": 380000,
+    "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
+    "image": "photos-original/menu-wrap.webp",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "قطع دجاج مشوي غربل، ثوم، كبيس، بطاطا. خبز فرنجي أو عربي أو مرقوق",
+      "en": "Chicken shawarma, garlic, pickles, fries. French, Arabic or markouk bread"
+    }
+  },
+  {
+    "id": "b33e96c4-3aac-4aa9-aa73-e4507f7db930",
+    "name": {
+      "ar": "سودة دجاج",
+      "en": "Chicken Liver"
+    },
+    "price": 300000,
+    "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
+    "image": "",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "سودة، ثوم، كبيس، بندورة، نعنع، دبس رمان",
+      "en": "Chicken liver, garlic, pickles, tomato, mint, pomegranate molasses"
+    }
+  },
+  {
+    "id": "3f33dfe2-d687-4807-bc7a-63dfc225595a",
+    "name": {
+      "ar": "ساندويش دجاج",
+      "en": "Chicken Sandwich"
+    },
+    "price": 350000,
+    "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
+    "image": "",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "دجاج مشوي، ثوم، كبيس، صوص حر، بطاطا. خبز عربي أو مرقوق أو فرنجي",
+      "en": "Grilled chicken, garlic, pickles, hot sauce, fries. Arabic, markouk or French bread"
+    }
+  },
+  {
+    "id": "f15b450d-8d55-41ec-b011-9abb58908ee6",
+    "name": {
+      "ar": "ساندويش بطاطا",
+      "en": "Fries Sandwich"
+    },
+    "price": 250000,
+    "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
+    "image": "",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "بطاطا مقلية، ثوم، كبيس، سلطة ملفوف، كاتشب. بخبز عربي أو فرنجي",
+      "en": "Fries, garlic, pickles, coleslaw, ketchup. Arabic or French bread"
+    }
+  },
+  {
+    "id": "1c562655-075a-4514-a26e-6ca8347186ec",
+    "name": {
+      "ar": "فيلادلفيا",
+      "en": "Philadelphia"
+    },
+    "price": 700000,
+    "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
+    "image": "",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "قطع لحمة، جبنة موزريلا، صوص كوكتيل، صوص أفوكا، بصل مشوي",
+      "en": "Beef pieces, mozzarella, cocktail sauce, avocado sauce, grilled onion"
+    }
+  },
+  {
+    "id": "4f6219a0-23a0-4396-b64f-8869166b613c",
+    "name": {
+      "ar": "ستيك ماشروم",
+      "en": "Steak Mushroom"
+    },
+    "price": 750000,
+    "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
+    "image": "",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "قطع لحم، صوص فطر، فطر مشوي، جبنة إمنتال، صوص حج حمود، خبز باغيت",
+      "en": "Beef pieces, mushroom sauce, grilled mushrooms, emmental, Hajj Hamoud sauce, baguette"
+    }
+  },
+  {
+    "id": "fefac97f-20f2-416a-973f-dbdb35db43ac",
+    "name": {
+      "ar": "ساندويش كرسبي",
+      "en": "Crispy Sandwich"
+    },
+    "price": 450000,
+    "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
+    "image": "",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "صدر دجاج مقطع، سلطة، مايونيز، كاتشب، ثوم، صوص كوكتيل",
+      "en": "Sliced chicken breast, slaw, mayonnaise, ketchup, garlic, cocktail sauce"
+    }
+  },
+  {
+    "id": "e43b64be-e961-4599-8569-6e744ee035fa",
+    "name": {
+      "ar": "اسكالوب",
+      "en": "Escalope Sandwich"
+    },
+    "price": 450000,
+    "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
+    "image": "",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "صدر دجاج مقرمش، ثوم، كاتشب، صوص كوكتيل، سلطة ملفوف",
+      "en": "Crispy chicken breast, garlic, ketchup, cocktail sauce, coleslaw"
+    }
+  },
+  {
+    "id": "aecfeb76-41b5-490c-a328-5fba3c0c64af",
+    "name": {
+      "ar": "ميكسد بونلس",
+      "en": "Mixed Boneless"
+    },
+    "price": 570000,
+    "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
+    "image": "",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "دجاج مقرمش، خبز تورتيلا، تشيبس، كبيس، تشدر، صوص هاني ماسترد، صوص باربكيو، صوص كوكتيل",
+      "en": "Crispy chicken, tortilla, chips, pickles, cheddar, honey mustard, BBQ and cocktail sauce"
+    }
+  },
+  {
+    "id": "61ccfc20-41e7-480a-b011-71eaea370a5b",
+    "name": {
+      "ar": "باربكيو بونلس",
+      "en": "BBQ Boneless"
+    },
+    "price": 550000,
+    "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
+    "image": "",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "دجاج مقرمش مغطس بالباربكيو، خبز تورتيلا، تشيبس، كبيس، تشدر، صوص باربكيو، صوص كوكتيل",
+      "en": "Crispy chicken dipped in BBQ, tortilla, chips, pickles, cheddar, BBQ and cocktail sauce"
+    }
+  },
+  {
+    "id": "97b371ff-06e7-47cf-8f88-bf321c445dd6",
+    "name": {
+      "ar": "بافلو بونلس",
+      "en": "Buffalo Boneless"
+    },
+    "price": 550000,
+    "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
+    "image": "",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "دجاج مقرمش مغطس بالبافلو الحر، خبز تورتيلا، تشيبس، كبيس، تشدر، صوص هاني ماستر، صوص كوكتيل",
+      "en": "Crispy chicken dipped in hot buffalo, tortilla, chips, pickles, cheddar, honey mustard, cocktail sauce"
+    }
+  },
+  {
+    "id": "4c6a6ba7-88dd-4a7a-8d15-764138c4979c",
+    "name": {
+      "ar": "تويستر",
+      "en": "Twister"
+    },
+    "price": 550000,
+    "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
+    "image": "",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "دجاج مقرمش، خبز تورتيلا، خس، كبيس، تشدر مبروش، باربكيو، صوص كوكتيل، صوص هاني ماستر",
+      "en": "Crispy chicken, tortilla, lettuce, pickles, grated cheddar, BBQ, cocktail and honey mustard sauce"
+    }
+  },
+  {
+    "id": "42db2734-45f4-4637-829d-2945f2beb8c0",
+    "name": {
+      "ar": "كرسبي ٣ قطع",
+      "en": "3 Pcs Crispy"
+    },
+    "price": 620000,
     "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
-    "image": "photos-original/falafel.webp",
+    "image": "photos-original/menu-crispy.webp",
     "description": {
-      "ar": "فلافل ساخنة مع الخضار والأرز",
-      "en": "Hot falafel with vegetables and rice"
+      "ar": "",
+      "en": ""
     },
     "ingredients": {
-      "ar": "فلافل، صلصة الطحينة، أرز، خضار، مخلل",
-      "en": "Falafel, tahini, rice, vegetables, pickles"
+      "ar": "كرسبي مقرمش، بطاطا، سلطة مايونيز، ثوم، صوص كوكتيل",
+      "en": "Crispy chicken, fries, mayo salad, garlic, cocktail sauce"
     }
   },
   {
-    "id": "c1b76e37-c793-4660-a235-d9db9f0e650b",
+    "id": "51b8482a-24b0-45f0-9d80-d27be13d5be8",
     "name": {
-      "ar": "صحن طاووق",
-      "en": "Tawouk Plate"
+      "ar": "كرسبي ٥ قطع",
+      "en": "5 Pcs Crispy"
     },
-    "price": 8,
+    "price": 830000,
     "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
-    "image": "photos-original/tawouk.webp",
+    "image": "photos-original/menu-crispy.webp",
     "description": {
-      "ar": "أسياخ دجاج مشوية على الفحم",
-      "en": "Charcoal grilled chicken skewers"
+      "ar": "",
+      "en": ""
     },
     "ingredients": {
-      "ar": "دجاج متبّل، ثوم، بطاطا، مخلل، خبز",
-      "en": "Marinated chicken, garlic, fries, pickles, bread"
+      "ar": "كرسبي مقرمش، بطاطا، سلطة مايونيز، ثوم، صوص كوكتيل",
+      "en": "Crispy chicken, fries, mayo salad, garlic, cocktail sauce"
     }
   },
   {
-    "id": "ec51f8f5-5443-43fc-959c-2c837496ac23",
+    "id": "4b6b8907-2e8f-4a71-b93e-d963cc88b7e9",
     "name": {
-      "ar": "فتوش",
-      "en": "Fattoush"
+      "ar": "قطعة كرسبي إضافية",
+      "en": "Extra Crispy Piece"
     },
-    "price": 4,
+    "price": 130000,
     "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
-    "image": "photos-original/fattoush.webp",
+    "image": "",
     "description": {
-      "ar": "سلطة طازجة مع خبز مقرمش",
-      "en": "Fresh salad with crispy bread"
+      "ar": "",
+      "en": ""
     },
     "ingredients": {
-      "ar": "خس، طماطم، خيار، فجل، سمّاق، دبس رمان",
-      "en": "Lettuce, tomato, cucumber, radish, sumac, pomegranate molasses"
+      "ar": "قطعة تضاف إلى وجبة الكرسبي",
+      "en": "One more piece with your crispy meal"
     }
   },
   {
-    "id": "513057b9-d34f-4408-9756-d0bed8ff4cc9",
+    "id": "3de3763b-01e4-45bc-8918-c166043a0a14",
     "name": {
-      "ar": "حمص بالطحينة",
-      "en": "Hummus"
+      "ar": "وجبة كاميكاز",
+      "en": "Kamikaz"
     },
-    "price": 3.5,
+    "price": 620000,
     "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
-    "image": "photos-original/hummus.webp",
+    "image": "",
     "description": {
-      "ar": "مع زيت زيتون بلدي",
-      "en": "With local olive oil"
+      "ar": "",
+      "en": ""
     },
     "ingredients": {
-      "ar": "حمص، طحينة، ليمون، ثوم، زيت زيتون",
-      "en": "Chickpeas, tahini, lemon, garlic, olive oil"
+      "ar": "صدر دجاج مقرمش اسكالوب، ثوم، مايونيز، جبنة بخبزة فرنجية مقطعة. سرفيس: كبيس، ثوم، بطاطا، سلطة مايونيز",
+      "en": "Crispy escalope, garlic, mayonnaise and cheese in sliced French bread. Served with pickles, garlic, fries, mayo salad"
     }
   },
   {
-    "id": "6295118d-1d1c-46e6-82fa-82829180a636",
+    "id": "f1d2b65b-0de7-440c-aa03-4f4289e2d256",
     "name": {
-      "ar": "بطاطا مقلية",
-      "en": "French Fries"
+      "ar": "اسكالوب مع رز",
+      "en": "Escalope Rice"
     },
-    "price": 2,
+    "price": 590000,
     "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
-    "image": "photos-original/fries.webp",
+    "image": "",
     "description": {
-      "ar": "صحن للمشاركة",
-      "en": "A plate to share"
+      "ar": "",
+      "en": ""
     },
     "ingredients": {
-      "ar": "بطاطا، ملح",
-      "en": "Potatoes, salt"
+      "ar": "٢ صدر دجاج مقرمش مقطع، رز أصفر مدخن، صوص رز، صوص كوكتيل",
+      "en": "Two sliced crispy chicken breasts, smoked yellow rice, rice sauce, cocktail sauce"
     }
   },
   {
-    "id": "7355f258-4120-4a8b-9d23-bb62f065665a",
+    "id": "7844e910-9870-4218-ac4f-6fb6c2b94bab",
     "name": {
-      "ar": "ليموناضة بالنعنع",
-      "en": "Mint Lemonade"
+      "ar": "وجبة شاورما دوبل",
+      "en": "Shawarma Meal x2"
     },
-    "price": 2,
+    "price": 590000,
+    "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
+    "image": "photos-original/menu-shawarma-wraps.webp",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "٢ شاورما دجاج بخبزة مرقوق، بطاطا، ثوم، كبيس، صوص حر",
+      "en": "Two chicken shawarma in markouk bread, fries, garlic, pickles, hot sauce"
+    }
+  },
+  {
+    "id": "d7767ee0-39fc-476a-b626-7fdde4867576",
+    "name": {
+      "ar": "وجبة شاورما دوبل",
+      "en": "Shawarma Meal x2"
+    },
+    "price": 800000,
+    "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
+    "image": "photos-original/menu-shawarma-wraps.webp",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "٢ شاورما دجاج بخبزة مرقوق، بطاطا، ثوم، كبيس، صوص حر",
+      "en": "Two chicken shawarma in markouk bread, fries, garlic, pickles, hot sauce"
+    }
+  },
+  {
+    "id": "cf8ef4ee-0719-4c6c-8680-3e4916eed95e",
+    "name": {
+      "ar": "دجاج ستيك بالخضار",
+      "en": "Chicken Steak Vegetables"
+    },
+    "price": 650000,
+    "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
+    "image": "",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "٢٥٠ غرام صدر دجاج مشوي، خضار مشوي، بطاطا مشوية، بروكلي، جزر، كوسى",
+      "en": "250 g grilled chicken breast, grilled vegetables and potato, broccoli, carrot, zucchini"
+    }
+  },
+  {
+    "id": "f9ad044b-59bd-4d67-a375-8f6205b26456",
+    "name": {
+      "ar": "دجاج ستيك مع رز",
+      "en": "Chicken Steak Rice"
+    },
+    "price": 590000,
+    "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
+    "image": "",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "٢٥٠ غرام صدر دجاج مشوي، ٢٥٠ غرام رز أصفر مدخن",
+      "en": "250 g grilled chicken breast, 250 g smoked yellow rice"
+    }
+  },
+  {
+    "id": "3a4a8712-dd2b-4a22-a134-a6e71910be56",
+    "name": {
+      "ar": "دجاج ستيك بالخضار والرز",
+      "en": "Chicken Steak Veg & Rice"
+    },
+    "price": 790000,
+    "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
+    "image": "",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "٢٥٠ غرام صدر دجاج مشوي، ٢٠٠ غرام رز أصفر مدخن، خضار مشوي، بطاطا مشوية، بروكلي، جزر، كوسى، صوص رز، صوص كوكتيل",
+      "en": "250 g grilled chicken breast, 200 g smoked rice, grilled vegetables and potato, rice and cocktail sauce"
+    }
+  },
+  {
+    "id": "88869f5b-1104-4851-9aa9-0a6ef9470a54",
+    "name": {
+      "ar": "شاورما مع رز",
+      "en": "Shawarma Rice"
+    },
+    "price": 650000,
+    "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
+    "image": "",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "٣٠٠ غرام دجاج شاورما، ٢٥٠ غرام رز أصفر مدخن، صوص رز",
+      "en": "300 g chicken shawarma, 250 g smoked rice, rice sauce"
+    }
+  },
+  {
+    "id": "2fceff1b-fb90-41fe-a8f1-985c4581c27c",
+    "name": {
+      "ar": "طاووق مع رز",
+      "en": "Taouk Rice Meal"
+    },
+    "price": 600000,
+    "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
+    "image": "",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "٢٥٠ غرام طاووق، ٢٥٠ غرام رز مدخن، صوص رز",
+      "en": "250 g tawouk, 250 g smoked rice, rice sauce"
+    }
+  },
+  {
+    "id": "e9121862-4edd-43c8-9788-e634805de184",
+    "name": {
+      "ar": "دجاج مع رز",
+      "en": "Chicken Rice"
+    },
+    "price": 590000,
+    "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
+    "image": "",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "دجاج فروج مشوي، ٢٥٠ غرام رز أصفر مدخن، صوص رز، ثوم، صوص حر",
+      "en": "Grilled chicken, 250 g smoked rice, rice sauce, garlic, hot sauce"
+    }
+  },
+  {
+    "id": "31d3d368-aeae-4f84-9102-c0b7baca268a",
+    "name": {
+      "ar": "علبة بطاطا مثلج",
+      "en": "Frozen Fries Box"
+    },
+    "price": 230000,
+    "category": "c1b8f2c1-a152-4dbe-86d7-60d14d493684",
+    "image": "photos-original/menu-fries.webp",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "",
+      "en": ""
+    }
+  },
+  {
+    "id": "12366415-c4da-4ed1-bcf4-40f1cf01a37c",
+    "name": {
+      "ar": "صحن بطاطا مثلج وسط",
+      "en": "Frozen Fries Plate, Medium"
+    },
+    "price": 350000,
+    "category": "c1b8f2c1-a152-4dbe-86d7-60d14d493684",
+    "image": "photos-original/menu-fries.webp",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "",
+      "en": ""
+    }
+  },
+  {
+    "id": "18421c46-4d17-4460-bd47-eb83dd43405e",
+    "name": {
+      "ar": "صحن بطاطا مثلج كبير عائلي",
+      "en": "Frozen Fries Plate, Family"
+    },
+    "price": 450000,
+    "category": "c1b8f2c1-a152-4dbe-86d7-60d14d493684",
+    "image": "photos-original/menu-fries.webp",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "",
+      "en": ""
+    }
+  },
+  {
+    "id": "66759bd4-34bc-499d-b427-9de6013142f6",
+    "name": {
+      "ar": "علبة بطاطا طبيعي",
+      "en": "Fresh Fries Box"
+    },
+    "price": 200000,
+    "category": "c1b8f2c1-a152-4dbe-86d7-60d14d493684",
+    "image": "photos-original/menu-fries.webp",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "",
+      "en": ""
+    }
+  },
+  {
+    "id": "b8f188da-b0b6-4732-bf24-f7fee57a900a",
+    "name": {
+      "ar": "صحن بطاطا طبيعي وسط",
+      "en": "Fresh Fries Plate, Medium"
+    },
+    "price": 300000,
+    "category": "c1b8f2c1-a152-4dbe-86d7-60d14d493684",
+    "image": "photos-original/menu-fries.webp",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "",
+      "en": ""
+    }
+  },
+  {
+    "id": "ee02eedd-ad66-4f12-aa20-cfff8fc66511",
+    "name": {
+      "ar": "صحن بطاطا طبيعي كبير",
+      "en": "Fresh Fries Plate, Large"
+    },
+    "price": 400000,
+    "category": "c1b8f2c1-a152-4dbe-86d7-60d14d493684",
+    "image": "photos-original/menu-fries.webp",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "",
+      "en": ""
+    }
+  },
+  {
+    "id": "b96a128b-5c32-4510-b06b-b239df35e7f3",
+    "name": {
+      "ar": "كيرلي فرايز",
+      "en": "Curly Fries"
+    },
+    "price": 350000,
+    "category": "c1b8f2c1-a152-4dbe-86d7-60d14d493684",
+    "image": "photos-original/menu-curly-fries.webp",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "",
+      "en": ""
+    }
+  },
+  {
+    "id": "f2557fab-e5d0-451e-b1e1-abf1384df0d7",
+    "name": {
+      "ar": "بوب كورن دجاج",
+      "en": "Popcorn Chicken"
+    },
+    "price": 200000,
+    "category": "c1b8f2c1-a152-4dbe-86d7-60d14d493684",
+    "image": "photos-original/menu-popcorn.webp",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "٧ قطع",
+      "en": "7 pieces"
+    }
+  },
+  {
+    "id": "e7087c4c-d18a-4f48-ab21-b5eb3f1b6329",
+    "name": {
+      "ar": "ناغتس دجاج",
+      "en": "Chicken Nuggets"
+    },
+    "price": 200000,
+    "category": "c1b8f2c1-a152-4dbe-86d7-60d14d493684",
+    "image": "",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "٤ قطع",
+      "en": "4 pieces"
+    }
+  },
+  {
+    "id": "333af947-ec1c-4c7c-a253-90af909e70e1",
+    "name": {
+      "ar": "أصابع موزاريلا",
+      "en": "Mozzarella Sticks"
+    },
+    "price": 200000,
+    "category": "c1b8f2c1-a152-4dbe-86d7-60d14d493684",
+    "image": "photos-original/menu-mozzarella-sticks.webp",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "قطعتان",
+      "en": "2 pieces"
+    }
+  },
+  {
+    "id": "01b600dc-a77a-42d6-b8d6-2fe0df4ab526",
+    "name": {
+      "ar": "كرات موزاريلا",
+      "en": "Mozzarella Balls"
+    },
+    "price": 200000,
+    "category": "c1b8f2c1-a152-4dbe-86d7-60d14d493684",
+    "image": "photos-original/menu-mozzarella-balls.webp",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "قطعتان",
+      "en": "2 pieces"
+    }
+  },
+  {
+    "id": "90c0b93d-8495-44b3-ade4-119a3ab4bfa8",
+    "name": {
+      "ar": "بيبسي (تنك)",
+      "en": "Pepsi (can)"
+    },
+    "price": 100000,
     "category": "232145bd-d69a-41da-9371-d026a653b157",
-    "image": "photos-original/lemonade.webp",
+    "image": "photos-original/menu-pepsi-can.webp",
     "description": {
-      "ar": "عصير طازج",
-      "en": "Freshly squeezed"
+      "ar": "",
+      "en": ""
     },
     "ingredients": {
-      "ar": "ليمون، نعنع، سكر، ثلج",
-      "en": "Lemon, mint, sugar, ice"
+      "ar": "عادي أو دايت أو إكسترا فيز، اكتب اختيارك في الملاحظة",
+      "en": "Regular, diet or extra fizz: write your choice in the note"
     }
   },
   {
-    "id": "05ba3a89-909e-4112-98cd-4b0727844dbf",
+    "id": "70afedea-3f4f-41c1-82fe-5a9edb88f307",
     "name": {
-      "ar": "مشروب غازي",
-      "en": "Soft Drink"
+      "ar": "سفن أب (تنك)",
+      "en": "7Up (can)"
     },
-    "price": 5,
+    "price": 100000,
     "category": "232145bd-d69a-41da-9371-d026a653b157",
-    "image": "photos-original/soft-drink.webp",
+    "image": "photos-original/menu-7up-can.webp",
     "description": {
-      "ar": "عبوة باردة",
-      "en": "Served cold"
+      "ar": "",
+      "en": ""
     },
     "ingredients": {
-      "ar": "حسب المتوفّر",
-      "en": "Ask for the available flavors"
+      "ar": "عادي أو دايت، اكتب اختيارك في الملاحظة",
+      "en": "Regular or diet: write your choice in the note"
+    }
+  },
+  {
+    "id": "322d4813-3121-4c12-b4f4-ec749b58153a",
+    "name": {
+      "ar": "ميرندا (تنك)",
+      "en": "Mirinda (can)"
+    },
+    "price": 100000,
+    "category": "232145bd-d69a-41da-9371-d026a653b157",
+    "image": "photos-original/menu-mirinda.webp",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "",
+      "en": ""
+    }
+  },
+  {
+    "id": "c083f44d-08f0-4991-a8ee-d14c4338f4b5",
+    "name": {
+      "ar": "بيبسي (بلاستيك)",
+      "en": "Pepsi (bottle)"
+    },
+    "price": 70000,
+    "category": "232145bd-d69a-41da-9371-d026a653b157",
+    "image": "photos-original/menu-pepsi-bottle.webp",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "عادي أو دايت أو إكسترا فيز، اكتب اختيارك في الملاحظة",
+      "en": "Regular, diet or extra fizz: write your choice in the note"
+    }
+  },
+  {
+    "id": "97e86780-523f-44bd-a94d-cdc509f5e96c",
+    "name": {
+      "ar": "سفن أب (بلاستيك)",
+      "en": "7Up (bottle)"
+    },
+    "price": 70000,
+    "category": "232145bd-d69a-41da-9371-d026a653b157",
+    "image": "",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "عادي أو دايت، اكتب اختيارك في الملاحظة",
+      "en": "Regular or diet: write your choice in the note"
+    }
+  },
+  {
+    "id": "9cdf2060-15b4-4ca6-a162-e90b1295fb90",
+    "name": {
+      "ar": "ميرندا (بلاستيك)",
+      "en": "Mirinda (bottle)"
+    },
+    "price": 70000,
+    "category": "232145bd-d69a-41da-9371-d026a653b157",
+    "image": "",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "",
+      "en": ""
+    }
+  },
+  {
+    "id": "5e0a82b1-fadd-49fa-b112-4a3322b05ab9",
+    "name": {
+      "ar": "آيس تي",
+      "en": "Ice Tea"
+    },
+    "price": 100000,
+    "category": "232145bd-d69a-41da-9371-d026a653b157",
+    "image": "photos-original/menu-ice-tea.webp",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "مانجو، خوخ، فواكه، كوكتيل، دراق. اكتب النكهة في الملاحظة",
+      "en": "Mango, plum, fruits, cocktail or peach: write the flavour in the note"
+    }
+  },
+  {
+    "id": "1dc2ca55-7994-467e-99a3-4a99a3b958c6",
+    "name": {
+      "ar": "لبن عيران",
+      "en": "Ayran"
+    },
+    "price": 80000,
+    "category": "232145bd-d69a-41da-9371-d026a653b157",
+    "image": "",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "",
+      "en": ""
+    }
+  },
+  {
+    "id": "12bbd9c2-cfdf-4db6-a656-77598735f62d",
+    "name": {
+      "ar": "ماء",
+      "en": "Water"
+    },
+    "price": 40000,
+    "category": "232145bd-d69a-41da-9371-d026a653b157",
+    "image": "",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "",
+      "en": ""
     }
   }
 ]

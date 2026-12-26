@@ -27,7 +27,6 @@ for (const path of pages) {
       await expect
         .poll(() => page.evaluate(() => Array.from(document.images).filter((i) => !i.complete || !i.naturalWidth).length))
         .toBe(0)
-      await expect(page.locator('.photo-empty')).toHaveCount(0)
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
       expect(errors).toEqual([])
 

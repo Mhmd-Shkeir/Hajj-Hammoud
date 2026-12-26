@@ -1,38 +1,38 @@
 [
   {
-    "id": "1fb17642-9eb3-452f-b0c2-ca9dc9aa9a12",
-    "itemId": "4383987a-0d58-48bb-905b-163fa5b3658e",
+    "id": "be0e6657-dfd0-4a22-af5b-5e6d11083937",
+    "itemId": "f618d68d-28e2-4f86-b28b-82bc8f772132",
     "title": {
-      "ar": "دبل تشيز برغر",
-      "en": "Double Cheeseburger"
+      "ar": "حج حمود برغر",
+      "en": "Hajj Hamoud Burger"
     },
     "text": {
-      "ar": "لمحبّي اللحم والجبنة",
-      "en": "For beef and cheese lovers"
+      "ar": "من أطباق الحج حمود المميزة",
+      "en": "A Hajj Hamoud favourite"
     }
   },
   {
-    "id": "f86dc6da-6588-40b0-9d33-5d80bbeac784",
-    "itemId": "c1b76e37-c793-4660-a235-d9db9f0e650b",
+    "id": "ab44c50c-fdaf-4bbd-ac79-3fdc95a200b7",
+    "itemId": "4246edc5-c7ba-4578-b87f-cf314bdb81ee",
     "title": {
-      "ar": "صحن طاووق",
-      "en": "Tawouk Plate"
+      "ar": "زنجر سوبريم",
+      "en": "Zinger Supreme"
     },
     "text": {
-      "ar": "وجبة كاملة مشوية على الفحم",
-      "en": "A full meal off the charcoal"
+      "ar": "من أطباق الحج حمود المميزة",
+      "en": "A Hajj Hamoud favourite"
     }
   },
   {
-    "id": "8c5c545f-d684-4795-981e-8112fe303a3c",
-    "itemId": "7355f258-4120-4a8b-9d23-bb62f065665a",
+    "id": "862c0a0c-8348-4bcf-9f40-11074551a201",
+    "itemId": "42db2734-45f4-4637-829d-2945f2beb8c0",
     "title": {
-      "ar": "ليموناضة بالنعنع",
-      "en": "Mint Lemonade"
+      "ar": "كرسبي ٣ قطع",
+      "en": "3 Pcs Crispy"
     },
     "text": {
-      "ar": "باردة ومنعشة",
-      "en": "Cold and refreshing"
+      "ar": "من أطباق الحج حمود المميزة",
+      "en": "A Hajj Hamoud favourite"
     }
   }
 ]

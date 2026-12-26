@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CutleryIcon } from './icons'
+import { Logo } from './Logo'
 
 interface PhotoProps {
   /** The uploaded picture, e.g. "photos-original/falafel.jpg". The site shows its light copies. */
@@ -32,7 +32,7 @@ export function Photo({ id, alt, eager = false, small = false, className = '' }:
         />
       ) : (
         <span className="photo-empty" role="img" aria-label={alt}>
-          <CutleryIcon />
+          <Logo />
         </span>
       )}
     </span>

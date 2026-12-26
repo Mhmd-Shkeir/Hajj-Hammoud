@@ -85,5 +85,5 @@ export const offers: Offer[] = (offersJson as Partial<Offer>[])
 
 export const strings: Record<Lang, Record<StringKey, string>> = stringsJson
 
-/** Left-to-right marks keep "$5.00" from turning into "5.00$" inside Arabic text. */
-export const formatPrice = (value: number) => `\u200E${restaurant.currency}${value.toFixed(2)}\u200E`
+/** Left-to-right marks keep "450,000 L.L." in that order inside Arabic text. */
+export const formatPrice = (value: number) => `\u200E${value.toLocaleString('en-US')} ${restaurant.currency}\u200E`
