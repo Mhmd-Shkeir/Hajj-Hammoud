@@ -43,10 +43,12 @@ function ItemDetail({ item, onClose, onAdded }: { item: Item; onClose: () => voi
           <h2>{item.name[lang]}</h2>
           <strong className="price">{formatPrice(item.price)}</strong>
         </div>
-        <p>{item.description[lang]}</p>
-        <p className="ingredients">
-          <b>{t('ingredients')}:</b> {item.ingredients[lang]}
-        </p>
+        {item.description[lang] && <p>{item.description[lang]}</p>}
+        {item.ingredients[lang] && (
+          <p className="ingredients">
+            <b>{t('ingredients')}:</b> {item.ingredients[lang]}
+          </p>
+        )}
       </div>
 
       <label className="field">

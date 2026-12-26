@@ -575,7 +575,7 @@ button:disabled {
 
 .offers .photo {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
 }
 
 .offer-text {
@@ -754,9 +754,11 @@ button:disabled {
   gap: 14px;
 }
 
+/* The pictures are square: showing them square keeps the whole dish or bottle in view. */
 .item-photo {
-  width: 100%;
-  aspect-ratio: 4 / 3;
+  width: min(100%, 40dvh);
+  align-self: center;
+  aspect-ratio: 1;
   border-radius: var(--radius);
 }
 
