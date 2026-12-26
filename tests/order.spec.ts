@@ -158,7 +158,8 @@ test('worded buttons in the order stay on one line', async ({ page }) => {
 test('a dish priced by the day shows no price and is left out of the total', async ({ page }) => {
   await page.goto('/#menu')
   const chicken = page.locator('.card', { has: page.getByRole('heading', { name: 'فروج غاز', exact: true }) })
-  await expect(chicken.locator('.price')).toHaveText('السعر حسب اليوم')
+  await expect(chicken.locator('.price')).toBeHidden()
+  await expect(chicken).not.toContainText('حسب اليوم')
   await chicken.locator('button.add').click()
   await expect(page.locator('.cart-bar strong')).toHaveText('يحدده المطعم')
 
@@ -170,7 +171,7 @@ test('a dish priced by the day shows no price and is left out of the total', asy
   await expect(page.locator('.whish p').first()).toContainText('أرسل الطلب أولاً')
 
   const message = await orderMessage(page)
-  expect(message).toContain('السعر: حسب اليوم')
+  expect(message).not.toContain('حسب اليوم')
   expect(message).toContain('يحدد المطعم سعرها')
   expect(message).not.toMatch(/(^|\s)0 L\.L\./)
 })

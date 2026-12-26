@@ -39,7 +39,7 @@ export function Offers({ onOpen }: { onOpen: (item: Item) => void }) {
                 <span className="offer-text">
                   <strong>{offer.title[lang]}</strong>
                   <span>{offer.text[lang]}</span>
-                  <b>{priceText(item, lang)}</b>
+                  <b>{priceText(item)}</b>
                 </span>
               </button>
             </li>

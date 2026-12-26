@@ -43,7 +43,7 @@ function ItemDetail({ item, onClose, onAdded }: { item: Item; onClose: () => voi
         {item.topSeller && <TopSeller />}
         <div className="item-heading">
           <h2>{item.name[lang]}</h2>
-          <strong className="price">{priceText(item, lang)}</strong>
+          <strong className="price">{priceText(item)}</strong>
         </div>
         {item.description[lang] && <p>{item.description[lang]}</p>}
         {item.ingredients[lang] && (
@@ -68,7 +68,7 @@ function ItemDetail({ item, onClose, onAdded }: { item: Item; onClose: () => voi
         <Stepper value={qty} onChange={setQty} min={1} label={item.name[lang]} />
         <button type="submit" className="button-primary">
           <span>{t('addToCart')}</span>
-          {!item.dailyPrice && <span>{priceText(item, lang, qty)}</span>}
+          {!item.dailyPrice && <span>{priceText(item, qty)}</span>}
         </button>
       </div>
     </form>

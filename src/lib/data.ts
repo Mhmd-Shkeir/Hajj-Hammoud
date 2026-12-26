@@ -98,14 +98,11 @@ export const strings: Record<Lang, Record<StringKey, string>> = stringsJson
 /** Left-to-right marks keep "450,000 L.L." in that order inside Arabic text. */
 export const formatPrice = (value: number) => `\u200E${value.toLocaleString('en-US')} ${restaurant.currency}\u200E`
 
-/** What a dish shows where its price goes. */
-export const priceText = (item: Item, lang: Lang, qty = 1) =>
-  item.dailyPrice ? strings[lang].dailyPrice : formatPrice(item.price * qty)
+/** What a dish shows where its price goes: nothing at all for one priced by the day. */
+export const priceText = (item: Item, qty = 1) => (item.dailyPrice ? '' : formatPrice(item.price * qty))
 
-/** A sum that leaves out dishes priced by the day says so instead of passing for the whole amount. */
-export const totalText = (sum: number, daily: boolean, lang: Lang, short = false) => {
+/** A sum that leaves out dishes priced by the day ends in a plus, not to pass for the whole amount. */
+export const totalText = (sum: number, daily: boolean, lang: Lang) => {
   if (!daily) return formatPrice(sum)
-  if (sum === 0) return strings[lang].toConfirm
-  // The order bar has room for the plus only; the order itself explains it.
-  return short ? `${formatPrice(sum)} +` : `${formatPrice(sum)} + ${strings[lang].dailyShort}`
+  return sum === 0 ? strings[lang].toConfirm : `${formatPrice(sum)} +`
 }

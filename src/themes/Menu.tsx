@@ -73,7 +73,7 @@ export function Menu() {
                         {item.topSeller && <TopSeller />}
                         <h3>{item.name[lang]}</h3>
                         <span className="ingredients">{item.ingredients[lang]}</span>
-                        <span className="price">{priceText(item, lang)}</span>
+                        <span className="price">{priceText(item)}</span>
                       </span>
                     </button>
                     <button

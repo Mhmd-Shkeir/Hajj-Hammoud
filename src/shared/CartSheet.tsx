@@ -64,7 +64,7 @@ export function CartSheet({ open, onClose }: { open: boolean; onClose: () => voi
                   <div className="cart-line-main">
                     <div className="cart-line-top">
                       <h3>{item.name[lang]}</h3>
-                      <span className="price">{priceText(item, lang, line.qty)}</span>
+                      <span className="price">{priceText(item, line.qty)}</span>
                     </div>
                     <Stepper
                       value={line.qty}

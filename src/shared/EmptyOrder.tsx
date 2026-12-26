@@ -26,7 +26,7 @@ export function EmptyOrder({ onClose }: { onClose: () => void }) {
                   <Photo id={item.image} alt="" small />
                   <span className="empty-offer-text">
                     <strong>{offer.title[lang]}</strong>
-                    <span className="price">{priceText(item, lang)}</span>
+                    <span className="price">{priceText(item)}</span>
                   </span>
                   <button
                     type="button"

@@ -182,6 +182,11 @@ button:disabled {
   font-variant-numeric: tabular-nums;
 }
 
+/* A dish priced by the day has nothing to show there. */
+.price:empty {
+  display: none;
+}
+
 /* Photographs */
 
 .photo {

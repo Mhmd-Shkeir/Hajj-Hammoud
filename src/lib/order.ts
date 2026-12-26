@@ -40,14 +40,15 @@ export function buildOrderMessage(lines: CartLine[], order: OrderDetails): strin
     out.push(`${index + 1}. ${item.name.ar} | ${item.name.en}`)
     out.push(`الكمية: ${line.qty}`)
     if (line.note.trim()) out.push(`ملاحظات: ${line.note.trim()}`)
-    out.push(`السعر: ${item.dailyPrice ? 'حسب اليوم' : priceText(item, 'ar', line.qty)}`, '')
+    if (!item.dailyPrice) out.push(`السعر: ${priceText(item, line.qty)}`)
+    out.push('')
   })
 
   const fee = delivery ? restaurant.deliveryFee : null
   if (fee !== null) out.push(`رسوم التوصيل: ${formatPrice(fee)}`)
   const daily = hasDailyPrice(lines)
   out.push(`المجموع: ${totalText(cartTotal(lines) + (fee ?? 0), daily, 'ar')}`)
-  if (daily) out.push('أصناف «السعر حسب اليوم» غير محسوبة، يحدد المطعم سعرها')
+  if (daily) out.push('بعض الأصناف غير محسوبة في المجموع، يحدد المطعم سعرها')
   if (delivery && fee === null) out.push('رسوم التوصيل: يحددها المطعم')
 
   if (order.payment === 'whish') {

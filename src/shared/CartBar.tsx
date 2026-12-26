@@ -18,7 +18,7 @@ export function CartBar({ onOpen, toast }: { onOpen: () => void; toast: string }
           <span>
             {t('viewCart')} ({count})
           </span>
-          <strong>{totalText(cartTotal(lines), hasDailyPrice(lines), lang, true)}</strong>
+          <strong>{totalText(cartTotal(lines), hasDailyPrice(lines), lang)}</strong>
         </button>
       )}
     </div>
