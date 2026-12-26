@@ -1,5 +1,5 @@
 // Makes the two light copies the site uses from every photo in photos-original:
-// public/images/<name>.webp (640 px wide) and <name>-sm.webp (420 px, for grids and thumbnails).
+// public/images/<name>.webp (1080 px wide, sharp when opened on a phone) and <name>-sm.webp (420 px, for grids and thumbnails).
 // The admin form uploads into photos-original, and GitHub runs this before publishing.
 // To see newly uploaded photos on this computer, run:  npm run photos
 //
@@ -11,7 +11,7 @@ import path from 'node:path'
 const from = path.resolve('photos-original')
 const to = path.resolve('public/images')
 const sizes = [
-  { suffix: '', width: 640, quality: 0.6 },
+  { suffix: '', width: 1080, quality: 0.62 },
   { suffix: '-sm', width: 420, quality: 0.55 },
 ]
 const types = { '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png' }
