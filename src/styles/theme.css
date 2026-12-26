@@ -26,15 +26,18 @@
   outline-color: var(--accent);
 }
 
-/* The first page is a poster: the name and the logo on one black block, closed by the red rule. */
+/* The first page is a poster: the logo, with the name under it, on one black block closed by the red rule. */
 .landing-head {
-  margin: 0 -20px;
-  padding: 14px 20px 8px;
+  gap: 2px;
+  margin: -16px -20px 0;
+  padding: 0 20px 14px;
+  border-bottom: 3px solid var(--primary);
   background: #000;
 }
 
 .landing-head h1 {
   color: #fff;
+  font-size: 1.75rem;
 }
 
 .landing-head p {
@@ -42,8 +45,7 @@
 }
 
 .landing-logo {
-  margin: -16px -20px 0;
-  border-bottom: 3px solid var(--primary);
+  margin: 0 -20px;
   background: #000;
 }
 
@@ -61,10 +63,10 @@
   outline-color: var(--accent);
 }
 
-/* Without room for the logo, the red rule stays under the name. */
+/* Without room for the logo, the name sits straight under the language button. */
 @media (max-height: 559px) {
   .landing-head {
-    padding-bottom: 18px;
-    border-bottom: 3px solid var(--primary);
+    margin-top: 0;
+    padding-top: 8px;
   }
 }

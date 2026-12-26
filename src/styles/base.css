@@ -253,8 +253,13 @@ button:disabled {
 
 .circles {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px 12px;
+}
+
+/* The menu is what people scan the code for, so it gets the whole first row. */
+.circles li:first-child {
+  grid-column: 1 / -1;
 }
 
 .circle {
@@ -269,8 +274,8 @@ button:disabled {
 .circle-face {
   display: grid;
   place-items: center;
-  width: 84px;
-  height: 84px;
+  width: 68px;
+  height: 68px;
   border: 1px solid var(--line);
   border-radius: 50%;
   background: var(--surface);
@@ -278,22 +283,39 @@ button:disabled {
 }
 
 .circle-face svg {
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
+}
+
+.circle-menu {
+  flex-direction: row;
+  justify-content: center;
+  gap: 12px;
+  min-height: 64px;
+  border-radius: 16px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 1.25rem;
+  font-weight: 700;
 }
 
 .circle-menu .circle-face {
-  border-color: var(--primary);
-  background: var(--primary);
-  color: var(--on-primary);
+  width: auto;
+  height: auto;
+  border: 0;
+  background: none;
 }
 
-.circle:active .circle-face {
+.circle-menu:active {
+  transform: scale(0.98);
+}
+
+.circle:not(.circle-menu):active .circle-face {
   transform: scale(0.95);
 }
 
 @media (hover: hover) {
-  .circle:hover .circle-face {
+  .circle:not(.circle-menu):hover .circle-face {
     transform: translateY(-2px);
   }
 }
@@ -310,7 +332,9 @@ button:disabled {
   position: absolute;
   inset: 0;
   height: 100%;
+  padding: 4px 24px;
   object-fit: contain;
+  object-position: center bottom;
 }
 
 @media (max-height: 719px) {
@@ -327,13 +351,17 @@ button:disabled {
   }
 
   .circle-face {
-    width: 68px;
-    height: 68px;
+    width: 60px;
+    height: 60px;
   }
 
   .circle-face svg {
-    width: 32px;
-    height: 32px;
+    width: 28px;
+    height: 28px;
+  }
+
+  .circle-menu {
+    min-height: 56px;
   }
 
   .map-pin {

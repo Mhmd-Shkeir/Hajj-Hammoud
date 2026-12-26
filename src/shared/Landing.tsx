@@ -33,15 +33,15 @@ export function Landing() {
         </button>
       </div>
 
-      <header className="landing-head">
-        <h1>{restaurant.name[lang]}</h1>
-        <p>{restaurant.tagline[lang]}</p>
-      </header>
-
       {/* Takes whatever height is left over, so it never pushes the buttons off the screen. */}
       <div className="landing-logo" aria-hidden="true">
         <Logo />
       </div>
+
+      <header className="landing-head">
+        <h1>{restaurant.name[lang]}</h1>
+        <p>{restaurant.tagline[lang]}</p>
+      </header>
 
       <nav>
         <ul className="circles">

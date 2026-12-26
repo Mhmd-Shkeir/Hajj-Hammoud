@@ -205,7 +205,7 @@
     },
     "price": 550000,
     "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
-    "image": "photos-original/sandwich-fahita-2.jpg",
+    "image": "photos-original/sandwich-fahita.jpg",
     "description": {
       "ar": "",
       "en": ""
@@ -277,7 +277,7 @@
     },
     "price": 380000,
     "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
-    "image": "photos-original/sandwich-tawouk-2.jpg",
+    "image": "photos-original/sandwich-tawouk-3.jpg",
     "description": {
       "ar": "",
       "en": ""
@@ -596,26 +596,26 @@
   {
     "id": "7844e910-9870-4218-ac4f-6fb6c2b94bab",
     "name": {
-      "ar": "وجبة شاورما دوبل",
-      "en": "Shawarma Meal x2"
+      "ar": "وجبة شاورما",
+      "en": "Shawarma Meal"
     },
     "price": 590000,
     "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
-    "image": "photos-original/dish-shawarma-meal-x2.jpg",
+    "image": "photos-original/dish-shawarma-meal.jpg",
     "description": {
       "ar": "",
       "en": ""
     },
     "ingredients": {
-      "ar": "٢ شاورما دجاج بخبزة مرقوق، بطاطا، ثوم، كبيس، صوص حر",
-      "en": "Two chicken shawarma in markouk bread, fries, garlic, pickles, hot sauce"
+      "ar": "شاورما دجاج بخبزة مرقوق، بطاطا، ثوم، كبيس، صوص حر",
+      "en": "Chicken shawarma in markouk bread, fries, garlic, pickles, hot sauce"
     }
   },
   {
     "id": "d7767ee0-39fc-476a-b626-7fdde4867576",
     "name": {
       "ar": "وجبة شاورما دوبل",
-      "en": "Shawarma Meal x2"
+      "en": "Double Shawarma Meal"
     },
     "price": 800000,
     "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
