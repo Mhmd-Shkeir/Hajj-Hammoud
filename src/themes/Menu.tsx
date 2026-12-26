@@ -1,7 +1,8 @@
 import { useApp } from '../app/context'
-import { categories, priceText, restaurant } from '../lib/data'
+import { priceText, restaurant } from '../lib/data'
 import { CartBar } from '../shared/CartBar'
 import { CartSheet } from '../shared/CartSheet'
+import { Finder } from '../shared/Finder'
 import { Footer } from '../shared/Footer'
 import { HomeIcon, PlusIcon } from '../shared/icons'
 import { ItemSheet } from '../shared/ItemSheet'
@@ -40,47 +41,55 @@ export function Menu() {
       <main className="menu">
         <Offers onOpen={menu.setOpenItem} />
 
-        <nav className="categories" aria-label={t('categories')}>
-          {[{ id: 'all', name: { ar: t('all'), en: t('all') } }, ...categories].map((entry) => (
-            <button
-              key={entry.id}
-              type="button"
-              aria-pressed={menu.category === entry.id}
-              onClick={() => menu.setCategory(entry.id)}
-            >
-              {entry.name[lang]}
-            </button>
-          ))}
-        </nav>
+        <Finder
+          category={menu.category}
+          onCategory={menu.setCategory}
+          query={menu.query}
+          onQuery={menu.setQuery}
+          hasTopSellers={menu.hasTopSellers}
+        />
 
-        {menu.sections.map((section) => (
-          <section key={section.id} className="menu-section">
-            <h2>{section.name[lang]}</h2>
-            <div className="grid">
-              {section.items.map((item) => (
-                <article key={item.id} className={item.topSeller ? 'card is-top' : 'card'} data-item={item.id}>
-                  <button type="button" className="card-open" onClick={() => menu.setOpenItem(item)}>
-                    <Photo id={item.image} alt="" small />
-                    <span className="card-text">
-                      {item.topSeller && <TopSeller />}
-                      <h3>{item.name[lang]}</h3>
-                      <span className="ingredients">{item.ingredients[lang]}</span>
-                      <span className="price">{priceText(item, lang)}</span>
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    className="add"
-                    onClick={() => menu.quickAdd(item)}
-                    aria-label={`${t('add')} ${item.name[lang]}`}
-                  >
-                    <PlusIcon />
-                  </button>
-                </article>
-              ))}
-            </div>
-          </section>
-        ))}
+        {/* Tall enough while searching for the bar to reach the top, however few dishes match. */}
+        <div className={menu.query ? 'results searching' : 'results'}>
+          {/* Always on the page, so a screen reader hears the message arrive. */}
+          <div className="no-results">
+            <p role="status">{menu.sections.length === 0 ? t('noResults') : ''}</p>
+            {menu.foundElsewhere && (
+              <button type="button" className="button-quiet" onClick={() => menu.setCategory('all')}>
+                {t('searchAll')}
+              </button>
+            )}
+          </div>
+
+          {menu.sections.map((section) => (
+            <section key={section.id} className="menu-section">
+              <h2>{section.name[lang]}</h2>
+              <div className="grid">
+                {section.items.map((item) => (
+                  <article key={item.id} className={item.topSeller ? 'card is-top' : 'card'} data-item={item.id}>
+                    <button type="button" className="card-open" onClick={() => menu.setOpenItem(item)}>
+                      <Photo id={item.image} alt="" small />
+                      <span className="card-text">
+                        {item.topSeller && <TopSeller />}
+                        <h3>{item.name[lang]}</h3>
+                        <span className="ingredients">{item.ingredients[lang]}</span>
+                        <span className="price">{priceText(item, lang)}</span>
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      className="add"
+                      onClick={() => menu.quickAdd(item)}
+                      aria-label={`${t('add')} ${item.name[lang]}`}
+                    >
+                      <PlusIcon />
+                    </button>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
 
         <Footer />
       </main>

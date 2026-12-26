@@ -16,12 +16,17 @@ export function CartSheet({ open, onClose }: { open: boolean; onClose: () => voi
   const { lang, t, lines, dispatch } = useApp()
   const [step, setStep] = useState<'cart' | 'checkout'>('cart')
   const [order, setOrder] = useState<OrderDetails>(emptyOrder)
+  // Cancelling asks first: one stray tap must not lose the whole order. The question is about
+  // the order as it stands, so any change to it drops the question.
+  const [asked, setAsked] = useState<typeof lines | null>(null)
+  const confirming = asked === lines
   const empty = lines.length === 0
   const checkout = step === 'checkout' && !empty
   const title = checkout ? t('checkout') : t('cart')
 
   const close = () => {
     setStep('cart')
+    setAsked(null)
     onClose()
   }
 
@@ -94,9 +99,25 @@ export function CartSheet({ open, onClose }: { open: boolean; onClose: () => voi
             })}
           </ul>
 
-          <button type="button" className="button-text clear" onClick={() => dispatch({ type: 'clear' })}>
-            {t('clearCart')}
-          </button>
+          {confirming ? (
+            <div className="clear-ask" role="group" aria-labelledby="clear-ask">
+              <p id="clear-ask">{t('clearAsk')}</p>
+              <button type="button" className="button-quiet" autoFocus onClick={() => setAsked(null)}>
+                {t('clearNo')}
+              </button>
+              <button
+                type="button"
+                className="button-primary clear-yes"
+                onClick={() => dispatch({ type: 'clear' })}
+              >
+                {t('clearYes')}
+              </button>
+            </div>
+          ) : (
+            <button type="button" className="button-text clear" onClick={() => setAsked(lines)}>
+              {t('clearCart')}
+            </button>
+          )}
 
           <div className="cart-foot">
             <div className="total-row">
@@ -104,7 +125,14 @@ export function CartSheet({ open, onClose }: { open: boolean; onClose: () => voi
               <strong>{totalText(cartTotal(lines), hasDailyPrice(lines), lang)}</strong>
             </div>
             {hasDailyPrice(lines) && <p className="hint">{t('dailyNote')}</p>}
-            <button type="button" className="button-primary cart-next" onClick={() => setStep('checkout')}>
+            <button
+              type="button"
+              className="button-primary cart-next"
+              onClick={() => {
+                setAsked(null)
+                setStep('checkout')
+              }}
+            >
               {t('toCheckout')}
             </button>
           </div>

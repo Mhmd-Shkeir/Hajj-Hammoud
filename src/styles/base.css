@@ -227,7 +227,7 @@ button:disabled {
 
 .landing-top {
   margin: -16px -20px -16px;
-  padding: 12px 20px 0;
+  padding: 8px 20px 0;
   background: #000;
   display: flex;
   align-items: center;
@@ -325,8 +325,34 @@ button:disabled {
 /* The restaurant's logo. On short screens there is no room for it, and the buttons come first. */
 .landing-logo {
   position: relative;
+  /* Gives way on short screens, and never grows past the logo's height at this width, so no
+     empty black is left over it. */
   flex: 1 1 0;
+  max-height: min(230px, 68vw - 32px);
   min-height: 90px;
+  /* Up beside the language button, into the black margin the logo is drawn with. */
+  margin-top: -22px;
+}
+
+.landing-top .lang-toggle {
+  position: relative;
+  z-index: 1;
+}
+
+.landing nav {
+  margin-block: auto;
+}
+
+/* On a computer the page ends where its content does. */
+@media (min-width: 700px) {
+  .landing {
+    min-height: 0;
+    padding-bottom: 32px;
+  }
+
+  .landing-logo {
+    flex: 0 0 200px;
+  }
 }
 
 /* The logo is drawn on black, so its box is black too. */
@@ -375,10 +401,6 @@ button:disabled {
 @media (max-height: 559px) {
   .landing-logo {
     display: none;
-  }
-
-  .landing nav {
-    margin-block: auto;
   }
 }
 
@@ -443,21 +465,81 @@ button:disabled {
   padding-bottom: 96px;
 }
 
-.categories {
+/* Search and section tabs stay in reach while the menu scrolls under them. */
+.finder {
   position: sticky;
   top: 0;
   z-index: 2;
+  margin: 0 -16px;
+  padding-top: 8px;
+  background: var(--bg);
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 16px;
+  padding-inline-start: 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.search:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+.search svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0;
+  padding-inline-end: 14px;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--ink);
+  /* 16px stops phones zooming into the field. */
+  font-size: 1rem;
+  appearance: none;
+}
+
+.search input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.search button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.categories {
   display: flex;
   gap: 8px;
-  margin: 0 -16px;
-  padding: 10px 16px;
+  padding: 8px 16px;
   overflow-x: auto;
-  background: var(--bg);
   scrollbar-width: none;
 }
 
 .categories button {
+  display: inline-flex;
   flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
   min-width: 56px;
   min-height: 44px;
   padding: 0 16px;
@@ -512,12 +594,40 @@ button:disabled {
   color: var(--on-primary);
 }
 
+.categories svg {
+  width: 14px;
+  height: 14px;
+  color: var(--top);
+}
+
+.categories button[aria-pressed='true'] svg {
+  color: var(--accent);
+}
+
+.searching {
+  min-height: 100dvh;
+}
+
+.no-results {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 32px 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.no-results:has(p:empty) {
+  padding: 0;
+}
+
 /* Product cards */
 
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 10px;
+  gap: 12px 10px;
 }
 
 @media (min-width: 700px) {
@@ -595,6 +705,22 @@ button:disabled {
 .card.is-top .price,
 .item-card.is-top .price {
   color: var(--accent);
+}
+
+/* The mark sits on the card's top edge, so a best seller is hardly taller for having it. */
+.card.is-top {
+  position: relative;
+  padding-block: 10px;
+}
+
+.card.is-top .top-seller {
+  position: absolute;
+  top: -8px;
+  inset-inline-start: 12px;
+  margin: 0;
+  padding-block: 1px;
+  font-size: 0.6875rem;
+  line-height: 1.6;
 }
 
 .card.is-top .photo {
@@ -1043,6 +1169,28 @@ em[role='alert'] {
   color: var(--muted);
 }
 
+.clear-ask {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 10px 0 14px;
+  text-align: center;
+}
+
+.clear-ask p {
+  grid-column: 1 / -1;
+  font-weight: 600;
+}
+
+.clear-yes {
+  background: var(--error);
+}
+
+/* Anything focused is scrolled clear of the fixed foot. */
+.cart-sheet {
+  scroll-padding-bottom: 170px;
+}
+
 .empty {
   display: flex;
   flex-direction: column;
@@ -1221,6 +1369,20 @@ em[role='alert'] {
   text-align: center;
 }
 
+.checkout-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+}
+
+/* A phone on its side has no height to give away. */
+@media (max-height: 479px) {
+  .checkout-foot {
+    position: static;
+  }
+}
+
 /* Footer: centred and stacked */
 
 .site-footer {
@@ -1360,6 +1522,11 @@ em[role='alert'] {
   .card .photo {
     width: 72px;
     height: 72px;
+  }
+
+  .card.is-top .photo {
+    width: 80px;
+    height: 80px;
   }
 }
 

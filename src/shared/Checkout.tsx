@@ -165,31 +165,34 @@ export function Checkout({ order, onChange, onSent }: CheckoutProps) {
         </div>
       )}
 
-      <div className="total-row">
-        <span>{t('total')}</span>
-        <strong>{totalText(total, daily, lang)}</strong>
-      </div>
       {daily && <p className="hint">{t('dailyNote')}</p>}
       {delivery && restaurant.deliveryFee === null && <p className="hint">{t('deliveryExtra')}</p>}
 
-      <a
-        className="button-primary send"
-        href={whatsappUrl(buildOrderMessage(lines, order))}
-        target="_blank"
-        rel="noreferrer"
-        onClick={(event) => {
-          // Once WhatsApp has the order it leaves this one. Not before the link has opened: it
-          // reads the order from the cart, and it goes away with the last line. With no
-          // connection nothing can reach WhatsApp, so the order stays.
-          if (!nameMissing && !addressMissing) return void (navigator.onLine && setTimeout(onSent))
-          event.preventDefault()
-          setTried(true)
-          ;(nameMissing ? nameRef : addressRef).current?.focus()
-        }}
-      >
-        {t('send')}
-      </a>
-      <p className="hint">{t('sendHint')}</p>
+      {/* The total and the send button stay in reach however long the form grows. */}
+      <div className="cart-foot checkout-foot">
+        <div className="total-row">
+          <span>{t('total')}</span>
+          <strong>{totalText(total, daily, lang)}</strong>
+        </div>
+        <a
+          className="button-primary send"
+          href={whatsappUrl(buildOrderMessage(lines, order))}
+          target="_blank"
+          rel="noreferrer"
+          onClick={(event) => {
+            // Once WhatsApp has the order it leaves this one. Not before the link has opened: it
+            // reads the order from the cart, and it goes away with the last line. With no
+            // connection nothing can reach WhatsApp, so the order stays.
+            if (!nameMissing && !addressMissing) return void (navigator.onLine && setTimeout(onSent))
+            event.preventDefault()
+            setTried(true)
+            ;(nameMissing ? nameRef : addressRef).current?.focus()
+          }}
+        >
+          {t('send')}
+        </a>
+        <p className="hint">{t('sendHint')}</p>
+      </div>
     </div>
   )
 }

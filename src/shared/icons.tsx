@@ -25,6 +25,13 @@ export const StarIcon = () => (
   </Line>
 )
 
+export const SearchIcon = () => (
+  <Line>
+    <circle cx="11" cy="11" r="6.5" />
+    <path d="M16 16l4.500 4.500" />
+  </Line>
+)
+
 export const PlusIcon = () => (
   <Line>
     <path d="M12 5v14M5 12h14" />

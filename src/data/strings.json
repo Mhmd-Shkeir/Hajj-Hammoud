@@ -67,7 +67,15 @@
     "toConfirm": "يحدده المطعم",
     "dailyShort": "سعر اليوم",
     "dailyNote": "أصناف «السعر حسب اليوم» غير محسوبة في المجموع، يؤكد المطعم سعرها على واتساب.",
-    "whishStepsConfirm": "أرسل الطلب أولاً، وسيؤكد لك المطعم المجموع على واتساب. بعدها حوّل المبلغ إلى هذا الرقم وأرسل صورة التحويل."
+    "whishStepsConfirm": "أرسل الطلب أولاً، وسيؤكد لك المطعم المجموع على واتساب. بعدها حوّل المبلغ إلى هذا الرقم وأرسل صورة التحويل.",
+    "search": "ابحث عن صنف أو مكوّن",
+    "clearSearch": "مسح البحث",
+    "noResults": "لا يوجد صنف يطابق بحثك.",
+    "searchAll": "ابحث في كل الأقسام",
+    "topSellers": "الأكثر مبيعاً",
+    "clearAsk": "إلغاء كل الطلب؟",
+    "clearNo": "لا، أبقِه",
+    "clearYes": "نعم، ألغِه"
   },
   "en": {
     "emptyTitle": "Your order is empty",
@@ -137,6 +145,14 @@
     "toConfirm": "Confirmed by us",
     "dailyShort": "daily price",
     "dailyNote": "Price-of-the-day dishes are not in the total. The restaurant confirms their price on WhatsApp.",
-    "whishStepsConfirm": "Send your order first. The restaurant confirms the total on WhatsApp, then you transfer it to this number and send a screenshot."
+    "whishStepsConfirm": "Send your order first. The restaurant confirms the total on WhatsApp, then you transfer it to this number and send a screenshot.",
+    "search": "Search dishes or ingredients",
+    "clearSearch": "Clear search",
+    "noResults": "No dishes match your search.",
+    "searchAll": "Search the whole menu",
+    "topSellers": "Top sellers",
+    "clearAsk": "Cancel the whole order?",
+    "clearNo": "No, keep it",
+    "clearYes": "Yes, cancel it"
   }
 }
