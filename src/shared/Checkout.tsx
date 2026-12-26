@@ -8,6 +8,8 @@ import { PinIcon } from './icons'
 interface CheckoutProps {
   order: OrderDetails
   onChange: (order: OrderDetails) => void
+  /** The order has gone to WhatsApp. */
+  onSent: () => void
 }
 
 type LocationState = 'idle' | 'locating' | 'denied'
@@ -28,7 +30,7 @@ async function copyText(text: string) {
   }
 }
 
-export function Checkout({ order, onChange }: CheckoutProps) {
+export function Checkout({ order, onChange, onSent }: CheckoutProps) {
   const { lang, t, lines } = useApp()
   const [location, setLocation] = useState<LocationState>('idle')
   const [copied, setCopied] = useState(false)
@@ -176,7 +178,10 @@ export function Checkout({ order, onChange }: CheckoutProps) {
         target="_blank"
         rel="noreferrer"
         onClick={(event) => {
-          if (!nameMissing && !addressMissing) return
+          // Once WhatsApp has the order it leaves this one. Not before the link has opened: it
+          // reads the order from the cart, and it goes away with the last line. With no
+          // connection nothing can reach WhatsApp, so the order stays.
+          if (!nameMissing && !addressMissing) return void (navigator.onLine && setTimeout(onSent))
           event.preventDefault()
           setTried(true)
           ;(nameMissing ? nameRef : addressRef).current?.focus()

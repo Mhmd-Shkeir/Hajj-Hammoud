@@ -51,7 +51,8 @@ export function buildOrderMessage(lines: CartLine[], order: OrderDetails): strin
   if (delivery && fee === null) out.push('رسوم التوصيل: يحددها المطعم')
 
   if (order.payment === 'whish') {
-    out.push('طريقة الدفع: Whish Money', 'الدفع: بانتظار التأكيد')
+    // The number goes with the message: the site's copy of it leaves with the order.
+    out.push('طريقة الدفع: Whish Money', `رقم Whish: ${restaurant.whishNumber}`, 'الدفع: بانتظار التأكيد')
   } else {
     out.push(`طريقة الدفع: ${delivery ? 'نقداً عند التوصيل' : 'نقداً عند الاستلام'}`)
   }

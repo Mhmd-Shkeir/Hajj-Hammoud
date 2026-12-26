@@ -37,7 +37,14 @@ export function CartSheet({ open, onClose }: { open: boolean; onClose: () => voi
       </header>
 
       {checkout ? (
-        <Checkout order={order} onChange={setOrder} />
+        <Checkout
+          order={order}
+          onChange={setOrder}
+          onSent={() => {
+            dispatch({ type: 'clear' })
+            setStep('cart')
+          }}
+        />
       ) : empty ? (
         // Only while the sheet is open, so its pictures are not fetched behind a closed one.
         open && <EmptyOrder onClose={close} />

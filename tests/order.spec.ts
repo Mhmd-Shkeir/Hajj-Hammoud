@@ -174,3 +174,38 @@ test('a dish priced by the day shows no price and is left out of the total', asy
   expect(message).toContain('يحدد المطعم سعرها')
   expect(message).not.toMatch(/(^|\s)0 L\.L\./)
 })
+
+test('the order empties once it goes to WhatsApp, and not before', async ({ page, context }) => {
+  // Stands in for WhatsApp, so the test does not leave the site.
+  await context.route('https://wa.me/**', (route) => route.fulfill({ contentType: 'text/html', body: 'whatsapp' }))
+  await page.goto('/#menu')
+  await page.locator('[data-item="54435ffc-347e-43dd-8eee-c704a18cd508"] button.add').click()
+  await page.locator('.cart-bar').click()
+  await page.locator('.cart-next').click()
+
+  // Neither a missing name nor a reload loses anything.
+  await page.locator('a.send').click()
+  await page.reload()
+  await page.locator('.cart-bar').click()
+  await expect(page.locator('.cart-lines li')).toHaveCount(1)
+
+  await page.locator('.cart-next').click()
+  await page.locator('.checkout input[type="text"]').fill('أحمد')
+  // Nor does a tap with no connection.
+  await context.setOffline(true)
+  await page.locator('a.send').click()
+  await context.setOffline(false)
+  await expect(page.locator('.checkout')).toBeVisible()
+
+  await page.getByText('Whish Money').click()
+  const whatsapp = page.waitForEvent('popup')
+  await page.locator('a.send').click()
+  const sent = new URL((await whatsapp).url()).searchParams.get('text')!
+  expect(sent).toContain('كلاسيك برغر')
+  expect(sent).toContain('رقم Whish: 79 081 951')
+
+  await expect(page.locator('.cart-bar')).toHaveCount(0)
+  await expect(page.locator('.cart-lines li')).toHaveCount(0)
+  await page.reload()
+  await expect(page.locator('.cart-bar')).toHaveCount(0)
+})
