@@ -59,18 +59,22 @@ export const restaurant: Restaurant = {
 }
 
 // A dish without a price is not shown yet, so nobody can order it for nothing, unless it is
-// marked as priced by the day.
-export const items: Item[] = (itemsJson as Partial<Item>[]).map((item) => ({
-  id: item.id || text(item.name).en,
-  category: item.category ?? '',
-  price: item.dailyPrice === true ? 0 : Number(item.price) || 0,
-  image: item.image ?? '',
-  name: text(item.name),
-  description: text(item.description),
-  ingredients: text(item.ingredients),
-  topSeller: item.topSeller === true,
-  dailyPrice: item.dailyPrice === true,
-})).filter((item) => item.dailyPrice || item.price > 0)
+// marked as priced by the day. One switched to sold out is left out until it is switched back:
+// with that go its offer, and its line in an order saved on a customer's phone.
+export const items: Item[] = (itemsJson as (Partial<Item> & { soldOut?: boolean })[])
+  .filter((item) => item.soldOut !== true)
+  .map((item) => ({
+    id: item.id || text(item.name).en,
+    category: item.category ?? '',
+    price: item.dailyPrice === true ? 0 : Number(item.price) || 0,
+    image: item.image ?? '',
+    name: text(item.name),
+    description: text(item.description),
+    ingredients: text(item.ingredients),
+    topSeller: item.topSeller === true,
+    dailyPrice: item.dailyPrice === true,
+  }))
+  .filter((item) => item.dailyPrice || item.price > 0)
 
 // A section with nothing to show is left out of the menu and its tabs.
 export const categories: Category[] = (categoriesJson as Partial<Category>[])
