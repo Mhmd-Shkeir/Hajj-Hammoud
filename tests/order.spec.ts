@@ -242,3 +242,41 @@ test('a sent order is offered back from the empty order, and not after an hour',
   await page.reload()
   await expect(page.locator('.cart-dock button')).toHaveCount(0)
 })
+
+test('a dish stops at 50, so what is shown is what is ordered', async ({ page }) => {
+  await page.goto('/#menu')
+  await page.locator('[data-item="54435ffc-347e-43dd-8eee-c704a18cd508"] .card-open').click()
+  const plus = page.locator('.item-sheet .stepper button').last()
+  for (let i = 0; i < 49; i++) await plus.click()
+  await expect(page.locator('.item-sheet output')).toHaveText('50')
+  await expect(plus).toBeDisabled()
+  await page.locator('.item-sheet button[type="submit"]').click()
+  await page.locator('.cart-bar').click()
+  await expect(page.locator('.cart-lines output')).toHaveText('50')
+  await expect(page.locator('.cart-lines .stepper button').last()).toBeDisabled()
+
+  await page.locator('.sheet-close:visible').click()
+  await page.locator('[data-item="54435ffc-347e-43dd-8eee-c704a18cd508"] .card-open').click()
+  await expect(page.locator('.item-sheet button[type="submit"]')).toBeDisabled()
+})
+
+test('a dish that left the menu is named, not dropped in silence', async ({ page }) => {
+  await page.goto('/#menu')
+  await page.evaluate(() =>
+    localStorage.setItem('restaurant-cart-v1', JSON.stringify([{ key: 'a', itemId: 'no-such-dish', qty: 1, note: '' }])),
+  )
+  await page.reload()
+  const notice = page.locator('.cart-dock .gone-notice')
+  await expect(notice).toContainText('أزلنا من طلبك ما لم يعد متوفراً')
+  await notice.getByRole('button').click()
+  await expect(notice).toHaveCount(0)
+  await page.reload()
+  await expect(page.locator('.gone-notice')).toHaveCount(0)
+
+  // A dish switched to sold out still has its name, so it is said.
+  await page.evaluate(() =>
+    localStorage.setItem('restaurant-cart-v1', JSON.stringify([{ key: 'b', itemId: 'test-sold-out', qty: 2, note: '' }])),
+  )
+  await page.reload()
+  await expect(notice.locator('strong')).toHaveText('طبق نافد')
+})

@@ -1,0 +1,44 @@
+[
+  {
+    "id": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
+    "name": {
+      "ar": "برغر",
+      "en": "Burgers"
+    }
+  },
+  {
+    "id": "3e73d254-b83f-4658-91ae-4fb540cba45b",
+    "name": {
+      "ar": "ساندويشات",
+      "en": "Sandwiches"
+    }
+  },
+  {
+    "id": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
+    "name": {
+      "ar": "وجبات",
+      "en": "Meals"
+    }
+  },
+  {
+    "id": "4a15bb8d-f60e-4ccb-b8f5-6ee0f5ac2d19",
+    "name": {
+      "ar": "فروج",
+      "en": "Grilled Chicken"
+    }
+  },
+  {
+    "id": "c1b8f2c1-a152-4dbe-86d7-60d14d493684",
+    "name": {
+      "ar": "مقبلات",
+      "en": "Appetizers"
+    }
+  },
+  {
+    "id": "232145bd-d69a-41da-9371-d026a653b157",
+    "name": {
+      "ar": "مشروبات",
+      "en": "Drinks"
+    }
+  }
+]

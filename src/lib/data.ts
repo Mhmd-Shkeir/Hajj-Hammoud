@@ -61,7 +61,13 @@ export const restaurant: Restaurant = {
 // A dish without a price is not shown yet, so nobody can order it for nothing, unless it is
 // marked as priced by the day. One switched to sold out is left out until it is switched back:
 // with that go its offer, and its line in an order saved on a customer's phone.
-const dishes: Item[] = (itemsJson as (Partial<Item> & { soldOut?: boolean })[])
+type SavedItem = Partial<Item> & { soldOut?: boolean }
+
+/** Every dish's name, sold-out ones included, to tell a customer what left their order. */
+const names = new Map((itemsJson as SavedItem[]).map((item) => [item.id || text(item.name).en, text(item.name)]))
+export const dishName = (id: string) => names.get(id)
+
+const dishes: Item[] = (itemsJson as SavedItem[])
   .filter((item) => item.soldOut !== true)
   .map((item) => ({
     id: item.id || text(item.name).en,

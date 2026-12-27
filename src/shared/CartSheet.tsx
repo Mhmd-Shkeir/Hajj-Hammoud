@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { useApp } from '../app/context'
-import { cartTotal, hasDailyPrice } from '../lib/cart'
+import { cartTotal, hasDailyPrice, MAX_QTY } from '../lib/cart'
 import { findItem, priceText, totalText } from '../lib/data'
 import type { OrderDetails } from '../lib/order'
 import { Checkout } from './Checkout'
 import { EmptyOrder } from './EmptyOrder'
+import { GoneNotice } from './GoneNotice'
 import { BackIcon, TrashIcon } from './icons'
 import { Photo } from './Photo'
 import { Sheet } from './Sheet'
@@ -41,6 +42,8 @@ export function CartSheet({ open, onClose }: { open: boolean; onClose: () => voi
         <h2>{title}</h2>
       </header>
 
+      <GoneNotice />
+
       {checkout ? (
         <Checkout
           order={order}
@@ -68,6 +71,7 @@ export function CartSheet({ open, onClose }: { open: boolean; onClose: () => voi
                     </div>
                     <Stepper
                       value={line.qty}
+                      max={MAX_QTY}
                       label={item.name[lang]}
                       removeIcon={<TrashIcon />}
                       onChange={(qty) => dispatch({ type: 'qty', key: line.key, qty })}

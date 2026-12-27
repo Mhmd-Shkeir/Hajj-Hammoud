@@ -76,7 +76,8 @@
     "clearYes": "نعم، ألغِه",
     "otherCategory": "أصناف أخرى",
     "notSent": "لم يُرسل الطلب على واتساب؟",
-    "restoreOrder": "استرجاع طلبك الأخير"
+    "restoreOrder": "استرجاع طلبك الأخير",
+    "removedGone": "أزلنا من طلبك ما لم يعد متوفراً"
   },
   "en": {
     "emptyTitle": "Your order is empty",
@@ -155,6 +156,7 @@
     "clearYes": "Yes, cancel it",
     "otherCategory": "Other",
     "notSent": "Did WhatsApp not send it?",
-    "restoreOrder": "Bring back my last order"
+    "restoreOrder": "Bring back my last order",
+    "removedGone": "No longer available, so removed from your order"
   }
 }

@@ -21,7 +21,10 @@ npm run build
 npm test
 ```
 
-The tests use the Edge that comes with Windows, and save screenshots in `screenshots/`.
+The tests use the Edge that comes with Windows, and save screenshots in `screenshots/`. They run
+against their own copy of the menu in `tests/menu/`, so changes in the admin form cannot break
+them. Before publishing, `scripts/check-site.mjs` checks the real menu opens and has a WhatsApp
+number; if not, the last good site stays online.
 
 ## Change the content
 
@@ -32,10 +35,8 @@ The tests use the Edge that comes with Windows, and save screenshots in `screens
 | Arabic and English wording | `src/data/strings.json` |
 | Which photo each dish uses | the `image` of each dish; files in `photos-original/` |
 
-Everything in those files is placeholder data. While `whatsappNumber` is empty, "send order"
-opens WhatsApp and asks which chat to send to, which is handy for trying it out. Put
-the restaurant's number there (country code first, digits only) before anyone places a real
-order. After a change, build and publish again.
+These hold the restaurant's real menu and numbers. `whatsappNumber` is where orders go (country
+code first, digits only).
 
 ## Admin form
 
@@ -59,7 +60,7 @@ npm run deploy
 
 ## Photos
 
-Originals live in `photos-original/` (JPG, PNG or WebP, portrait 4:5 looks best). The admin
+Originals live in `photos-original/` (JPG, PNG or WebP, square looks best). The admin
 form uploads there, and publishing makes the light copies the site uses. After pulling new
 photos, make them on this computer too:
 

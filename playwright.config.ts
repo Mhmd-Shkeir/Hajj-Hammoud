@@ -24,7 +24,8 @@ export default defineConfig({
     { name: 'desktop', use: { viewport: { width: 1280, height: 800 } } },
   ],
   webServer: {
-    command: 'npx vite preview --port 4173 --strictPort',
+    // Built from the test menu into its own folder, so dist/ stays the real site.
+    command: 'npx vite build --mode test --outDir dist-test && npx vite preview --outDir dist-test --port 4173 --strictPort',
     url: 'http://localhost:4173',
     reuseExistingServer: false,
   },

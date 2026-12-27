@@ -17,7 +17,8 @@ export type CartAction =
   | { type: 'restore'; lines: CartLine[] }
 
 export const STORAGE_KEY = 'restaurant-cart-v1'
-const MAX_QTY = 50
+/** The most of one line. The + buttons stop here, so what is shown is what is ordered. */
+export const MAX_QTY = 50
 
 const newKey = () => Math.random().toString(36).slice(2, 10)
 const clampQty = (qty: number) => Math.min(MAX_QTY, Math.max(0, Math.round(qty)))
@@ -79,6 +80,14 @@ const stored = (key: string): unknown => {
 }
 
 export const loadCart = () => validLines(stored(STORAGE_KEY))
+
+/** Dishes in the saved order that have left the menu since, so the customer can be told. */
+export function goneFromCart(): string[] {
+  const saved = stored(STORAGE_KEY)
+  if (!Array.isArray(saved)) return []
+  const ids = saved.map((line) => line?.itemId).filter((id) => typeof id === 'string' && findItem(id) === undefined)
+  return [...new Set<string>(ids)]
+}
 
 /**
  * The order last sent to WhatsApp. It leaves the cart when "send" is tapped, but WhatsApp may

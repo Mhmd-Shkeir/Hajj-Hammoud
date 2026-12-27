@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useApp } from '../app/context'
+import { MAX_QTY } from '../lib/cart'
 import { priceText, type Item } from '../lib/data'
 import { Photo } from './Photo'
 import { Sheet } from './Sheet'
@@ -23,16 +24,20 @@ export function ItemSheet({ item, onClose, onAdded }: ItemSheetProps) {
 }
 
 function ItemDetail({ item, onClose, onAdded }: { item: Item; onClose: () => void; onAdded: () => void }) {
-  const { lang, t, dispatch } = useApp()
+  const { lang, t, lines, dispatch } = useApp()
   const [qty, setQty] = useState(1)
   const [note, setNote] = useState('')
+  // What is added joins the cart line with the same note, so only the room left there is offered.
+  const inCart = lines.find((line) => line.itemId === item.id && line.note.trim() === note.trim())?.qty ?? 0
+  const max = Math.max(1, MAX_QTY - inCart)
+  const count = Math.min(qty, max)
 
   return (
     <form
       className={item.image ? 'item-detail' : 'item-detail no-photo'}
       onSubmit={(event) => {
         event.preventDefault()
-        dispatch({ type: 'add', itemId: item.id, qty, note })
+        dispatch({ type: 'add', itemId: item.id, qty: count, note })
         onClose()
         onAdded()
       }}
@@ -65,10 +70,10 @@ function ItemDetail({ item, onClose, onAdded }: { item: Item; onClose: () => voi
       </label>
 
       <div className="item-actions">
-        <Stepper value={qty} onChange={setQty} min={1} label={item.name[lang]} />
-        <button type="submit" className="button-primary">
+        <Stepper value={count} onChange={setQty} min={1} max={max} label={item.name[lang]} />
+        <button type="submit" className="button-primary" disabled={inCart >= MAX_QTY}>
           <span>{t('addToCart')}</span>
-          {!item.dailyPrice && <span>{priceText(item, qty)}</span>}
+          {!item.dailyPrice && <span>{priceText(item, count)}</span>}
         </button>
       </div>
     </form>

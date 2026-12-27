@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useReducer, useState, useSyncExternalStore } from 'react'
 import { AppContext, type AppState } from './app/context'
-import { cartReducer, loadCart, loadSentOrder, RESTORE_FOR, SENT_KEY, STORAGE_KEY } from './lib/cart'
+import { cartReducer, goneFromCart, loadCart, loadSentOrder, RESTORE_FOR, SENT_KEY, STORAGE_KEY } from './lib/cart'
 import { restaurant, strings, type Lang } from './lib/data'
 import { Landing } from './shared/Landing'
 import { Menu } from './themes/Menu'
@@ -41,6 +41,8 @@ export function App() {
 
   useEffect(() => save(STORAGE_KEY, JSON.stringify(lines)), [lines])
 
+  // Read on the first render, before the cart is saved again without them.
+  const [gone, setGone] = useState(goneFromCart)
   const [sent, setSent] = useState(loadSentOrder)
   useEffect(() => save(SENT_KEY, JSON.stringify(sent)), [sent])
   const restorable = lines.length === 0 && sent !== null && Date.now() - sent.at < RESTORE_FOR
@@ -80,6 +82,8 @@ export function App() {
           setSent(null)
         }
       : null,
+    gone,
+    dismissGone: () => setGone([]),
   }
 
   return (

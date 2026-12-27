@@ -470,6 +470,10 @@ button:disabled {
   padding-bottom: 96px;
 }
 
+.menu:has(~ .cart-dock .gone-notice) {
+  padding-bottom: 180px;
+}
+
 /* Search and section tabs stay in reach while the menu scrolls under them. */
 .finder {
   position: sticky;
@@ -966,6 +970,40 @@ button:disabled {
   color: var(--primary);
   font-weight: 600;
   pointer-events: auto;
+}
+
+.gone-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 440px;
+  padding: 10px 12px;
+  padding-inline-start: 16px;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(40 20 20 / 0.18);
+  font-size: 0.875rem;
+  pointer-events: auto;
+}
+
+.gone-notice p {
+  flex: 1;
+  margin: 0;
+}
+
+.gone-notice strong {
+  display: block;
+}
+
+.gone-notice .icon-button {
+  flex: none;
+}
+
+.cart-sheet .gone-notice {
+  margin-bottom: 12px;
+  box-shadow: none;
 }
 
 .cart-bar strong {

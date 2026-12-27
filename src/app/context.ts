@@ -16,6 +16,9 @@ export interface AppState {
   markSent: () => void
   /** Brings that copy back. Null when there is none to bring, or the cart is in use. */
   restoreSent: (() => void) | null
+  /** Dishes taken out of the saved order because they left the menu, until the notice is closed. */
+  gone: string[]
+  dismissGone: () => void
 }
 
 export const AppContext = createContext<AppState | null>(null)

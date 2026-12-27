@@ -1,6 +1,7 @@
 import { useApp } from '../app/context'
 import { cartCount, cartTotal, hasDailyPrice } from '../lib/cart'
 import { totalText } from '../lib/data'
+import { GoneNotice } from './GoneNotice'
 import { BagIcon } from './icons'
 
 export function CartBar({ onOpen, toast }: { onOpen: () => void; toast: string }) {
@@ -12,6 +13,7 @@ export function CartBar({ onOpen, toast }: { onOpen: () => void; toast: string }
       <p className="toast" role="status">
         {toast}
       </p>
+      <GoneNotice />
       {count > 0 && (
         <button type="button" className="cart-bar" onClick={onOpen}>
           <BagIcon />

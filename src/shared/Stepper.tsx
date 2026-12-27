@@ -6,12 +6,13 @@ interface StepperProps {
   value: number
   onChange: (value: number) => void
   min?: number
+  max?: number
   label: string
   /** Shown in place of minus when the next tap removes the line. */
   removeIcon?: ReactNode
 }
 
-export function Stepper({ value, onChange, min = 0, label, removeIcon }: StepperProps) {
+export function Stepper({ value, onChange, min = 0, max, label, removeIcon }: StepperProps) {
   const { t } = useApp()
   const removes = removeIcon !== undefined && value === 1
   return (
@@ -25,7 +26,12 @@ export function Stepper({ value, onChange, min = 0, label, removeIcon }: Stepper
         {removes ? removeIcon : <MinusIcon />}
       </button>
       <output>{value}</output>
-      <button type="button" onClick={() => onChange(value + 1)} aria-label={t('increase')}>
+      <button
+        type="button"
+        onClick={() => onChange(value + 1)}
+        disabled={max !== undefined && value >= max}
+        aria-label={t('increase')}
+      >
         <PlusIcon />
       </button>
     </div>

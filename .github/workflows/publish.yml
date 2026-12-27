@@ -26,6 +26,7 @@ jobs:
       - run: npm ci
       - run: npm run photos
       - run: npm run build
+      - run: node scripts/check-site.mjs
       - name: Publish
         env:
           KEY: ${{ secrets.SITE_DEPLOY_KEY }}

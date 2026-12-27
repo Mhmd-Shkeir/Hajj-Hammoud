@@ -1,0 +1,38 @@
+[
+  {
+    "id": "be0e6657-dfd0-4a22-af5b-5e6d11083937",
+    "itemId": "f618d68d-28e2-4f86-b28b-82bc8f772132",
+    "title": {
+      "ar": "حج حمود برغر",
+      "en": "Hajj Hamoud Burger"
+    },
+    "text": {
+      "ar": "من أطباق الحج حمود المميزة",
+      "en": "A Hajj Hamoud favourite"
+    }
+  },
+  {
+    "id": "ab44c50c-fdaf-4bbd-ac79-3fdc95a200b7",
+    "itemId": "4246edc5-c7ba-4578-b87f-cf314bdb81ee",
+    "title": {
+      "ar": "زنجر سوبريم",
+      "en": "Zinger Supreme"
+    },
+    "text": {
+      "ar": "من أطباق الحج حمود المميزة",
+      "en": "A Hajj Hamoud favourite"
+    }
+  },
+  {
+    "id": "862c0a0c-8348-4bcf-9f40-11074551a201",
+    "itemId": "42db2734-45f4-4637-829d-2945f2beb8c0",
+    "title": {
+      "ar": "كرسبي ٣ قطع",
+      "en": "3 Pcs Crispy"
+    },
+    "text": {
+      "ar": "من أطباق الحج حمود المميزة",
+      "en": "A Hajj Hamoud favourite"
+    }
+  }
+]
