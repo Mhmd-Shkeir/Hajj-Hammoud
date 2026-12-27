@@ -5,7 +5,7 @@ import { Photo } from './Photo'
 
 /** Nothing ordered yet: today's offers can be added from here, or go back to the menu. */
 export function EmptyOrder({ onClose }: { onClose: () => void }) {
-  const { lang, t, dispatch } = useApp()
+  const { lang, t, dispatch, restoreSent } = useApp()
 
   return (
     <div className="empty">
@@ -14,6 +14,23 @@ export function EmptyOrder({ onClose }: { onClose: () => void }) {
       </span>
       <h3>{t('emptyTitle')}</h3>
       <p>{t('emptyCart')}</p>
+
+      {restoreSent && (
+        <div className="empty-restore">
+          <p>{t('notSent')}</p>
+          <button
+            type="button"
+            className="button-quiet"
+            onClick={(event) => {
+              // This screen goes away with the order back: keep focus inside the sheet.
+              event.currentTarget.closest('dialog')?.querySelector<HTMLElement>('.sheet-close')?.focus()
+              restoreSent()
+            }}
+          >
+            {t('restoreOrder')}
+          </button>
+        </div>
+      )}
 
       {offers.length > 0 && (
         <section className="empty-offers">

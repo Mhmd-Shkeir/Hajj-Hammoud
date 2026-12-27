@@ -14,6 +14,7 @@ export type CartAction =
   | { type: 'note'; key: string; note: string }
   | { type: 'split'; key: string }
   | { type: 'clear' }
+  | { type: 'restore'; lines: CartLine[] }
 
 export const STORAGE_KEY = 'restaurant-cart-v1'
 const MAX_QTY = 50
@@ -51,24 +52,50 @@ export function cartReducer(lines: CartLine[], action: CartAction): CartLine[] {
       )
     case 'clear':
       return []
+    case 'restore':
+      return action.lines
   }
 }
 
-export function loadCart(): CartLine[] {
+/** The lines of a saved order that still make sense: a dish can be gone from the menu since. */
+const validLines = (saved: unknown): CartLine[] =>
+  Array.isArray(saved)
+    ? saved.filter(
+        (line): line is CartLine =>
+          typeof line?.key === 'string' &&
+          typeof line.note === 'string' &&
+          Number.isFinite(line.qty) &&
+          line.qty > 0 &&
+          findItem(line.itemId) !== undefined,
+      )
+    : []
+
+const stored = (key: string): unknown => {
   try {
-    const saved: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]')
-    if (!Array.isArray(saved)) return []
-    return saved.filter(
-      (line): line is CartLine =>
-        typeof line?.key === 'string' &&
-        typeof line.note === 'string' &&
-        Number.isFinite(line.qty) &&
-        line.qty > 0 &&
-        findItem(line.itemId) !== undefined,
-    )
+    return JSON.parse(localStorage.getItem(key) ?? 'null')
   } catch {
-    return []
+    return null
   }
+}
+
+export const loadCart = () => validLines(stored(STORAGE_KEY))
+
+/**
+ * The order last sent to WhatsApp. It leaves the cart when "send" is tapped, but WhatsApp may
+ * not have opened, so it can be brought back for a while.
+ */
+export interface SentOrder {
+  at: number
+  lines: CartLine[]
+}
+
+export const SENT_KEY = 'restaurant-sent-v1'
+export const RESTORE_FOR = 60 * 60 * 1000
+
+export function loadSentOrder(): SentOrder | null {
+  const saved = stored(SENT_KEY) as Partial<SentOrder> | null
+  const lines = validLines(saved?.lines)
+  return lines.length > 0 && Number.isFinite(saved?.at) ? { at: saved!.at!, lines } : null
 }
 
 export const cartCount = (lines: CartLine[]) => lines.reduce((sum, line) => sum + line.qty, 0)

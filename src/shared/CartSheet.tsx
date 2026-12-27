@@ -13,7 +13,7 @@ import { Stepper } from './Stepper'
 const emptyOrder: OrderDetails = { name: '', type: 'pickup', payment: 'cash', address: '', coords: null }
 
 export function CartSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const { lang, t, lines, dispatch } = useApp()
+  const { lang, t, lines, dispatch, markSent } = useApp()
   const [step, setStep] = useState<'cart' | 'checkout'>('cart')
   const [order, setOrder] = useState<OrderDetails>(emptyOrder)
   // Cancelling asks first: one stray tap must not lose the whole order. The question is about
@@ -46,7 +46,7 @@ export function CartSheet({ open, onClose }: { open: boolean; onClose: () => voi
           order={order}
           onChange={setOrder}
           onSent={() => {
-            dispatch({ type: 'clear' })
+            markSent()
             setStep('cart')
           }}
         />

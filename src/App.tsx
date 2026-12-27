@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useReducer, useState, useSyncExternalStore } from 'react'
 import { AppContext, type AppState } from './app/context'
-import { cartReducer, loadCart, STORAGE_KEY } from './lib/cart'
+import { cartReducer, loadCart, loadSentOrder, RESTORE_FOR, SENT_KEY, STORAGE_KEY } from './lib/cart'
 import { restaurant, strings, type Lang } from './lib/data'
 import { Landing } from './shared/Landing'
 import { Menu } from './themes/Menu'
@@ -41,6 +41,10 @@ export function App() {
 
   useEffect(() => save(STORAGE_KEY, JSON.stringify(lines)), [lines])
 
+  const [sent, setSent] = useState(loadSentOrder)
+  useEffect(() => save(SENT_KEY, JSON.stringify(sent)), [sent])
+  const restorable = lines.length === 0 && sent !== null && Date.now() - sent.at < RESTORE_FOR
+
   useLayoutEffect(() => {
     const root = document.documentElement
     root.lang = lang
@@ -66,6 +70,16 @@ export function App() {
     t: (key) => strings[lang][key],
     lines,
     dispatch,
+    markSent: () => {
+      setSent({ at: Date.now(), lines })
+      dispatch({ type: 'clear' })
+    },
+    restoreSent: restorable
+      ? () => {
+          dispatch({ type: 'restore', lines: sent.lines })
+          setSent(null)
+        }
+      : null,
   }
 
   return (

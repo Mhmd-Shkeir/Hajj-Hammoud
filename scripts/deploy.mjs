@@ -1,7 +1,7 @@
-// Puts the built site online on GitHub Pages, in both places it is served from:
-//   https://hajj-hamoud.github.io                  (remote "site", the address to give customers)
-//   https://mhmd-shkeir.github.io/Hajj-Hammoud/    (remote "origin", gh-pages branch)
-// Add the first remote once after cloning:
+// Puts the built site online at https://hajj-hamoud.github.io (remote "site").
+// Saving to main already does this on GitHub; running it by hand is only for when that fails.
+// The older address, mhmd-shkeir.github.io/Hajj-Hammoud, only forwards here (scripts/old-link.html).
+// Add the remote once after cloning:
 //   git remote add site https://github.com/hajj-hamoud/hajj-hamoud.github.io.git
 // Usage:  npm run deploy
 import { execFileSync } from 'node:child_process'
@@ -11,6 +11,20 @@ import path from 'node:path'
 if (!existsSync('dist/index.html')) throw new Error('Build first: npm run build')
 // Tells GitHub Pages to serve the files as they are.
 writeFileSync('dist/.nojekyll', '')
+
+// The restaurant's saves in the admin form are commits on GitHub. Publishing without them would
+// put the old menu, with its old prices, back online.
+if (!process.env.CI) {
+  execFileSync('git', ['fetch', '--quiet', 'origin', 'main'])
+  const missing = execFileSync('git', ['rev-list', '--count', 'HEAD..origin/main'], { encoding: 'utf8' }).trim()
+  if (missing !== '0') {
+    console.error(
+      `Not published: GitHub has ${missing} change(s) this computer does not, probably saves from the admin form.\n` +
+        'Run "git pull --rebase", then "npm run deploy" again.',
+    )
+    process.exit(1)
+  }
+}
 
 // A separate index, so publishing never touches what is staged on the main branch.
 const index = path.resolve('.git/deploy-index')
@@ -36,8 +50,5 @@ for (const earlier of ['site/main', ...process.argv.slice(2)]) {
 const tree = git('write-tree')
 const commit = git('commit-tree', tree, '-m', 'Publish the site')
 git('push', '--force', 'site', `${commit}:refs/heads/main`)
-// GitHub does not rebuild a Pages branch pushed by its own workflow, so the old link is only
-// updated from a computer.
-if (!process.env.CI) git('push', '--force', 'origin', `${commit}:refs/heads/gh-pages`)
 rmSync(index, { force: true })
-console.log('Published. GitHub takes a minute or two to update both pages.')
+console.log('Published. GitHub takes a minute or two to update the page.')

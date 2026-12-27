@@ -12,6 +12,10 @@ export interface AppState {
   t: (key: StringKey) => string
   lines: CartLine[]
   dispatch: Dispatch<CartAction>
+  /** Empties the cart once its order has gone to WhatsApp, and keeps a copy. */
+  markSent: () => void
+  /** Brings that copy back. Null when there is none to bring, or the cart is in use. */
+  restoreSent: (() => void) | null
 }
 
 export const AppContext = createContext<AppState | null>(null)

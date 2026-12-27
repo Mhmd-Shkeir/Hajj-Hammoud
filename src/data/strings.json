@@ -73,7 +73,10 @@
     "topSellers": "الأكثر مبيعاً",
     "clearAsk": "إلغاء كل الطلب؟",
     "clearNo": "لا، أبقِه",
-    "clearYes": "نعم، ألغِه"
+    "clearYes": "نعم، ألغِه",
+    "otherCategory": "أصناف أخرى",
+    "notSent": "لم يُرسل الطلب على واتساب؟",
+    "restoreOrder": "استرجاع طلبك الأخير"
   },
   "en": {
     "emptyTitle": "Your order is empty",
@@ -149,6 +152,9 @@
     "topSellers": "Top sellers",
     "clearAsk": "Cancel the whole order?",
     "clearNo": "No, keep it",
-    "clearYes": "Yes, cancel it"
+    "clearYes": "Yes, cancel it",
+    "otherCategory": "Other",
+    "notSent": "Did WhatsApp not send it?",
+    "restoreOrder": "Bring back my last order"
   }
 }

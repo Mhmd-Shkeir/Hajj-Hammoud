@@ -4,7 +4,7 @@ import { totalText } from '../lib/data'
 import { BagIcon } from './icons'
 
 export function CartBar({ onOpen, toast }: { onOpen: () => void; toast: string }) {
-  const { lang, t, lines } = useApp()
+  const { lang, t, lines, restoreSent } = useApp()
   const count = cartCount(lines)
 
   return (
@@ -19,6 +19,18 @@ export function CartBar({ onOpen, toast }: { onOpen: () => void; toast: string }
             {t('viewCart')} ({count})
           </span>
           <strong>{totalText(cartTotal(lines), hasDailyPrice(lines), lang)}</strong>
+        </button>
+      )}
+      {restoreSent && (
+        <button
+          type="button"
+          className="restore-bar"
+          onClick={() => {
+            restoreSent()
+            onOpen()
+          }}
+        >
+          {t('restoreOrder')}
         </button>
       )}
     </div>

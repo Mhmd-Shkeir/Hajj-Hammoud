@@ -61,7 +61,7 @@ export const restaurant: Restaurant = {
 // A dish without a price is not shown yet, so nobody can order it for nothing, unless it is
 // marked as priced by the day. One switched to sold out is left out until it is switched back:
 // with that go its offer, and its line in an order saved on a customer's phone.
-export const items: Item[] = (itemsJson as (Partial<Item> & { soldOut?: boolean })[])
+const dishes: Item[] = (itemsJson as (Partial<Item> & { soldOut?: boolean })[])
   .filter((item) => item.soldOut !== true)
   .map((item) => ({
     id: item.id || text(item.name).en,
@@ -76,13 +76,22 @@ export const items: Item[] = (itemsJson as (Partial<Item> & { soldOut?: boolean 
   }))
   .filter((item) => item.dailyPrice || item.price > 0)
 
+export const strings: Record<Lang, Record<StringKey, string>> = stringsJson
+
+const listed: Category[] = (categoriesJson as Partial<Category>[]).map((category) => ({
+  id: category.id || text(category.name).en,
+  name: text(category.name),
+}))
+
+// A dish whose section was deleted in the admin form moves to "Other" instead of vanishing.
+const known = new Set(listed.map((category) => category.id))
+export const items: Item[] = dishes.map((item) => (known.has(item.category) ? item : { ...item, category: 'other' }))
+const other: Category = { id: 'other', name: { ar: strings.ar.otherCategory, en: strings.en.otherCategory } }
+
 // A section with nothing to show is left out of the menu and its tabs.
-export const categories: Category[] = (categoriesJson as Partial<Category>[])
-  .map((category) => ({
-    id: category.id || text(category.name).en,
-    name: text(category.name),
-  }))
-  .filter((category) => items.some((item) => item.category === category.id))
+export const categories: Category[] = [...listed, other].filter((category) =>
+  items.some((item) => item.category === category.id),
+)
 
 const itemsById = new Map(items.map((item) => [item.id, item]))
 export const findItem = (id: string) => itemsById.get(id)
@@ -96,8 +105,6 @@ export const offers: Offer[] = (offersJson as Partial<Offer>[])
     title: text(offer.title),
     text: text(offer.text),
   }))
-
-export const strings: Record<Lang, Record<StringKey, string>> = stringsJson
 
 /** Left-to-right marks keep "450,000 L.L." in that order inside Arabic text. */
 export const formatPrice = (value: number) => `\u200E${value.toLocaleString('en-US')} ${restaurant.currency}\u200E`

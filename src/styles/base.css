@@ -466,7 +466,7 @@ button:disabled {
 }
 
 /* Leave room under the last row only while the cart bar is there. */
-.menu:has(~ .cart-dock .cart-bar) {
+.menu:has(~ .cart-dock :is(.cart-bar, .restore-bar)) {
   padding-bottom: 96px;
 }
 
@@ -955,6 +955,19 @@ button:disabled {
   pointer-events: auto;
 }
 
+/* Quieter than the order bar: the order has gone, this only offers it back. */
+.restore-bar {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(40 20 20 / 0.18);
+  color: var(--primary);
+  font-weight: 600;
+  pointer-events: auto;
+}
+
 .cart-bar strong {
   margin-inline-start: auto;
 }
@@ -1281,6 +1294,16 @@ em[role='alert'] {
 .empty-mark svg {
   width: 40px;
   height: 40px;
+}
+
+.empty-restore {
+  display: flex;
+  align-self: stretch;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 0.875rem;
 }
 
 .empty-offers {

@@ -45,9 +45,13 @@ Pull before changing anything here.
 
 ## Put it online
 
-The site is served by GitHub Pages at https://hajj-hamoud.github.io (built files only, in the
-`hajj-hamoud` organization). The source stays in this repository, whose `gh-pages` branch also
-serves a copy at https://mhmd-shkeir.github.io/Hajj-Hammoud/
+Push to `main`: GitHub builds the site and publishes it to https://hajj-hamoud.github.io (built
+files only, in the `hajj-hamoud` organization). The older address,
+https://mhmd-shkeir.github.io/Hajj-Hammoud/, only forwards there: it is
+`scripts/old-link.html`, served from this repository's `gh-pages` branch.
+
+If publishing on GitHub fails, publish from this computer instead. It refuses while GitHub has
+saves from the admin form that this computer does not:
 
 ```powershell
 npm run deploy

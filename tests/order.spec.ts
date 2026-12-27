@@ -194,7 +194,10 @@ test('the order empties once it goes to WhatsApp, and not before', async ({ page
   await page.locator('.checkout input[type="text"]').fill('أحمد')
   // Nor does a tap with no connection.
   await context.setOffline(true)
+  // That tap still opens a tab: it is waited for, so it is not mistaken for the real send later.
+  const nowhere = page.waitForEvent('popup')
   await page.locator('a.send').click()
+  await (await nowhere).close()
   await context.setOffline(false)
   await expect(page.locator('.checkout')).toBeVisible()
 
@@ -209,4 +212,33 @@ test('the order empties once it goes to WhatsApp, and not before', async ({ page
   await expect(page.locator('.cart-lines li')).toHaveCount(0)
   await page.reload()
   await expect(page.locator('.cart-bar')).toHaveCount(0)
+
+  // WhatsApp may not have opened: the order can be brought back, for an hour.
+  await page.getByRole('button', { name: 'استرجاع طلبك الأخير' }).click()
+  await expect(page.locator('.cart-lines li')).toHaveCount(1)
+  await expect(page.locator('.restore-bar')).toHaveCount(0)
+})
+
+test('a sent order is offered back from the empty order, and not after an hour', async ({ page, context }) => {
+  await context.route('https://wa.me/**', (route) => route.fulfill({ contentType: 'text/html', body: 'whatsapp' }))
+  await page.goto('/#menu')
+  await page.locator('[data-item="54435ffc-347e-43dd-8eee-c704a18cd508"] button.add').click()
+  await page.locator('.cart-bar').click()
+  await page.locator('.cart-next').click()
+  await page.locator('.checkout input[type="text"]').fill('أحمد')
+  await page.locator('a.send').click()
+
+  await expect(page.locator('.empty-restore button')).toBeVisible()
+  await page.locator('.empty-restore button').click()
+  await expect(page.locator('.cart-lines li')).toHaveCount(1)
+
+  await page.locator('.cart-next').click()
+  await page.locator('a.send').click()
+  await expect(page.locator('.empty-restore')).toBeVisible()
+  await page.evaluate(() => {
+    const sent = JSON.parse(localStorage.getItem('restaurant-sent-v1')!)
+    localStorage.setItem('restaurant-sent-v1', JSON.stringify({ ...sent, at: sent.at - 61 * 60 * 1000 }))
+  })
+  await page.reload()
+  await expect(page.locator('.cart-dock button')).toHaveCount(0)
 })
