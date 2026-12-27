@@ -59,6 +59,15 @@ test('the search and tabs stay on screen, and new results start under them', asy
   expect((await page.locator('.finder').boundingBox())!.y).toBeLessThanOrEqual(1)
 })
 
+test('the tab row shows which way it goes on', async ({ page }) => {
+  await page.setViewportSize({ width: 384, height: 800 })
+  const row = page.locator('.categories')
+  // At the start there is only more ahead; at the far end only more behind.
+  await expect(row).toHaveAttribute('data-more', 'end')
+  await row.evaluate((el) => el.scrollTo({ left: -el.scrollWidth, behavior: 'instant' }))
+  await expect(row).toHaveAttribute('data-more', 'start')
+})
+
 test('cancelling the order asks first', async ({ page }) => {
   await page.locator('.card button.add').first().click()
   await page.locator('.cart-bar').click()

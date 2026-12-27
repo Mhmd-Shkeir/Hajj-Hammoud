@@ -30,9 +30,8 @@ content:
           - { name: en, label: بالإنكليزي (English), type: string, required: true }
       - name: price
         label: السعر (ل.ل.)
-        description: اكتب الرقم كاملاً بدون فواصل، مثلاً 590000. الطبق الذي سعره 0 لا يظهر في الموقع.
+        description: اكتب الرقم كاملاً بدون فواصل، مثلاً 590000. إذا تركته فارغاً أو 0 لا يظهر الطبق في الموقع، إلا إذا كان «السعر حسب اليوم» مفعّلاً.
         type: number
-        required: true
         options: { min: 0 }
       - name: soldOut
         label: خلص - غير متوفر الآن
@@ -42,6 +41,7 @@ content:
         label: الصورة
         description: لتبديل الصورة اختر صورة أخرى أو ارفع صورة جديدة. الأفضل أن تكون مربّعة.
         type: image
+        required: true
       - name: category
         label: القسم
         type: reference
@@ -56,7 +56,7 @@ content:
         type: boolean
       - name: dailyPrice
         label: السعر حسب اليوم
-        description: لا يظهر أي سعر في الموقع، ويؤكده المطعم على واتساب. يُستعمل للفروج.
+        description: شغّله فيظهر الطبق بدون أي سعر، ولا حاجة لكتابة السعر. يؤكده المطعم على واتساب. يُستعمل للفروج.
         type: boolean
       - name: ingredients
         label: المكوّنات
@@ -104,63 +104,58 @@ content:
           - { name: en, label: بالإنكليزي (English), type: string, required: true }
       - { name: id, label: رقم تلقائي (لا تغيّره), type: uuid, readonly: true }
 
-  # Rarely changed, so kept out of the way.
-  - name: settings
-    label: الإعدادات - Settings
-    type: group
-    items:
-      - name: categories
-        label: الأقسام - Categories
-        type: file
-        path: src/data/categories.json
-        list:
-          collapsible:
-            collapsed: true
-            summary: "{fields.name.ar}"
+  - name: categories
+    label: الأقسام - Categories
+    type: file
+    path: src/data/categories.json
+    list:
+      collapsible:
+        collapsed: true
+        summary: "{fields.name.ar}"
+    fields:
+      - name: name
+        label: اسم القسم
+        type: object
         fields:
-          - name: name
-            label: اسم القسم
-            type: object
-            fields:
-              - { name: ar, label: بالعربي, type: string, required: true }
-              - { name: en, label: بالإنكليزي (English), type: string, required: true }
-          - { name: id, label: رقم تلقائي (لا تغيّره), type: uuid, readonly: true }
+          - { name: ar, label: بالعربي, type: string, required: true }
+          - { name: en, label: بالإنكليزي (English), type: string, required: true }
+      - { name: id, label: رقم تلقائي (لا تغيّره), type: uuid, readonly: true }
 
-      - name: restaurant
-        label: معلومات المطعم - Restaurant
-        type: file
-        path: src/data/restaurant.json
+  - name: restaurant
+    label: المطعم - Restaurant
+    type: file
+    path: src/data/restaurant.json
+    fields:
+      - name: name
+        label: اسم المطعم
+        type: object
         fields:
-          - name: name
-            label: اسم المطعم
-            type: object
-            fields:
-              - { name: ar, label: بالعربي, type: string, required: true }
-              - { name: en, label: بالإنكليزي (English), type: string, required: true }
-          - name: tagline
-            label: السطر تحت الاسم
-            type: object
-            fields:
-              - { name: ar, label: بالعربي, type: string, required: true }
-              - { name: en, label: بالإنكليزي (English), type: string, required: true }
-          - name: area
-            label: المنطقة
-            type: object
-            fields:
-              - { name: ar, label: بالعربي, type: string, required: true }
-              - { name: en, label: بالإنكليزي (English), type: string, required: true }
-          - name: whatsappNumber
-            label: رقم واتساب الذي تصل إليه الطلبات
-            description: أرقام فقط مع رمز البلد، مثلاً 96179081951
-            type: string
-            required: true
-            pattern: { regex: "^[0-9]{8,15}$", message: "أرقام فقط، مثلاً 96179081951" }
-          - { name: whishNumber, label: رقم Whish Money, type: string, required: true }
-          - { name: instagramUrl, label: رابط إنستغرام, type: string, required: true, pattern: "^https://" }
-          - { name: facebookUrl, label: رابط فيسبوك, type: string, required: true, pattern: "^https://" }
-          - { name: mapsUrl, label: رابط خرائط غوغل, type: string, required: true, pattern: "^https://" }
-          - name: deliveryFee
-            label: رسم التوصيل (ل.ل.)
-            description: اتركه فارغاً إذا كان يختلف من طلب إلى آخر.
-            type: number
-            options: { min: 0 }
+          - { name: ar, label: بالعربي, type: string, required: true }
+          - { name: en, label: بالإنكليزي (English), type: string, required: true }
+      - name: tagline
+        label: السطر تحت الاسم
+        type: object
+        fields:
+          - { name: ar, label: بالعربي, type: string, required: true }
+          - { name: en, label: بالإنكليزي (English), type: string, required: true }
+      - name: area
+        label: المنطقة
+        type: object
+        fields:
+          - { name: ar, label: بالعربي, type: string, required: true }
+          - { name: en, label: بالإنكليزي (English), type: string, required: true }
+      - name: whatsappNumber
+        label: رقم واتساب الذي تصل إليه الطلبات
+        description: أرقام فقط مع رمز البلد، مثلاً 96179081951
+        type: string
+        required: true
+        pattern: { regex: "^[0-9]{8,15}$", message: "أرقام فقط، مثلاً 96179081951" }
+      - { name: whishNumber, label: رقم Whish Money, type: string, required: true }
+      - { name: instagramUrl, label: رابط إنستغرام, type: string, required: true, pattern: "^https://" }
+      - { name: facebookUrl, label: رابط فيسبوك, type: string, required: true, pattern: "^https://" }
+      - { name: mapsUrl, label: رابط خرائط غوغل, type: string, required: true, pattern: "^https://" }
+      - name: deliveryFee
+        label: رسم التوصيل (ل.ل.)
+        description: اتركه فارغاً إذا كان يختلف من طلب إلى آخر.
+        type: number
+        options: { min: 0 }
