@@ -9,6 +9,7 @@
 import { chromium } from '@playwright/test'
 import { readdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
+import { existsSync } from 'node:fs'
 
 const from = path.resolve('photos-original')
 const to = path.resolve('public/images')
@@ -27,6 +28,8 @@ const page = await browser.newPage()
 for (const name of await readdir(from)) {
   const type = types[path.extname(name).toLowerCase()]
   if (!type || !used.has(name)) continue
+  const copies = sizes.map((size) => path.join(to, `${path.parse(name).name}${size.suffix}.webp`))
+  if (process.argv.includes('--missing') && copies.every((copy) => existsSync(copy))) continue
   const data = (await readFile(path.join(from, name))).toString('base64')
   try {
     for (const size of sizes) {

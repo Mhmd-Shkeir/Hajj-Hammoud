@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "photos": "node scripts/make-photos.mjs",
     "test": "playwright test",
-    "deploy": "npm run build && node scripts/deploy.mjs"
+    "deploy": "node scripts/make-photos.mjs --missing && npm run build && node scripts/deploy.mjs"
   },
   "dependencies": {
     "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
