@@ -18,7 +18,9 @@
   "صوص": "sauce", "كاتشب": "ketchup", "خردل": "mustard", "مايونيز": "mayonnaise", "صوص حر": "hot sauce", "صوص ثوم": "garlic sauce", "صوص جبنة": "cheese sauce",
   "صوص باربكيو": "BBQ sauce", "طحينة": "tahini", "طرطور": "tarator", "دبس رمان": "pomegranate molasses", "حامض": "lemon", "ليمون": "lemon", "زيت زيتون": "olive oil", "خل": "vinegar",
   "حمص": "hummus", "متبل": "mutabbal", "بابا غنوج": "baba ghanouj", "تبولة": "tabbouleh", "فتوش": "fattoush", "سلطة": "salad", "سلطة ملفوف": "coleslaw",
-  "فلافل": "falafel", "كبة": "kibbeh", "سمبوسك": "sambousek", "ورق عنب": "stuffed vine leaves", "فتة": "fatteh", "مقبلات": "appetizers",
+  "فلافل": "falafel", "كبة": "kibbeh", "سمبوسك": "sambousek", "ورق عنب": "stuffed vine leaves", "فتة": "fatteh", "مغربية": "moghrabieh", "شيش برك": "shish barak", "لحم بعجين": "lahm bi ajeen", "ملوخية": "mloukhieh", "مجدرة": "mjaddara",
+  "شيش طاووق": "shish tawouk", "مشاوي": "mixed grill", "مشاوي مشكلة": "mixed grill", "سلطة الشيف": "chef's salad", "بيتزا مارغريتا": "margherita pizza", "كمأة": "truffle",
+  "بطيخ": "watermelon", "وجبة أطفال": "kids' meal", "وجبة الأطفال": "kids' meal", "طبق اليوم": "dish of the day", "مقبلات": "appetizers",
   "ماء": "water", "مياه": "water", "مي": "water", "عصير": "juice", "عصير ليمون": "lemonade", "ليموناضة": "lemonade", "عصير برتقال": "orange juice",
   "عيران": "ayran", "بيبسي": "Pepsi", "كولا": "cola", "سفن أب": "7Up", "شاي": "tea", "قهوة": "coffee", "مشروبات": "drinks", "مشروب غازي": "soft drink",
   "حلويات": "desserts", "كنافة": "knafeh", "بقلاوة": "baklava", "بوظة": "ice cream", "آيس كريم": "ice cream", "شوكولا": "chocolate", "عسل": "honey", "فواكه": "fruit"

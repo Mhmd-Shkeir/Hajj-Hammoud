@@ -37,7 +37,7 @@ content:
           - { name: ar, label: بالعربي, type: string, required: true }
           - name: en
             label: بالإنكليزي (English)
-            description: اتركه فارغاً فيُترجم وحده خلال دقيقتين. اكتب هنا فقط لتصحيح الترجمة.
+            description: اتركه فارغاً فيُترجم وحده خلال دقيقتين. اكتب هنا فقط لتصحيح الترجمة. إذا غيّرت الاسم العربي، امسح ما هنا ليُترجم من جديد.
             type: string
       - name: price
         label: السعر (ل.ل.)

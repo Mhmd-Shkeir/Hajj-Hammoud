@@ -1,8 +1,8 @@
 // Fills in the English the restaurant left empty in the admin form. GitHub runs it before publishing
 // and saves what it wrote, so it shows in the form, where it can be corrected.
 //
-// A word is looked up in the menu's own English first (so a correction is reused), then in
-// food-words.json, and only then asked of MyMemory, a free online translator. If that fails, the box
+// A word is looked up in food-words.json and in the menu's own English, whose wording wins once it is
+// used in two places. Only then is MyMemory asked, a free online translator. If that fails, the box
 // stays empty, the site shows the Arabic, and the next publish tries again.
 //
 // English somebody typed is never touched. English written here is redone when its Arabic changes:
@@ -15,7 +15,7 @@ import { readDishes } from './dishes.mjs'
 const words = JSON.parse(readFileSync(new URL('./food-words.json', import.meta.url), 'utf8'))
 const arabic = /[\u0621-\u064A]/
 const clean = (value) => (value ?? '').trim()
-const parts = (value) => clean(value).split(/[،,]/).map(clean).filter(Boolean)
+const parts = (value) => clean(value).split(/(?<!\d)[،,]|[،,](?!\d)/).map(clean).filter(Boolean)
 /** The same word typed with other hamzas, vowel marks or spacing still matches. */
 const key = (value) =>
   clean(value).replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة(?=\s|$)/g, 'ه').replace(/\s+/g, ' ')
@@ -27,7 +27,7 @@ const small = new Set(['with', 'and', 'or', 'in', 'on', 'of', 'the', 'a'])
 const title = (value) =>
   value.split(' ').map((word, index) => (index > 0 && small.has(word.toLowerCase()) ? word.toLowerCase() : capital(word))).join(' ')
 
-/** Arabic phrase -> the English the menu uses for it most often. */
+/** Arabic phrase -> the English the menu uses for it most often, and how often. */
 function learn(pairs) {
   const votes = new Map()
   for (const { ar, en } of pairs) {
@@ -39,50 +39,76 @@ function learn(pairs) {
       votes.set(key(phrase), found.set(english, (found.get(english) ?? 0) + 1))
     })
   }
-  return new Map([...votes].map(([phrase, found]) => [phrase, [...found].sort((a, b) => b[1] - a[1])[0][0]]))
+  return [...votes].map(([phrase, found]) => [phrase, ...[...found].sort((a, b) => b[1] - a[1])[0]])
 }
 
+/**
+ * Asked with "Ingredients:" in front. That tells it the subject, and gets the machine's own answer:
+ * for a bare word it returns what strangers typed, such as "Woof" for meat.
+ */
 async function ask(phrase) {
-  const address = `https://api.mymemory.translated.net/get?mt=1&langpair=ar|en&q=${encodeURIComponent(phrase)}`
+  const address = `https://api.mymemory.translated.net/get?mt=1&langpair=ar|en&q=${encodeURIComponent(`المكونات: ${phrase}`)}`
   const reply = await (await fetch(address, { signal: AbortSignal.timeout(15000) })).json()
   if (Number(reply.responseStatus) !== 200) throw new Error(`the translator answered ${reply.responseStatus}`)
-  // Its other answers are typed by strangers and can be anything, so the machine's own comes first.
-  const machine = reply.matches?.find((match) => /^MT/i.test(match['created-by'] ?? ''))
-  const english = clean(machine?.translation ?? reply.responseData?.translatedText).replace(/[.*]+$/, '')
+  const machine = Array.from(reply.matches ?? []).find((match) => /^MT/i.test(match['created-by'] ?? ''))
+  const english = clean(clean(machine?.translation).match(/^ingredients?\s*:(.*)$/i)?.[1]).replace(/[.*]+$/, '')
   if (!/[a-z]/i.test(english) || arabic.test(english)) throw new Error('the translator had no answer')
   return english === english.toUpperCase() ? english.toLowerCase() : lower(english)
+}
+
+/**
+ * A dish made with Duplicate starts with the original's English. Once its Arabic is changed, that
+ * English is emptied, to be filled in again. Only dishes added in the form (named by date) can be copies.
+ */
+export function emptyCopied(entries, made) {
+  const field = (entry) => entry.id.split(' ').pop()
+  for (const entry of entries) {
+    if (!/\d{8}-\d{6}/.test(entry.file) || !clean(entry.text.en) || made[entry.id]) continue
+    const original = entries.find(
+      (other) =>
+        other.file !== entry.file &&
+        field(other) === field(entry) &&
+        clean(other.text.en) === clean(entry.text.en) &&
+        clean(other.text.ar) !== clean(entry.text.ar),
+    )
+    if (original) entry.text.en = ''
+  }
 }
 
 /**
  * Fills the empty English of every entry, in place.
  * @param entries [{ id, text: { ar, en }, name: true for a title }]
  * @param made what earlier runs wrote, by id; updated in place
- * @returns the ids that changed, and those that could not be translated
+ * @returns those that could not be translated
  */
 export async function fillEnglish(entries, made, online = ask) {
   const known = new Map(Object.entries(words).map(([ar, en]) => [key(ar), en]))
-  for (const [ar, en] of learn(entries.filter((entry) => !entry.name && clean(entry.text.en)).map((entry) => entry.text)))
-    known.set(ar, en)
+  for (const [ar, en, times] of learn(entries.filter((entry) => !entry.name && clean(entry.text.en)).map((entry) => entry.text)))
+    if (times > 1 || !known.has(ar)) known.set(ar, en)
 
+  let down
   const translate = async (phrase) => {
     if (!arabic.test(phrase)) return digits(phrase)
     if (known.has(key(phrase))) return known.get(key(phrase))
     // "٢٥٠ غرام رز" is an amount and a known word.
     const amount = digits(phrase).match(/^(\d+)\s*(غرام|غ)?\s+(.+)$/)
     if (amount && known.has(key(amount[3]))) return `${amount[1]}${amount[2] ? ' g' : ''} ${known.get(key(amount[3]))}`
-    const english = await online(phrase)
+    // Once it cannot be reached, the rest do not wait for it too.
+    if (down) throw down
+    const english = await online(phrase).catch((error) => {
+      if (error.name === 'TimeoutError' || error instanceof TypeError) down = error
+      throw error
+    })
     known.set(key(phrase), english)
     return english
   }
 
-  const changed = []
   const failed = []
   for (const { id, text, name } of entries) {
     const [ar, en] = [clean(text.ar), clean(text.en)]
     const before = made[id]
     const ours = before && before.en === en
     if (!ar || (en && !(ours && before.ar !== ar))) {
-      if (before && !ours) delete made[id]
       continue
     }
     try {
@@ -90,17 +116,13 @@ export async function fillEnglish(entries, made, online = ask) {
       for (const phrase of parts(ar)) english.push(await translate(phrase))
       text.en = name ? title(english.join(', ')) : capital(english.join(', '))
       made[id] = { ar, en: text.en }
-      changed.push(id)
     } catch (error) {
       // Old English for a new Arabic text would mislead, so the site shows the Arabic meanwhile.
-      if (en) {
-        text.en = ''
-        changed.push(id)
-      }
+      if (en) text.en = ''
       failed.push({ id, ar, reason: error.message })
     }
   }
-  return { changed, failed }
+  return { failed }
 }
 
 async function main() {
@@ -117,12 +139,15 @@ async function main() {
     rows.flatMap((row) =>
       ['name', 'title', 'ingredients', 'description', 'text']
         .filter((field) => clean(row[field]?.ar))
-        .map((field) => ({ id: `${row.id || file} ${field}`, file, text: row[field], name: field === 'name' || field === 'title' })),
+        .map((field) => ({ id: `${file.includes('/dishes/') ? file.split('/').pop() : row.id || file} ${field}`, file, text: row[field], name: field === 'name' || field === 'title' })),
     ),
   )
-  const { changed, failed } = await fillEnglish(entries, made)
+  const saved = new Map(entries.map((entry) => [entry, entry.text.en]))
+  emptyCopied(entries, made)
+  const { failed } = await fillEnglish(entries, made)
+  const changed = entries.filter((entry) => entry.text.en !== saved.get(entry) && (entry.text.en || saved.get(entry)))
 
-  const touched = new Set(entries.filter((entry) => changed.includes(entry.id)).map((entry) => entry.file))
+  const touched = new Set(changed.map((entry) => entry.file))
   for (const { file, data } of files) if (touched.has(file)) save(file, data)
   // Forget dishes that were deleted.
   const present = new Set(entries.map((entry) => entry.id))
@@ -130,7 +155,7 @@ async function main() {
   if (JSON.stringify(kept) !== (existsSync(madeFile) ? JSON.stringify(JSON.parse(readFileSync(madeFile, 'utf8'))) : '{}'))
     save(madeFile, kept)
 
-  for (const entry of entries) if (changed.includes(entry.id) && entry.text.en) console.log(`${entry.text.ar} -> ${entry.text.en}`)
+  for (const entry of changed) if (entry.text.en) console.log(`${entry.text.ar} -> ${entry.text.en}`)
   for (const { ar, reason } of failed) console.log(`::warning::No English yet for "${ar}": ${reason}`)
 }
 
