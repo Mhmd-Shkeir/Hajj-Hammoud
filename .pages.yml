@@ -25,7 +25,8 @@ content:
     operations: { rename: false }
     view:
       primary: name.ar
-      fields: [name.ar, price, soldOut]
+      # The list can only be sorted by a column it shows.
+      fields: [name.ar, price, soldOut, order]
       sort: [order, name.ar, price]
       search: [name.ar, name.en]
       default: { sort: order, order: asc }
@@ -93,7 +94,8 @@ content:
         description: الرقم الأصغر يظهر أولاً. إذا تركته فارغاً يظهر الطبق في آخر قسمه.
         type: number
         options: { min: 0 }
-      - { name: id, label: رقم تلقائي (لا تغيّره), type: uuid, readonly: true }
+      # Links orders and offers to the dish. Filled in by itself.
+      - { name: id, type: uuid, hidden: true }
 
   - name: offers
     label: العروض - Offers
