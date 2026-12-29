@@ -1,4 +1,4 @@
-/* Red and black: the logo sits on a black top bar, red actions, gold details. */
+/* Red actions and gold details. The menu has a black top bar, the first page a white one. */
 
 .menu-head {
   margin-bottom: 16px;
@@ -26,41 +26,25 @@
   outline-color: var(--accent);
 }
 
-/* The first page is a poster: the logo, with the name under it, on one black block closed by the red rule. */
+/* The first page is a poster: the logo, with the name under it, on one white block closed by the red rule. */
+.landing-top,
+.landing-logo,
 .landing-head {
-  gap: 2px;
+  background: #fff;
+}
+
+.landing-head {
   margin: -16px -20px 0;
-  padding: 0 20px 14px;
+  padding: 4px 20px 18px;
   border-bottom: 3px solid var(--primary);
-  background: #000;
 }
 
 .landing-head h1 {
-  color: #fff;
-  font-size: 1.75rem;
-}
-
-.landing-head p {
-  color: var(--accent);
+  font-size: 2rem;
 }
 
 .landing-logo {
-  margin: 0 -20px;
-  background: #000;
-}
-
-.landing-logo .logo-img {
-  border-radius: 0;
-}
-
-.landing-top .lang-toggle {
-  border-color: #4a4440;
-  background: transparent;
-  color: #fff;
-}
-
-.landing-top :focus-visible {
-  outline-color: var(--accent);
+  margin-inline: -20px;
 }
 
 /* Without room for the logo, the name sits straight under the language button. */
