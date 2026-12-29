@@ -566,8 +566,15 @@ button:disabled {
 .menu-head h1 {
   flex: 1;
   min-width: 0;
-  font-size: 1.375rem;
+  /* Fits on one line beside the buttons, in English too. */
+  font-size: 1.125rem;
   line-height: 1.4;
+}
+
+@media (min-width: 390px) {
+  .menu-head h1 {
+    font-size: 1.375rem;
+  }
 }
 
 .menu-head .icon-button,

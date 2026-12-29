@@ -51,3 +51,17 @@ test('controls are big enough to tap, also on the smallest phones', async ({ pag
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), path).toBeLessThanOrEqual(0)
   }
 })
+
+test('the name stays on one line in the menu bar, whatever the phone', async ({ page }) => {
+  for (const lang of ['ar', 'en']) {
+    await page.goto('/#menu')
+    await page.evaluate((value) => localStorage.setItem('lang', value), lang)
+    await page.reload()
+    await page.evaluate(() => document.fonts.ready)
+    for (const width of [320, 359, 360, 375, 390, 412]) {
+      await page.setViewportSize({ width, height: 700 })
+      const lines = await page.locator('.menu-head h1').evaluate((el) => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight)))
+      expect(lines, `${lang} ${width}`).toBe(1)
+    }
+  }
+})
