@@ -26,31 +26,13 @@
   outline-color: var(--accent);
 }
 
-/* The first page is a poster: the logo, with the name under it, on one white block closed by the red rule. */
+/* The first page is a poster: the logo alone on one white block, closed by the red rule. */
 .landing-top,
-.landing-logo,
-.landing-head {
+.landing-logo {
   background: #fff;
-}
-
-.landing-head {
-  margin: -16px -20px 0;
-  padding: 4px 20px 18px;
-  border-bottom: 3px solid var(--primary);
-}
-
-.landing-head h1 {
-  font-size: 2rem;
 }
 
 .landing-logo {
   margin-inline: -20px;
-}
-
-/* Without room for the logo, the name sits straight under the language button. */
-@media (max-height: 559px) {
-  .landing-head {
-    margin-top: 0;
-    padding-top: 8px;
-  }
+  border-bottom: 3px solid var(--primary);
 }

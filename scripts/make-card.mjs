@@ -52,7 +52,7 @@ h2 { direction: ltr; font-size: 4.2mm; font-weight: 400; color: #6a615b }
 p { margin-top: auto; padding-bottom: 5.5mm; font-size: 4mm; line-height: 1.5 }
 p b { direction: ltr; unicode-bidi: isolate; color: #c92a45 }
 </style>
-<header><img src="data:image/webp;base64,${b64(project + '/public/images/logo.webp')}" alt=""></header>
+<header><img src="data:image/svg+xml;base64,${b64(project + '/public/images/logo.svg')}" alt=""></header>
 <h1>امسح لترى قائمة الطعام</h1>
 <h2>Scan to see our menu</h2>
 <div class="code">${svg}</div>

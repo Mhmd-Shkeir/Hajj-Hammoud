@@ -34,13 +34,9 @@ export function Landing() {
       </div>
 
       {/* Takes whatever height is left over, so it never pushes the buttons off the screen. */}
-      <div className="landing-logo" aria-hidden="true">
-        <Logo light />
-      </div>
-
-      <header className="landing-head">
-        <h1>{restaurant.name[lang]}</h1>
-      </header>
+      <h1 className="landing-logo">
+        <Logo />
+      </h1>
 
       <nav>
         <ul className="circles">

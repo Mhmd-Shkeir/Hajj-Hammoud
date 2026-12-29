@@ -2,18 +2,18 @@ import { useApp } from '../app/context'
 import { restaurant } from '../lib/data'
 
 /**
- * The restaurant's own logo, on its own black; "light" is the lettering alone, for a white background.
- * The picture carries the lettering, so its alt text is the name.
+ * The restaurant's own logo, redrawn as curves so it is sharp at any size. It has no background, and
+ * its gold is deep enough for white as well as black. Its alt text is the restaurant's name.
  */
-export function Logo({ light = false }: { light?: boolean }) {
+export function Logo() {
   const { lang } = useApp()
   return (
     <img
       className="logo-img"
-      src={light ? 'images/logo-light.webp' : 'images/logo.webp'}
+      src="images/logo.svg"
       alt={restaurant.name[lang]}
-      width={640}
-      height={436}
+      width={832}
+      height={522}
       fetchPriority="high"
     />
   )

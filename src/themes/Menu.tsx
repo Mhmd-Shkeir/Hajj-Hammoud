@@ -21,7 +21,6 @@ export function Menu() {
     <>
       <header className="menu-head">
         <div className="menu-head-inner">
-          {/* The logo is drawn on black, so it only goes on the black bar. */}
           <span className="head-logo" aria-hidden="true">
             <Logo />
           </span>
