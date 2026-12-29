@@ -1,0 +1,14 @@
+{
+  "name": {
+    "ar": "علبة بطاطا مثلج",
+    "en": "Frozen Fries Box"
+  },
+  "price": 230000,
+  "soldOut": false,
+  "category": "c1b8f2c1-a152-4dbe-86d7-60d14d493684",
+  "image": "photos-original/dish-frozen-fries-box.jpg",
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 540,
+  "id": "31d3d368-aeae-4f84-9102-c0b7baca268a"
+}

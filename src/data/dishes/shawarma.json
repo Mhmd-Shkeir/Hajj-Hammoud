@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "شاورما",
+    "en": "Shawarma"
+  },
+  "price": 380000,
+  "soldOut": false,
+  "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
+  "image": "photos-original/sandwich-shawarma-side.jpg",
+  "ingredients": {
+    "ar": "قطع دجاج مشوي غربل، ثوم، كبيس، بطاطا. خبز فرنجي أو عربي أو مرقوق",
+    "en": "Chicken shawarma, garlic, pickles, fries. French, Arabic or markouk bread"
+  },
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 180,
+  "id": "12fddb05-0e82-49ec-b06c-4ea8b23cc085"
+}

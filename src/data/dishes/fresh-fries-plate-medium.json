@@ -1,0 +1,14 @@
+{
+  "name": {
+    "ar": "صحن بطاطا طبيعي وسط",
+    "en": "Fresh Fries Plate, Medium"
+  },
+  "price": 300000,
+  "soldOut": false,
+  "category": "c1b8f2c1-a152-4dbe-86d7-60d14d493684",
+  "image": "photos-original/dish-fresh-fries-plate-medium.jpg",
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 580,
+  "id": "b8f188da-b0b6-4732-bf24-f7fee57a900a"
+}

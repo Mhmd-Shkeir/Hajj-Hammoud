@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "شاورما مع رز",
+    "en": "Shawarma Rice"
+  },
+  "price": 650000,
+  "soldOut": false,
+  "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
+  "image": "photos-original/dish-shawarma-rice.jpg",
+  "ingredients": {
+    "ar": "٣٠٠ غرام دجاج شاورما، ٢٥٠ غرام رز أصفر مدخن، صوص رز",
+    "en": "300 g chicken shawarma, 250 g smoked rice, rice sauce"
+  },
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 410,
+  "id": "88869f5b-1104-4851-9aa9-0a6ef9470a54"
+}

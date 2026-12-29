@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "زنجر",
+    "en": "Zinger"
+  },
+  "price": 450000,
+  "soldOut": false,
+  "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
+  "image": "photos-original/burger-zinger.jpg",
+  "ingredients": {
+    "ar": "صدر دجاج مقرمش، جبنة تشدر، خس أيسبرغ، صوص كوكتيل، هاني ماستارد، كبيس",
+    "en": "Crispy chicken breast, cheddar, iceberg lettuce, cocktail sauce, honey mustard, pickles"
+  },
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 70,
+  "id": "1d4bc9c7-5e31-44da-9a60-000ccdd4875c"
+}

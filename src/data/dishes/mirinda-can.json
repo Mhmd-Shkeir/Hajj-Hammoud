@@ -1,0 +1,14 @@
+{
+  "name": {
+    "ar": "ميرندا (تنك)",
+    "en": "Mirinda (can)"
+  },
+  "price": 100000,
+  "soldOut": false,
+  "category": "232145bd-d69a-41da-9371-d026a653b157",
+  "image": "photos-original/dish-mirinda-can.jpg",
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 670,
+  "id": "322d4813-3121-4c12-b4f4-ec749b58153a"
+}

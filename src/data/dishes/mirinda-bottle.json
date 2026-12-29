@@ -1,0 +1,14 @@
+{
+  "name": {
+    "ar": "ميرندا (بلاستيك)",
+    "en": "Mirinda (bottle)"
+  },
+  "price": 70000,
+  "soldOut": false,
+  "category": "232145bd-d69a-41da-9371-d026a653b157",
+  "image": "photos-original/dish-mirinda-bottle.jpg",
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 700,
+  "id": "9cdf2060-15b4-4ca6-a162-e90b1295fb90"
+}

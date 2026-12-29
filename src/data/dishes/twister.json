@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "تويستر",
+    "en": "Twister"
+  },
+  "price": 550000,
+  "soldOut": false,
+  "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
+  "image": "photos-original/sandwich-twister-side.jpg",
+  "ingredients": {
+    "ar": "دجاج مقرمش، خبز تورتيلا، خس، كبيس، تشدر مبروش، باربكيو، صوص كوكتيل، صوص هاني ماستر",
+    "en": "Crispy chicken, tortilla, lettuce, pickles, grated cheddar, BBQ, cocktail and honey mustard sauce"
+  },
+  "topSeller": true,
+  "dailyPrice": false,
+  "order": 290,
+  "id": "4c6a6ba7-88dd-4a7a-8d15-764138c4979c"
+}

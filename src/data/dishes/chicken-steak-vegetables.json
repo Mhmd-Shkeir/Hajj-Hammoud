@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "دجاج ستيك بالخضار",
+    "en": "Chicken Steak Vegetables"
+  },
+  "price": 650000,
+  "soldOut": false,
+  "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
+  "image": "photos-original/dish-chicken-steak-vegetables.jpg",
+  "ingredients": {
+    "ar": "٢٥٠ غرام صدر دجاج مشوي، خضار مشوي، بطاطا مشوية، بروكلي، جزر، كوسى",
+    "en": "250 g grilled chicken breast, grilled vegetables and potato, broccoli, carrot, zucchini"
+  },
+  "topSeller": true,
+  "dailyPrice": false,
+  "order": 380,
+  "id": "cf8ef4ee-0719-4c6c-8680-3e4916eed95e"
+}

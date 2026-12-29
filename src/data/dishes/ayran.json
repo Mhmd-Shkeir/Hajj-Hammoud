@@ -1,0 +1,14 @@
+{
+  "name": {
+    "ar": "لبن عيران",
+    "en": "Ayran"
+  },
+  "price": 80000,
+  "soldOut": false,
+  "category": "232145bd-d69a-41da-9371-d026a653b157",
+  "image": "photos-original/dish-ayran.jpg",
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 720,
+  "id": "1dc2ca55-7994-467e-99a3-4a99a3b958c6"
+}

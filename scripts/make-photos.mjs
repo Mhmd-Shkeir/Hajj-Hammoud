@@ -10,6 +10,7 @@ import { chromium } from '@playwright/test'
 import { readdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { existsSync } from 'node:fs'
+import { readDishes } from './dishes.mjs'
 
 const from = path.resolve('photos-original')
 const to = path.resolve('public/images')
@@ -19,8 +20,7 @@ const sizes = [
 ]
 const types = { '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png' }
 
-const dishes = JSON.parse(await readFile('src/data/items.json', 'utf8'))
-const used = new Set(dishes.map((dish) => path.basename(dish.image ?? '')))
+const used = new Set(readDishes().map(({ dish }) => path.basename(dish.image ?? '')))
 
 const browser = await chromium.launch({ channel: process.env.CI ? 'chrome' : 'msedge' })
 const page = await browser.newPage()

@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "برغر فطر",
+    "en": "Mushroom Burger"
+  },
+  "price": 690000,
+  "soldOut": false,
+  "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
+  "image": "photos-original/burger-mushroom-burger.jpg",
+  "ingredients": {
+    "ar": "قطعة لحمة، صوص فطر طبيعي، كريمة فطر، فطر مشوي، جبنة إمنتال، خس، صوص حج حمود",
+    "en": "Beef patty, mushroom sauce, mushroom cream, grilled mushrooms, emmental, lettuce, Hajj Hamoud sauce"
+  },
+  "topSeller": true,
+  "dailyPrice": false,
+  "order": 60,
+  "id": "61d4eecb-4fdf-4d3c-a6e7-6dcb6fe5e121"
+}

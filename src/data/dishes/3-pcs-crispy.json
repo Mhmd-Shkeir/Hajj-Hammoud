@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "كرسبي ٣ قطع",
+    "en": "3 Pcs Crispy"
+  },
+  "price": 620000,
+  "soldOut": false,
+  "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
+  "image": "photos-original/dish-3-pcs-crispy.jpg",
+  "ingredients": {
+    "ar": "كرسبي مقرمش، بطاطا، سلطة مايونيز، ثوم، صوص كوكتيل",
+    "en": "Crispy chicken, fries, mayo salad, garlic, cocktail sauce"
+  },
+  "topSeller": true,
+  "dailyPrice": false,
+  "order": 310,
+  "id": "42db2734-45f4-4637-829d-2945f2beb8c0"
+}

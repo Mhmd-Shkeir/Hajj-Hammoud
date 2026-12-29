@@ -12,18 +12,42 @@ concurrency:
   group: publish
 
 permissions:
-  contents: read
+  # To save the English it fills in.
+  contents: write
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
+      # The newest save, even if this run waited behind another one.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          # Only the step that saves the English gets the right to change this repository.
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+      # A translation that fails must not hold back a new price: the site shows the Arabic meanwhile.
+      - name: Fill in missing English
+        continue-on-error: true
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          node scripts/translate.mjs
+          git add src/data
+          git diff --cached --quiet && exit 0
+          git config user.name "Menu translator"
+          git config user.email "translator@users.noreply.github.com"
+          git commit --quiet -m "Fill in missing English"
+          here="https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git"
+          # If somebody saved in the meantime, add this on top of it. If that clashes, that save's own run does it.
+          git push "$here" "HEAD:$GITHUB_REF" && exit 0
+          git pull --rebase "$here" "$GITHUB_REF_NAME" && git push "$here" "HEAD:$GITHUB_REF" && exit 0
+          git rebase --abort 2>/dev/null || true
+          echo "::warning::The English was published but not saved in the admin form yet."
       - run: npm run photos
       - run: npm run build
       - run: node scripts/check-site.mjs

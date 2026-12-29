@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "باربكيو بونلس",
+    "en": "BBQ Boneless"
+  },
+  "price": 550000,
+  "soldOut": false,
+  "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
+  "image": "photos-original/sandwich-bbq-boneless-side.jpg",
+  "ingredients": {
+    "ar": "دجاج مقرمش مغطس بالباربكيو، خبز تورتيلا، تشيبس، كبيس، تشدر، صوص باربكيو، صوص كوكتيل",
+    "en": "Crispy chicken dipped in BBQ, tortilla, chips, pickles, cheddar, BBQ and cocktail sauce"
+  },
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 270,
+  "id": "61ccfc20-41e7-480a-b011-71eaea370a5b"
+}

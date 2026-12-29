@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "اسكالوب",
+    "en": "Escalope Sandwich"
+  },
+  "price": 450000,
+  "soldOut": false,
+  "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
+  "image": "photos-original/sandwich-escalope-side.jpg",
+  "ingredients": {
+    "ar": "صدر دجاج مقرمش، ثوم، كاتشب، صوص كوكتيل، سلطة ملفوف",
+    "en": "Crispy chicken breast, garlic, ketchup, cocktail sauce, coleslaw"
+  },
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 250,
+  "id": "e43b64be-e961-4599-8569-6e744ee035fa"
+}

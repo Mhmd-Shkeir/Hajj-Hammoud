@@ -1,0 +1,14 @@
+{
+  "name": {
+    "ar": "ماء",
+    "en": "Water"
+  },
+  "price": 40000,
+  "soldOut": false,
+  "category": "232145bd-d69a-41da-9371-d026a653b157",
+  "image": "photos-original/dish-water.jpg",
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 730,
+  "id": "12bbd9c2-cfdf-4db6-a656-77598735f62d"
+}

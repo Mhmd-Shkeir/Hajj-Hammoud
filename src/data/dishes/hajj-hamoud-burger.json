@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "حج حمود برغر",
+    "en": "Hajj Hamoud Burger"
+  },
+  "price": 590000,
+  "soldOut": false,
+  "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
+  "image": "photos-original/burger-hajj-hamoud-burger.jpg",
+  "ingredients": {
+    "ar": "قطعة لحمة مشوية، موزريلا باتي، تشيبس، صوص كوكتيل، كبيس، هالبينو، خس أيسبرغ، هاني ماستارد",
+    "en": "Grilled beef patty, mozzarella patty, chips, cocktail sauce, pickles, jalapeño, iceberg lettuce, honey mustard"
+  },
+  "topSeller": true,
+  "dailyPrice": false,
+  "order": 40,
+  "id": "f618d68d-28e2-4f86-b28b-82bc8f772132"
+}

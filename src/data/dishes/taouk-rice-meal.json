@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "طاووق مع رز",
+    "en": "Taouk Rice Meal"
+  },
+  "price": 600000,
+  "soldOut": false,
+  "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
+  "image": "photos-original/dish-taouk-rice-meal.jpg",
+  "ingredients": {
+    "ar": "٢٥٠ غرام طاووق، ٢٥٠ غرام رز مدخن، صوص رز",
+    "en": "250 g tawouk, 250 g smoked rice, rice sauce"
+  },
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 420,
+  "id": "2fceff1b-fb90-41fe-a8f1-985c4581c27c"
+}

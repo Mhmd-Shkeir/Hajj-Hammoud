@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "حج حمود تشيكن فرايز",
+    "en": "Hajj Hamoud Chicken Fries"
+  },
+  "price": 700000,
+  "soldOut": false,
+  "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
+  "image": "photos-original/meal-chicken-fries.jpg",
+  "ingredients": {
+    "ar": "بطاطا مقلية، قطع دجاج كرسبي مقرمش، مغطى بالصوصات، صوص كوكتيل، صوص باربكيو، صوص هاني ماستر، صوص تشدر، كاتشب، كبيس، هالبينو",
+    "en": "Fries and crispy chicken pieces covered in sauce: cocktail, barbecue, honey mustard and cheddar sauces, ketchup, pickles, jalapeño"
+  },
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 440,
+  "id": "c1b9b55b-9151-4997-ae51-a290f4e6f76b"
+}

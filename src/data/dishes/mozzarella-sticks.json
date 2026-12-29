@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "أصابع موزاريلا",
+    "en": "Mozzarella Sticks"
+  },
+  "price": 200000,
+  "soldOut": false,
+  "category": "c1b8f2c1-a152-4dbe-86d7-60d14d493684",
+  "image": "photos-original/dish-mozzarella-sticks.jpg",
+  "ingredients": {
+    "ar": "قطعتان",
+    "en": "2 pieces"
+  },
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 630,
+  "id": "333af947-ec1c-4c7c-a253-90af909e70e1"
+}

@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "دجاج ستيك مع رز",
+    "en": "Chicken Steak Rice"
+  },
+  "price": 590000,
+  "soldOut": false,
+  "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
+  "image": "photos-original/dish-chicken-steak-rice.jpg",
+  "ingredients": {
+    "ar": "٢٥٠ غرام صدر دجاج مشوي، ٢٥٠ غرام رز أصفر مدخن",
+    "en": "250 g grilled chicken breast, 250 g smoked yellow rice"
+  },
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 390,
+  "id": "f9ad044b-59bd-4d67-a375-8f6205b26456"
+}

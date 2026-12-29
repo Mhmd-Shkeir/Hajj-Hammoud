@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "برغر لبنانية",
+    "en": "Lebanese Burger"
+  },
+  "price": 450000,
+  "soldOut": false,
+  "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
+  "image": "photos-original/burger-lebanese-burger.jpg",
+  "ingredients": {
+    "ar": "قطعة لحمة مشوية، سلطة ملفوف، كاتشب، خردل، بطاطا",
+    "en": "Grilled beef patty, coleslaw, ketchup, mustard, fries"
+  },
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 10,
+  "id": "be6882de-c37e-485b-a2ec-035a8ceff515"
+}

@@ -31,7 +31,9 @@ number; if not, the last good site stays online.
 | What | File |
 |---|---|
 | Name, WhatsApp, Whish, social links, map, delivery fee | `src/data/restaurant.json` |
-| Categories, dishes, prices, offers | `src/data/items.json`, `categories.json`, `offers.json` |
+| Dishes and prices | `src/data/dishes/`, one file per dish; `order` sets its place |
+| Categories, offers | `src/data/categories.json`, `offers.json` |
+| English for common food words | `scripts/food-words.json` |
 | Arabic and English wording | `src/data/strings.json` |
 | Which photo each dish uses | the `image` of each dish; files in `photos-original/` |
 
@@ -43,6 +45,10 @@ code first, digits only).
 The restaurant edits dishes, offers, photos and details at https://app.pagescms.org (set up by
 `.pages.yml`). A save is a commit to `main`, which `.github/workflows/publish.yml` publishes.
 Pull before changing anything here.
+
+Only the Arabic has to be typed. English left empty in a dish, category or offer is filled in by
+`scripts/translate.mjs` when the save is published, and saved back so it can be corrected in the
+form. English typed by a person is never changed.
 
 ## Put it online
 

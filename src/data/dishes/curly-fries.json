@@ -1,0 +1,14 @@
+{
+  "name": {
+    "ar": "كيرلي فرايز",
+    "en": "Curly Fries"
+  },
+  "price": 350000,
+  "soldOut": false,
+  "category": "c1b8f2c1-a152-4dbe-86d7-60d14d493684",
+  "image": "photos-original/dish-curly-fries.jpg",
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 600,
+  "id": "b96a128b-5c32-4510-b06b-b239df35e7f3"
+}

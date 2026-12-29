@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "فرانسيسكو",
+    "en": "Francisco"
+  },
+  "price": 480000,
+  "soldOut": false,
+  "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
+  "image": "photos-original/sandwich-francisco-side.jpg",
+  "ingredients": {
+    "ar": "دجاج مشوي، خس، ذرة، كبيس، جبنة موزريلا، صويا صوص",
+    "en": "Grilled chicken, lettuce, corn, pickles, mozzarella, soy sauce"
+  },
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 140,
+  "id": "b808f1bd-b96e-4561-94b2-aa4d96c07b29"
+}
