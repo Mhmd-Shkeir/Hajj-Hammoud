@@ -21,6 +21,8 @@ const key = (value) =>
   clean(value).replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة(?=\s|$)/g, 'ه').replace(/\s+/g, ' ')
 const digits = (value) => value.replace(/[٠-٩]/g, (digit) => '٠١٢٣٤٥٦٧٨٩'.indexOf(digit))
 const capital = (value) => value.charAt(0).toUpperCase() + value.slice(1)
+// "BBQ sauce" keeps its capitals; "Garlic" inside a list does not.
+const lower = (value) => (/^[A-Z][a-z]/.test(value) ? value.charAt(0).toLowerCase() + value.slice(1) : value)
 const small = new Set(['with', 'and', 'or', 'in', 'on', 'of', 'the', 'a'])
 const title = (value) =>
   value.split(' ').map((word, index) => (index > 0 && small.has(word.toLowerCase()) ? word.toLowerCase() : capital(word))).join(' ')
@@ -33,8 +35,7 @@ function learn(pairs) {
     if (from.length !== to.length) continue
     from.forEach((phrase, index) => {
       const found = votes.get(key(phrase)) ?? new Map()
-      // "BBQ sauce" keeps its capitals; "Garlic", first in its list, does not.
-      const english = /^[A-Z][a-z]/.test(to[index]) ? to[index].charAt(0).toLowerCase() + to[index].slice(1) : to[index]
+      const english = lower(to[index])
       votes.set(key(phrase), found.set(english, (found.get(english) ?? 0) + 1))
     })
   }
@@ -49,7 +50,7 @@ async function ask(phrase) {
   const machine = reply.matches?.find((match) => /^MT/i.test(match['created-by'] ?? ''))
   const english = clean(machine?.translation ?? reply.responseData?.translatedText).replace(/[.*]+$/, '')
   if (!/[a-z]/i.test(english) || arabic.test(english)) throw new Error('the translator had no answer')
-  return english === english.toUpperCase() ? english.toLowerCase() : english
+  return english === english.toUpperCase() ? english.toLowerCase() : lower(english)
 }
 
 /**
