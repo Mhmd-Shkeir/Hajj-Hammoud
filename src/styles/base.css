@@ -313,7 +313,7 @@ button:disabled {
   max-height: calc((min(100vw, 440px) - 56px) * 0.63 + 28px);
   min-height: 120px;
   /* Up beside the language button, which the logo leaves room for. */
-  margin-top: -22px;
+  margin-top: -28px;
 }
 
 .landing-top .lang-toggle {

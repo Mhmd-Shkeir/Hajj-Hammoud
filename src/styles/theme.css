@@ -21,3 +21,25 @@
   margin-inline: -20px;
   border-bottom: 3px solid var(--primary);
 }
+
+/* The language and home buttons are a pair: the same red outline on white, in the same spot on both pages. */
+.lang-toggle,
+.menu-head .icon-button {
+  border: 1.5px solid #e9aab5;
+  background: #fff;
+  color: var(--primary);
+}
+
+.lang-toggle {
+  font-weight: 700;
+}
+
+.lang-toggle:active,
+.menu-head .icon-button:active {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.landing-top {
+  padding: 14px 16px 0;
+}
