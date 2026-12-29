@@ -159,12 +159,6 @@ content:
         fields:
           - { name: ar, label: بالعربي, type: string, required: true }
           - { name: en, label: بالإنكليزي (English), type: string, required: true }
-      - name: tagline
-        label: السطر تحت الاسم
-        type: object
-        fields:
-          - { name: ar, label: بالعربي, type: string, required: true }
-          - { name: en, label: بالإنكليزي (English), type: string, required: true }
       - name: area
         label: المنطقة
         type: object

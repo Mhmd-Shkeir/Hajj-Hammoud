@@ -24,10 +24,7 @@ export function Menu() {
           <span className="head-logo" aria-hidden="true">
             <Logo />
           </span>
-          <div className="head-name">
-            <h1>{restaurant.name[lang]}</h1>
-            <p>{restaurant.tagline[lang]}</p>
-          </div>
+          <h1>{restaurant.name[lang]}</h1>
           <a className="icon-button" href={homeHref} aria-label={t('home')}>
             <HomeIcon />
           </a>

@@ -35,7 +35,6 @@ export interface Offer {
 
 export interface Restaurant {
   name: Localized
-  tagline: Localized
   area: Localized
   whatsappNumber: string
   whishNumber: string

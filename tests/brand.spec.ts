@@ -16,6 +16,7 @@ test('the restaurant\'s own details are on the landing page', async ({ page }) =
 
 test('footer has the language switch and the social links', async ({ page }) => {
   await page.goto('/#menu')
+  await expect(page.locator('.menu-head')).not.toContainText('طازج ومشوي')
   const footer = page.locator('.site-footer')
   await footer.scrollIntoViewIfNeeded()
   await expect(footer.locator('a')).toHaveCount(4)

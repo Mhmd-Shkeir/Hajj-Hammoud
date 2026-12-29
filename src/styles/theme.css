@@ -12,10 +12,6 @@
   width: 76px;
 }
 
-.menu-head p {
-  color: var(--accent);
-}
-
 .menu-head .lang-toggle {
   border-color: #4a4440;
   background: transparent;
