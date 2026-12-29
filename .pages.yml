@@ -12,36 +12,42 @@ settings:
     merge: true
 
 content:
-  - name: items
+  # One file per dish, so each opens as a short page of its own on a phone.
+  # English left empty is filled in by scripts/translate.mjs when the save is published.
+  - name: dishes
     label: الأطباق - Dishes
-    type: file
-    path: src/data/items.json
-    list:
-      collapsible:
-        collapsed: true
-        # "L.L." sits before the number so the Arabic name does not reorder the line.
-        summary: "{fields.name.ar} | L.L. {fields.price}"
+    type: collection
+    path: src/data/dishes
+    format: json
+    subfolders: false
+    filename: "{year}{month}{day}-{hour}{minute}{second}.json"
+    create: { label: إضافة طبق جديد }
+    operations: { rename: false }
+    view:
+      primary: name.ar
+      fields: [name.ar, price, soldOut]
+      sort: [order, name.ar, price]
+      search: [name.ar, name.en]
+      default: { sort: order, order: asc }
     fields:
       - name: name
         label: اسم الطبق
         type: object
         fields:
           - { name: ar, label: بالعربي, type: string, required: true }
-          - { name: en, label: بالإنكليزي (English), type: string, required: true }
+          - name: en
+            label: بالإنكليزي (English)
+            description: اتركه فارغاً فيُترجم وحده خلال دقيقتين. اكتب هنا فقط لتصحيح الترجمة.
+            type: string
       - name: price
         label: السعر (ل.ل.)
-        description: اكتب الرقم كاملاً بدون فواصل، مثلاً 590000. إذا تركته فارغاً أو 0 لا يظهر الطبق في الموقع، إلا إذا كان «السعر حسب اليوم» مفعّلاً.
+        description: الرقم كاملاً بدون فواصل، مثلاً 590000. بدون سعر لا يظهر الطبق في الموقع.
         type: number
         options: { min: 0 }
       - name: soldOut
         label: خلص - غير متوفر الآن
-        description: شغّله ليختفي الطبق من الموقع، وأطفئه ليرجع. السعر يبقى كما هو.
+        description: شغّله ليختفي الطبق من الموقع، وأطفئه ليرجع.
         type: boolean
-      - name: image
-        label: الصورة
-        description: لتبديل الصورة اختر صورة أخرى أو ارفع صورة جديدة. الأفضل أن تكون مربّعة.
-        type: image
-        required: true
       - name: category
         label: القسم
         type: reference
@@ -50,26 +56,43 @@ content:
           collection: categories
           value: "{id}"
           label: "{fields.name.ar}"
+      - name: image
+        label: الصورة
+        description: الأفضل أن تكون مربّعة.
+        type: image
+        required: true
+      - name: ingredients
+        label: المكوّنات
+        type: object
+        fields:
+          - name: ar
+            label: بالعربي
+            description: ضع فاصلة بين كل مكوّن وآخر، مثلاً لحمة، بصل، خس
+            type: string
+          - name: en
+            label: بالإنكليزي (English)
+            description: اتركه فارغاً فيُترجم وحده. إذا غيّرت العربي، امسح ما هنا ليُترجم من جديد.
+            type: string
       - name: topSeller
         label: الأكثر مبيعاً
         description: يظهر الطبق ببطاقة حمراء مع نجمة.
         type: boolean
       - name: dailyPrice
         label: السعر حسب اليوم
-        description: شغّله فيظهر الطبق بدون أي سعر، ولا حاجة لكتابة السعر. يؤكده المطعم على واتساب. يُستعمل للفروج.
+        description: يظهر الطبق بدون سعر ويؤكده المطعم على واتساب. يُستعمل للفروج.
         type: boolean
-      - name: ingredients
-        label: المكوّنات
-        type: object
-        fields:
-          - { name: ar, label: بالعربي, type: string, required: false }
-          - { name: en, label: بالإنكليزي (English), type: string, required: false }
       - name: description
         label: وصف قصير (اختياري)
         type: object
+        collapsible: { collapsed: true }
         fields:
-          - { name: ar, label: بالعربي, type: string, required: false }
-          - { name: en, label: بالإنكليزي (English), type: string, required: false }
+          - { name: ar, label: بالعربي, type: string }
+          - { name: en, label: بالإنكليزي (English) - يُترجم وحده, type: string }
+      - name: order
+        label: الترتيب في القائمة (اختياري)
+        description: الرقم الأصغر يظهر أولاً. إذا تركته فارغاً يظهر الطبق في آخر قسمه.
+        type: number
+        options: { min: 0 }
       - { name: id, label: رقم تلقائي (لا تغيّره), type: uuid, readonly: true }
 
   - name: offers
@@ -87,21 +110,22 @@ content:
         type: reference
         required: true
         options:
-          collection: items
-          value: "{id}"
+          collection: dishes
+          value: "{fields.id}"
           label: "{fields.name.ar}"
+          search: fields.name.ar,fields.name.en
       - name: title
         label: العنوان
         type: object
         fields:
           - { name: ar, label: بالعربي, type: string, required: true }
-          - { name: en, label: بالإنكليزي (English), type: string, required: true }
+          - { name: en, label: بالإنكليزي (English) - اتركه فارغاً فيُترجم وحده, type: string }
       - name: text
         label: السطر تحت العنوان
         type: object
         fields:
           - { name: ar, label: بالعربي, type: string, required: true }
-          - { name: en, label: بالإنكليزي (English), type: string, required: true }
+          - { name: en, label: بالإنكليزي (English) - اتركه فارغاً فيُترجم وحده, type: string }
       - { name: id, label: رقم تلقائي (لا تغيّره), type: uuid, readonly: true }
 
   - name: categories
@@ -118,7 +142,7 @@ content:
         type: object
         fields:
           - { name: ar, label: بالعربي, type: string, required: true }
-          - { name: en, label: بالإنكليزي (English), type: string, required: true }
+          - { name: en, label: بالإنكليزي (English) - اتركه فارغاً فيُترجم وحده, type: string }
       - { name: id, label: رقم تلقائي (لا تغيّره), type: uuid, readonly: true }
 
   - name: restaurant

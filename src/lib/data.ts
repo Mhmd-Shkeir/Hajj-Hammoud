@@ -1,5 +1,5 @@
+import savedDishes from '../data/all-dishes'
 import categoriesJson from '../data/categories.json'
-import itemsJson from '../data/items.json'
 import offersJson from '../data/offers.json'
 import restaurantJson from '../data/restaurant.json'
 import stringsJson from '../data/strings.json'
@@ -49,8 +49,8 @@ export interface Restaurant {
 // These files are edited through the admin form (.pages.yml), so nothing in them is taken for
 // granted: an empty box must never leave customers with a blank page.
 const text = (value?: Partial<Localized>): Localized => ({
-  ar: value?.ar ?? value?.en ?? '',
-  en: value?.en ?? value?.ar ?? '',
+  ar: value?.ar || value?.en || '',
+  en: value?.en || value?.ar || '',
 })
 
 export const restaurant: Restaurant = {
@@ -64,10 +64,10 @@ export const restaurant: Restaurant = {
 type SavedItem = Partial<Item> & { soldOut?: boolean }
 
 /** Every dish's name, sold-out ones included, to tell a customer what left their order. */
-const names = new Map((itemsJson as SavedItem[]).map((item) => [item.id || text(item.name).en, text(item.name)]))
+const names = new Map((savedDishes as SavedItem[]).map((item) => [item.id || text(item.name).en, text(item.name)]))
 export const dishName = (id: string) => names.get(id)
 
-const dishes: Item[] = (itemsJson as SavedItem[])
+const dishes: Item[] = (savedDishes as SavedItem[])
   .filter((item) => item.soldOut !== true)
   .map((item) => ({
     id: item.id || text(item.name).en,

@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "حج حمود صوص فرايز",
+    "en": "Hajj Hamoud Sauce Fries"
+  },
+  "price": 480000,
+  "soldOut": false,
+  "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
+  "image": "photos-original/meal-sauce-fries.jpg",
+  "ingredients": {
+    "ar": "بطاطا مقلية مغطسة بالصوصات، صوص كوكتيل، صوص باربكيو، صوص هاني ماستر، صوص تشدر، كاتشب، كبيس، هالبينو",
+    "en": "Fries dipped in sauce: cocktail, barbecue, honey mustard and cheddar sauces, ketchup, pickles, jalapeño"
+  },
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 450,
+  "id": "651f79ed-8995-4589-ba39-99ce5e95c5ec"
+}

@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "برغر سجق",
+    "en": "Sujuk Burger"
+  },
+  "price": 450000,
+  "soldOut": false,
+  "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
+  "image": "photos-original/burger-sujuk.jpg",
+  "ingredients": {
+    "ar": "سجق لحمة، خس، كبيس، مايونيز، بندورة، ثوم على الطلب",
+    "en": "Beef sujuk sausage, lettuce, pickles, mayonnaise, tomato, garlic on request"
+  },
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 120,
+  "id": "df743a52-b475-4570-8114-9728ff98b785"
+}

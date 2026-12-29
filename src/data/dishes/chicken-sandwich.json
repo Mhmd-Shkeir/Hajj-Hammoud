@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "ساندويش دجاج",
+    "en": "Chicken Sandwich"
+  },
+  "price": 350000,
+  "soldOut": false,
+  "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
+  "image": "photos-original/sandwich-chicken-side.jpg",
+  "ingredients": {
+    "ar": "دجاج مشوي، ثوم، كبيس، صوص حر، بطاطا. خبز عربي أو مرقوق أو فرنجي",
+    "en": "Grilled chicken, garlic, pickles, hot sauce, fries. Arabic, markouk or French bread"
+  },
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 200,
+  "id": "3f33dfe2-d687-4807-bc7a-63dfc225595a"
+}

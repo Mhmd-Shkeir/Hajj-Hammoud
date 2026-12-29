@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "اسكالوب مع رز",
+    "en": "Escalope Rice"
+  },
+  "price": 590000,
+  "soldOut": false,
+  "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
+  "image": "photos-original/dish-escalope-rice.jpg",
+  "ingredients": {
+    "ar": "٢ صدر دجاج مقرمش مقطع، رز أصفر مدخن، صوص رز، صوص كوكتيل",
+    "en": "Two sliced crispy chicken breasts, smoked yellow rice, rice sauce, cocktail sauce"
+  },
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 350,
+  "id": "f1d2b65b-0de7-440c-aa03-4f4289e2d256"
+}

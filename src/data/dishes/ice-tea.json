@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "آيس تي",
+    "en": "Ice Tea"
+  },
+  "price": 100000,
+  "soldOut": false,
+  "category": "232145bd-d69a-41da-9371-d026a653b157",
+  "image": "photos-original/dish-ice-tea.jpg",
+  "ingredients": {
+    "ar": "مانجو، خوخ، فواكه، كوكتيل، دراق. اكتب النكهة في الملاحظة",
+    "en": "Mango, plum, fruits, cocktail or peach: write the flavour in the note"
+  },
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 710,
+  "id": "5e0a82b1-fadd-49fa-b112-4a3322b05ab9"
+}

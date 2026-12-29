@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "دجاج ستيك بالخضار والرز",
+    "en": "Chicken Steak Veg & Rice"
+  },
+  "price": 790000,
+  "soldOut": false,
+  "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
+  "image": "photos-original/dish-chicken-steak-veg-rice.jpg",
+  "ingredients": {
+    "ar": "٢٥٠ غرام صدر دجاج مشوي، ٢٠٠ غرام رز أصفر مدخن، خضار مشوي، بطاطا مشوية، بروكلي، جزر، كوسى، صوص رز، صوص كوكتيل",
+    "en": "250 g grilled chicken breast, 200 g smoked rice, grilled vegetables and potato, rice and cocktail sauce"
+  },
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 400,
+  "id": "3a4a8712-dd2b-4a22-a134-a6e71910be56"
+}

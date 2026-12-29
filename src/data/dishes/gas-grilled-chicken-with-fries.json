@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "فروج غاز مع بطاطا",
+    "en": "Gas-grilled Chicken with Fries"
+  },
+  "price": 0,
+  "soldOut": false,
+  "category": "4a15bb8d-f60e-4ccb-b8f5-6ee0f5ac2d19",
+  "image": "photos-original/farrouj-fries.jpg",
+  "ingredients": {
+    "ar": "بطاطا مقلية، ثوم، كبيس، صوص حر",
+    "en": "Fries, garlic, pickles, hot sauce"
+  },
+  "topSeller": false,
+  "dailyPrice": true,
+  "order": 470,
+  "id": "3a823a6a-e404-4df3-92a1-afd58f860d70"
+}

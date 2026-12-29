@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "نص فروج مع رز و بطاطا",
+    "en": "Half Chicken with Rice and Fries"
+  },
+  "price": 0,
+  "soldOut": false,
+  "category": "4a15bb8d-f60e-4ccb-b8f5-6ee0f5ac2d19",
+  "image": "photos-original/farrouj-half-rice-fries.jpg",
+  "ingredients": {
+    "ar": "رز أصفر مدخن، بطاطا مقلية، ثوم، كبيس، صوص حر، صوص رز",
+    "en": "Smoked yellow rice, fries, garlic, pickles, hot sauce, rice sauce"
+  },
+  "topSeller": false,
+  "dailyPrice": true,
+  "order": 510,
+  "id": "7dc823fd-ae86-4b17-83ab-afb6c3692adc"
+}

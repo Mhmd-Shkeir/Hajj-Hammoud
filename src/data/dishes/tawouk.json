@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "طاووق",
+    "en": "Tawouk"
+  },
+  "price": 380000,
+  "soldOut": false,
+  "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
+  "image": "photos-original/sandwich-tawouk-side.jpg",
+  "ingredients": {
+    "ar": "طاووق، ثوم، كبيس، بطاطا. بخبز فرنجي أو عربي أو مرقوق",
+    "en": "Tawouk, garlic, pickles, fries. French, Arabic or markouk bread"
+  },
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 170,
+  "id": "b61ad746-0a81-4fe1-b0ac-4b54f7a882ef"
+}

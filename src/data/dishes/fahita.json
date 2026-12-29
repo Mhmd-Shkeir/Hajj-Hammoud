@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "فاهيتا",
+    "en": "Fahita"
+  },
+  "price": 550000,
+  "soldOut": false,
+  "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
+  "image": "photos-original/sandwich-fahita-side.jpg",
+  "ingredients": {
+    "ar": "دجاج مشوي، جبنة موزريلا، فليفلة، بصل، صوص أفوكا",
+    "en": "Grilled chicken, mozzarella, peppers, onion, avocado sauce"
+  },
+  "topSeller": true,
+  "dailyPrice": false,
+  "order": 130,
+  "id": "1cc38017-461b-4822-9d44-a0dccd42633b"
+}

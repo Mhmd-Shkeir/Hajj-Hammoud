@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "ترياكي ساب",
+    "en": "Teriyaki Sub"
+  },
+  "price": 480000,
+  "soldOut": false,
+  "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
+  "image": "photos-original/sandwich-teriyaki-sub-side.jpg",
+  "ingredients": {
+    "ar": "فيليه دجاج، ترياكي صوص، جبنة موزريلا، ذرة، خس، كبيس، مايونيز",
+    "en": "Chicken fillet, teriyaki sauce, mozzarella, corn, lettuce, pickles, mayonnaise"
+  },
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 160,
+  "id": "e80c9025-62ed-4980-8b17-8fb982ce4df4"
+}

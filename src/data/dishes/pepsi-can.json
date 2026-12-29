@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "بيبسي (تنك)",
+    "en": "Pepsi (can)"
+  },
+  "price": 100000,
+  "soldOut": false,
+  "category": "232145bd-d69a-41da-9371-d026a653b157",
+  "image": "photos-original/dish-pepsi-can.jpg",
+  "ingredients": {
+    "ar": "عادي أو دايت أو إكسترا فيز، اكتب اختيارك في الملاحظة",
+    "en": "Regular, diet or extra fizz: write your choice in the note"
+  },
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 650,
+  "id": "90c0b93d-8495-44b3-ade4-119a3ab4bfa8"
+}

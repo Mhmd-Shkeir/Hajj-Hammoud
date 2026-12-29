@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "فروج غاز",
+    "en": "Gas-grilled Chicken"
+  },
+  "price": 0,
+  "soldOut": false,
+  "category": "4a15bb8d-f60e-4ccb-b8f5-6ee0f5ac2d19",
+  "image": "photos-original/farrouj-whole.jpg",
+  "ingredients": {
+    "ar": "ثوم، كبيس، صوص حر",
+    "en": "Garlic, pickles, hot sauce"
+  },
+  "topSeller": false,
+  "dailyPrice": true,
+  "order": 460,
+  "id": "3c2aa0ed-6bc1-4ec2-bcaf-bc82995ffccc"
+}

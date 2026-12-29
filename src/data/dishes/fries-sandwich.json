@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "ساندويش بطاطا",
+    "en": "Fries Sandwich"
+  },
+  "price": 250000,
+  "soldOut": false,
+  "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
+  "image": "photos-original/sandwich-fries-side.jpg",
+  "ingredients": {
+    "ar": "بطاطا مقلية، ثوم، كبيس، سلطة ملفوف، كاتشب. بخبز عربي أو فرنجي",
+    "en": "Fries, garlic, pickles, coleslaw, ketchup. Arabic or French bread"
+  },
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 210,
+  "id": "f15b450d-8d55-41ec-b011-9abb58908ee6"
+}

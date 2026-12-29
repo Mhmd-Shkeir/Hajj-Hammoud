@@ -1,0 +1,14 @@
+{
+  "name": {
+    "ar": "صحن بطاطا مثلج وسط",
+    "en": "Frozen Fries Plate, Medium"
+  },
+  "price": 350000,
+  "soldOut": false,
+  "category": "c1b8f2c1-a152-4dbe-86d7-60d14d493684",
+  "image": "photos-original/dish-frozen-fries-plate-medium.jpg",
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 550,
+  "id": "12366415-c4da-4ed1-bcf4-40f1cf01a37c"
+}

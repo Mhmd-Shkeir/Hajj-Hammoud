@@ -1,0 +1,14 @@
+{
+  "name": {
+    "ar": "صحن بطاطا طبيعي كبير",
+    "en": "Fresh Fries Plate, Large"
+  },
+  "price": 400000,
+  "soldOut": false,
+  "category": "c1b8f2c1-a152-4dbe-86d7-60d14d493684",
+  "image": "photos-original/dish-fresh-fries-plate-large.jpg",
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 590,
+  "id": "ee02eedd-ad66-4f12-aa20-cfff8fc66511"
+}

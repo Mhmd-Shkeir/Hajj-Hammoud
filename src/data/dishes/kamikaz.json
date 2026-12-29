@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "وجبة كاميكاز",
+    "en": "Kamikaz"
+  },
+  "price": 620000,
+  "soldOut": false,
+  "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
+  "image": "photos-original/dish-kamikaz-2.jpg",
+  "ingredients": {
+    "ar": "صدر دجاج مقرمش اسكالوب، ثوم، مايونيز، جبنة بخبزة فرنجية مقطعة. سرفيس: كبيس، ثوم، بطاطا، سلطة مايونيز",
+    "en": "Crispy escalope, garlic, mayonnaise and cheese in sliced French bread. Served with pickles, garlic, fries, mayo salad"
+  },
+  "topSeller": true,
+  "dailyPrice": false,
+  "order": 340,
+  "id": "3de3763b-01e4-45bc-8918-c166043a0a14"
+}

@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "وجبة شاورما",
+    "en": "Shawarma Meal"
+  },
+  "price": 590000,
+  "soldOut": false,
+  "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
+  "image": "photos-original/dish-shawarma-meal.jpg",
+  "ingredients": {
+    "ar": "شاورما دجاج بخبزة مرقوق، بطاطا، ثوم، كبيس، صوص حر",
+    "en": "Chicken shawarma in markouk bread, fries, garlic, pickles, hot sauce"
+  },
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 360,
+  "id": "7844e910-9870-4218-ac4f-6fb6c2b94bab"
+}

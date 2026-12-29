@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "برغر دجاج",
+    "en": "Chicken Breast Burger"
+  },
+  "price": 480000,
+  "soldOut": false,
+  "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
+  "image": "photos-original/burger-chicken-breast-burger.jpg",
+  "ingredients": {
+    "ar": "صدر دجاج مشوي، ميكس جبنة تشدر وموزريلا، صوص كوكتيل، كبيس، تشيبس، خس",
+    "en": "Grilled chicken breast, cheddar and mozzarella, cocktail sauce, pickles, chips, lettuce"
+  },
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 30,
+  "id": "38869e35-b4a9-4e22-824b-a732fb6b5596"
+}

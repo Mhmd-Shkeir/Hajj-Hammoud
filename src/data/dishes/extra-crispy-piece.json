@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "قطعة كرسبي إضافية",
+    "en": "Extra Crispy Piece"
+  },
+  "price": 130000,
+  "soldOut": false,
+  "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
+  "image": "photos-original/dish-extra-crispy-piece.jpg",
+  "ingredients": {
+    "ar": "قطعة تضاف إلى وجبة الكرسبي",
+    "en": "One more piece with your crispy meal"
+  },
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 330,
+  "id": "4b6b8907-2e8f-4a71-b93e-d963cc88b7e9"
+}

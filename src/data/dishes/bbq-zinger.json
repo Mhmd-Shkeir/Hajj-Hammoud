@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "باربكيو زنجر",
+    "en": "BBQ Zinger"
+  },
+  "price": 470000,
+  "soldOut": false,
+  "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
+  "image": "photos-original/burger-bbq-zinger.jpg",
+  "ingredients": {
+    "ar": "صدر دجاج مقرمش، صوص باربكيو، جبنة تشدر، صوص كوكتيل، خس أيسبرغ، كبيس",
+    "en": "Crispy chicken breast, BBQ sauce, cheddar, cocktail sauce, iceberg lettuce, pickles"
+  },
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 80,
+  "id": "ae563557-e3df-495a-a7eb-cec140347a2a"
+}

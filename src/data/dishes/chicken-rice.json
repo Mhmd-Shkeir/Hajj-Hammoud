@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "دجاج مع رز",
+    "en": "Chicken Rice"
+  },
+  "price": 590000,
+  "soldOut": false,
+  "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
+  "image": "photos-original/dish-chicken-rice.jpg",
+  "ingredients": {
+    "ar": "دجاج فروج مشوي، ٢٥٠ غرام رز أصفر مدخن، صوص رز، ثوم، صوص حر",
+    "en": "Grilled chicken, 250 g smoked rice, rice sauce, garlic, hot sauce"
+  },
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 430,
+  "id": "e9121862-4edd-43c8-9788-e634805de184"
+}

@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "فيلادلفيا",
+    "en": "Philadelphia"
+  },
+  "price": 700000,
+  "soldOut": false,
+  "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
+  "image": "photos-original/sandwich-philadelphia-side.jpg",
+  "ingredients": {
+    "ar": "قطع لحمة، جبنة موزريلا، صوص كوكتيل، صوص أفوكا، بصل مشوي",
+    "en": "Beef pieces, mozzarella, cocktail sauce, avocado sauce, grilled onion"
+  },
+  "topSeller": true,
+  "dailyPrice": false,
+  "order": 220,
+  "id": "1c562655-075a-4514-a26e-6ca8347186ec"
+}

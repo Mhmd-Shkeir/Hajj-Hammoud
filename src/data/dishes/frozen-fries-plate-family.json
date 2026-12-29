@@ -1,0 +1,14 @@
+{
+  "name": {
+    "ar": "صحن بطاطا مثلج كبير عائلي",
+    "en": "Frozen Fries Plate, Family"
+  },
+  "price": 450000,
+  "soldOut": false,
+  "category": "c1b8f2c1-a152-4dbe-86d7-60d14d493684",
+  "image": "photos-original/dish-frozen-fries-plate-family.jpg",
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 560,
+  "id": "18421c46-4d17-4460-bd47-eb83dd43405e"
+}

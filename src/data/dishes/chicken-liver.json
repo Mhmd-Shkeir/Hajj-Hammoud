@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "سودة دجاج",
+    "en": "Chicken Liver"
+  },
+  "price": 300000,
+  "soldOut": false,
+  "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
+  "image": "photos-original/sandwich-chicken-liver-side.jpg",
+  "ingredients": {
+    "ar": "سودة، ثوم، كبيس، بندورة، نعنع، دبس رمان",
+    "en": "Chicken liver, garlic, pickles, tomato, mint, pomegranate molasses"
+  },
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 190,
+  "id": "b33e96c4-3aac-4aa9-aa73-e4507f7db930"
+}

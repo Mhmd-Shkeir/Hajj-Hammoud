@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "وجبة شاورما دوبل",
+    "en": "Double Shawarma Meal"
+  },
+  "price": 800000,
+  "soldOut": false,
+  "category": "c98dc7c2-6f64-432d-9a90-caab9c43cb9b",
+  "image": "photos-original/dish-shawarma-meal-x2-800.jpg",
+  "ingredients": {
+    "ar": "٢ شاورما دجاج بخبزة مرقوق، بطاطا، ثوم، كبيس، صوص حر",
+    "en": "Two chicken shawarma in markouk bread, fries, garlic, pickles, hot sauce"
+  },
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 370,
+  "id": "d7767ee0-39fc-476a-b626-7fdde4867576"
+}

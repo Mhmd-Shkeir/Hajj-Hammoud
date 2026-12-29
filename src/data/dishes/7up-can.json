@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "سفن أب (تنك)",
+    "en": "7Up (can)"
+  },
+  "price": 100000,
+  "soldOut": false,
+  "category": "232145bd-d69a-41da-9371-d026a653b157",
+  "image": "photos-original/dish-7up-can.jpg",
+  "ingredients": {
+    "ar": "عادي أو دايت، اكتب اختيارك في الملاحظة",
+    "en": "Regular or diet: write your choice in the note"
+  },
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 660,
+  "id": "70afedea-3f4f-41c1-82fe-5a9edb88f307"
+}

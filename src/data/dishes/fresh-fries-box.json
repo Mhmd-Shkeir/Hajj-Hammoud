@@ -1,0 +1,14 @@
+{
+  "name": {
+    "ar": "علبة بطاطا طبيعي",
+    "en": "Fresh Fries Box"
+  },
+  "price": 200000,
+  "soldOut": false,
+  "category": "c1b8f2c1-a152-4dbe-86d7-60d14d493684",
+  "image": "photos-original/dish-fresh-fries-box.jpg",
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 570,
+  "id": "66759bd4-34bc-499d-b427-9de6013142f6"
+}

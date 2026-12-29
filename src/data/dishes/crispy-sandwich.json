@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "ساندويش كرسبي",
+    "en": "Crispy Sandwich"
+  },
+  "price": 450000,
+  "soldOut": false,
+  "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
+  "image": "photos-original/sandwich-crispy-side.jpg",
+  "ingredients": {
+    "ar": "صدر دجاج مقطع، سلطة، مايونيز، كاتشب، ثوم، صوص كوكتيل",
+    "en": "Sliced chicken breast, slaw, mayonnaise, ketchup, garlic, cocktail sauce"
+  },
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 240,
+  "id": "fefac97f-20f2-416a-973f-dbdb35db43ac"
+}

@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "سفن أب (بلاستيك)",
+    "en": "7Up (bottle)"
+  },
+  "price": 70000,
+  "soldOut": false,
+  "category": "232145bd-d69a-41da-9371-d026a653b157",
+  "image": "photos-original/dish-7up-bottle.jpg",
+  "ingredients": {
+    "ar": "عادي أو دايت، اكتب اختيارك في الملاحظة",
+    "en": "Regular or diet: write your choice in the note"
+  },
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 690,
+  "id": "97e86780-523f-44bd-a94d-cdc509f5e96c"
+}

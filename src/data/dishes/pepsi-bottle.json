@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "بيبسي (بلاستيك)",
+    "en": "Pepsi (bottle)"
+  },
+  "price": 70000,
+  "soldOut": false,
+  "category": "232145bd-d69a-41da-9371-d026a653b157",
+  "image": "photos-original/dish-pepsi-bottle.jpg",
+  "ingredients": {
+    "ar": "عادي أو دايت أو إكسترا فيز، اكتب اختيارك في الملاحظة",
+    "en": "Regular, diet or extra fizz: write your choice in the note"
+  },
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 680,
+  "id": "c083f44d-08f0-4991-a8ee-d14c4338f4b5"
+}

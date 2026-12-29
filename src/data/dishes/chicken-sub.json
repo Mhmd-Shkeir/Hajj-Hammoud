@@ -1,0 +1,18 @@
+{
+  "name": {
+    "ar": "تشكن ساب",
+    "en": "Chicken Sub"
+  },
+  "price": 480000,
+  "soldOut": false,
+  "category": "3e73d254-b83f-4658-91ae-4fb540cba45b",
+  "image": "photos-original/sandwich-chicken-sub-side.jpg",
+  "ingredients": {
+    "ar": "فيليه دجاج، جبنة موزريلا، خس، كبيس، ذرة، مايونيز",
+    "en": "Chicken fillet, mozzarella, lettuce, pickles, corn, mayonnaise"
+  },
+  "topSeller": false,
+  "dailyPrice": false,
+  "order": 150,
+  "id": "a453f620-f09f-4729-bc6b-56c9283d56ac"
+}
