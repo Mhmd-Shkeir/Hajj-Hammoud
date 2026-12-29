@@ -1195,22 +1195,5 @@
     "topSeller": false,
     "dailyPrice": false,
     "id": "12bbd9c2-cfdf-4db6-a656-77598735f62d"
-  },
-  {
-    "name": {
-      "ar": "برغر",
-      "en": "Burger"
-    },
-    "price": 600000,
-    "soldOut": false,
-    "image": "photos-original/burger-bbq-zinger.jpg",
-    "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
-    "topSeller": false,
-    "dailyPrice": false,
-    "ingredients": {
-      "ar": "لحمة",
-      "en": "Meat"
-    },
-    "id": "46ecdb62-0765-48ee-b491-12a6d98a150b"
   }
 ]
