@@ -1,4 +1,4 @@
-/* Layout and colours. The red and black details are in theme.css. */
+/* Layout and colours. The pages' white tops are in theme.css. */
 
 /* The logo's red, a little deeper so white text reads well, and its gold. */
 :root {
@@ -1282,7 +1282,7 @@ em[role='alert'] {
   color: var(--muted);
 }
 
-/* The bag in the logo's gold on black, like the top bar. */
+/* The bag in the logo's gold on black. */
 .empty-mark {
   display: grid;
   place-items: center;

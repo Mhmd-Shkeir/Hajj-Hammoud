@@ -43,7 +43,7 @@ const card = `<!doctype html><html dir="rtl"><style>${fonts}
 @page { size: 105mm 148mm; margin: 0 }
 * { margin: 0; box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact }
 body { width: 105mm; height: 148mm; overflow: hidden; display: flex; flex-direction: column; align-items: center; background: #f8f4ec; color: #221d1b; font-family: Plex; text-align: center }
-header { width: 100%; height: 47mm; display: grid; place-items: center; background: #000; border-bottom: 1.6mm solid #c92a45 }
+header { width: 100%; height: 47mm; display: grid; place-items: center; background: #fff; border-bottom: 1.6mm solid #c92a45 }
 header img { width: 62mm }
 h1 { margin-top: 7mm; font-size: 7.4mm; line-height: 1.35; font-weight: 700 }
 h2 { direction: ltr; font-size: 4.2mm; font-weight: 400; color: #6a615b }
