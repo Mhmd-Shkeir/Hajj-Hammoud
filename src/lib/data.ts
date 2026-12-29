@@ -58,7 +58,10 @@ export const restaurant: Restaurant = {
   deliveryFee: (restaurantJson as Partial<Restaurant>).deliveryFee ?? null,
 }
 
-// A dish without a price is not shown yet, so nobody can order it for nothing, unless it is
+/** Below this, thousands were left off: 590 typed for 590,000. */
+const MIN_PRICE = 1000
+
+// A dish without a full price is not shown yet, so nobody can order it for next to nothing, unless it is
 // marked as priced by the day. One switched to sold out is left out until it is switched back:
 // with that go its offer, and its line in an order saved on a customer's phone.
 type SavedItem = Partial<Item> & { soldOut?: boolean }
@@ -80,7 +83,7 @@ const dishes: Item[] = (savedDishes as SavedItem[])
     topSeller: item.topSeller === true,
     dailyPrice: item.dailyPrice === true,
   }))
-  .filter((item) => item.dailyPrice || item.price > 0)
+  .filter((item) => item.dailyPrice || item.price >= MIN_PRICE)
 
 export const strings: Record<Lang, Record<StringKey, string>> = stringsJson
 

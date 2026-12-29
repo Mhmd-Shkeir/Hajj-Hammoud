@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { emptyCopied, fillEnglish } from './translate.mjs'
+import { emptyCopied, fillEnglish, renewCopiedIds } from './translate.mjs'
 
 const offline = async () => {
   throw new Error('offline')
@@ -30,12 +30,26 @@ test("the menu's own wording wins over the word list once it is used twice", asy
 })
 
 test('a duplicated dish drops the English it was copied with, unless its Arabic is the same', () => {
-  const entry = (file, ar, en) => ({ id: `${file} name`, file, text: { ar, en }, name: true })
+  const entry = (file, ar, en, order = 20) => ({ id: `${file} name`, file, row: { id: file, order }, text: { ar, en }, name: true })
   const original = entry('classic-burger.json', 'كلاسيك برغر', 'Classic Burger')
   const changed = entry('20270101-120000.json', 'برغر حار', 'Classic Burger')
   const same = entry('20270101-130000.json', 'كلاسيك برغر', 'Classic Burger')
-  emptyCopied([original, changed, same], {})
-  assert.deepEqual([original, changed, same].map(({ text }) => text.en), ['Classic Burger', '', 'Classic Burger'])
+  // Not a copy: typed by a person on a new dish, which has no place in the menu yet.
+  const typed = entry('20270101-140000.json', 'برغر جديد', 'Classic Burger', null)
+  const all = [original, changed, same, typed]
+  emptyCopied(all, {})
+  assert.deepEqual(all.map(({ text }) => text.en), ['Classic Burger', '', 'Classic Burger', 'Classic Burger'])
+})
+
+test('a copy gets an id of its own, and the original keeps its', () => {
+  const files = [
+    { file: '20270101-120000.json', dish: { id: 'x' } },
+    { file: 'zinger.json', dish: { id: 'x' } },
+    { file: 'water.json', dish: { id: 'y' } },
+  ]
+  assert.deepEqual(renewCopiedIds(files), ['20270101-120000.json'])
+  assert.notEqual(files[0].dish.id, 'x')
+  assert.deepEqual([files[1].dish.id, files[2].dish.id], ['x', 'y'])
 })
 
 test('a comma inside a number is not a separator', async () => {

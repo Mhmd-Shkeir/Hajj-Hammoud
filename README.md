@@ -57,11 +57,24 @@ files only, in the `hajj-hamoud` organization). The older address,
 https://mhmd-shkeir.github.io/Hajj-Hammoud/, only forwards there: it is
 `scripts/old-link.html`, served from this repository's `gh-pages` branch.
 
+Cloudflare Pages copies that repository to https://hajj-hamoud.pages.dev after every publish (project
+`hajj-hamoud`, no build step). The printed QR code opens this address. Its updates come through
+GitHub: without it the copy stays online but stops changing.
+
 If publishing on GitHub fails, publish from this computer instead. It refuses while GitHub has
 saves from the admin form that this computer does not:
 
 ```powershell
 npm run deploy
+```
+
+## Printed card
+
+`print/table-card-a6.pdf` is the table card and `print/qr-code.png` the code alone. If the address
+changes, change it in `scripts/make-card.mjs`, then:
+
+```powershell
+npm run card
 ```
 
 ## Photos

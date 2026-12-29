@@ -3,7 +3,7 @@
     "ar": "٢ فروج غاز مع رز و بطاطا",
     "en": "2 Gas-grilled Chickens with Rice and Fries"
   },
-  "price": 0,
+  "price": null,
   "soldOut": false,
   "category": "4a15bb8d-f60e-4ccb-b8f5-6ee0f5ac2d19",
   "image": "photos-original/farrouj-two.jpg",

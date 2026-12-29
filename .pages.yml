@@ -42,9 +42,10 @@ content:
             type: string
       - name: price
         label: السعر (ل.ل.)
-        description: الرقم كاملاً بدون فواصل، مثلاً 590000. بدون سعر لا يظهر الطبق في الموقع.
+        description: الرقم كاملاً بدون فواصل، مثلاً 590000 وليس 590. بدون سعر لا يظهر الطبق في الموقع.
         type: number
-        options: { min: 0 }
+        # Catches 590 typed for 590000. The site leaves such a dish out too (MIN_PRICE in src/lib/data.ts).
+        options: { min: 1000 }
       - name: soldOut
         label: خلص - غير متوفر الآن
         description: شغّله ليختفي الطبق من الموقع، وأطفئه ليرجع.

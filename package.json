@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "photos": "node scripts/make-photos.mjs",
+    "card": "node scripts/make-card.mjs",
     "test": "node --test scripts/translate.test.mjs scripts/arrange.test.mjs && playwright test",
     "deploy": "node scripts/make-photos.mjs --missing && npm run build && node scripts/check-site.mjs && node scripts/deploy.mjs"
   },

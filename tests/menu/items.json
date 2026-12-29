@@ -1350,5 +1350,23 @@
       "en": "Grilled beef patty, coleslaw, ketchup, mustard, fries"
     },
     "soldOut": true
+  },
+  {
+    "id": "short-price",
+    "name": {
+      "ar": "سعر ناقص",
+      "en": "Short price"
+    },
+    "price": 590,
+    "category": "7ac9e23a-a6ec-4b17-8e86-f9b5549cc2b9",
+    "image": "photos-original/burger-lebanese-burger.jpg",
+    "description": {
+      "ar": "",
+      "en": ""
+    },
+    "ingredients": {
+      "ar": "قطعة لحمة مشوية، سلطة ملفوف، كاتشب، خردل، بطاطا",
+      "en": "Grilled beef patty, coleslaw, ketchup, mustard, fries"
+    }
   }
 ]

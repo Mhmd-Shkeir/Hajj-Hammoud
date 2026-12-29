@@ -4,6 +4,7 @@
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { chromium } from '@playwright/test'
+import { readDishes } from './dishes.mjs'
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp' }
 const restaurant = JSON.parse(await readFile('src/data/restaurant.json', 'utf8'))
@@ -30,6 +31,10 @@ const dishes = await page
   .waitFor({ timeout: 15000 })
   .then(() => page.locator('.card').count(), () => 0)
 await browser.close()
+
+for (const { file, dish } of readDishes())
+  if (!dish.soldOut && !dish.dailyPrice && !(dish.price >= 1000))
+    console.log(`::warning file=${file}::"${dish.name?.ar}" is not on the site: its price is ${dish.price || 'empty'}.`)
 
 if (dishes === 0) problems.push('The menu shows no dishes.')
 if (!/^\d{8,15}$/.test(restaurant.whatsappNumber ?? ''))

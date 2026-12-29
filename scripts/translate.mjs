@@ -9,6 +9,7 @@
 // auto-english.json remembers which is which.
 // Usage:  node scripts/translate.mjs
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { randomUUID } from 'node:crypto'
 import { pathToFileURL } from 'node:url'
 import { readDishes } from './dishes.mjs'
 
@@ -56,9 +57,32 @@ async function ask(phrase) {
   return english === english.toUpperCase() ? english.toLowerCase() : lower(english)
 }
 
+const isCopy = (dish, other) => (dish.id && dish.id === other.id) || (dish.order != null && dish.order === other.order)
+
+/**
+ * Gives a copy that kept its original's id one of its own. Orders go by id, so without this the copy
+ * would stand in for the original in customers' saved orders once the original is deleted.
+ * @param files [{ file, dish }], changed in place
+ * @returns the files that changed
+ */
+export function renewCopiedIds(files) {
+  const taken = new Set()
+  const changed = []
+  const added = ({ file }) => Number(/\d{8}-\d{6}/.test(file))
+  for (const entry of [...files].sort((a, b) => added(a) - added(b) || a.file.localeCompare(b.file))) {
+    if (entry.dish.id && taken.has(entry.dish.id)) {
+      entry.dish.id = randomUUID()
+      changed.push(entry.file)
+    }
+    taken.add(entry.dish.id)
+  }
+  return changed
+}
+
 /**
  * A dish made with Duplicate starts with the original's English. Once its Arabic is changed, that
- * English is emptied, to be filled in again. Only dishes added in the form (named by date) can be copies.
+ * English is emptied, to be filled in again. A copy is a dish added in the form (named by date) that
+ * still has its original's id or place in the menu; a dish made with New has neither.
  */
 export function emptyCopied(entries, made) {
   const field = (entry) => entry.id.split(' ').pop()
@@ -67,6 +91,7 @@ export function emptyCopied(entries, made) {
     const original = entries.find(
       (other) =>
         other.file !== entry.file &&
+        isCopy(entry.row, other.row) &&
         field(other) === field(entry) &&
         clean(other.text.en) === clean(entry.text.en) &&
         clean(other.text.ar) !== clean(entry.text.ar),
@@ -130,7 +155,8 @@ async function main() {
   const made = existsSync(madeFile) ? JSON.parse(readFileSync(madeFile, 'utf8')) : {}
   const save = (file, data) => writeFileSync(file, `${JSON.stringify(data, null, 2)}\n`)
 
-  const files = readDishes().map(({ file, dish }) => ({ file, data: dish, rows: [dish] }))
+  const dishes = readDishes()
+  const files = dishes.map(({ file, dish }) => ({ file, data: dish, rows: [dish] }))
   for (const file of ['src/data/categories.json', 'src/data/offers.json']) {
     const data = JSON.parse(readFileSync(file, 'utf8'))
     files.push({ file, data, rows: data })
@@ -139,15 +165,16 @@ async function main() {
     rows.flatMap((row) =>
       ['name', 'title', 'ingredients', 'description', 'text']
         .filter((field) => clean(row[field]?.ar))
-        .map((field) => ({ id: `${file.includes('/dishes/') ? file.split('/').pop() : row.id || file} ${field}`, file, text: row[field], name: field === 'name' || field === 'title' })),
+        .map((field) => ({ id: `${file.includes('/dishes/') ? file.split('/').pop() : row.id || file} ${field}`, file, row, text: row[field], name: field === 'name' || field === 'title' })),
     ),
   )
   const saved = new Map(entries.map((entry) => [entry, entry.text.en]))
   emptyCopied(entries, made)
   const { failed } = await fillEnglish(entries, made)
+  const renewed = renewCopiedIds(dishes)
   const changed = entries.filter((entry) => entry.text.en !== saved.get(entry) && (entry.text.en || saved.get(entry)))
 
-  const touched = new Set(changed.map((entry) => entry.file))
+  const touched = new Set([...renewed, ...changed.map((entry) => entry.file)])
   for (const { file, data } of files) if (touched.has(file)) save(file, data)
   // Forget dishes that were deleted.
   const present = new Set(entries.map((entry) => entry.id))

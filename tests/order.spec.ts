@@ -280,3 +280,9 @@ test('a dish that left the menu is named, not dropped in silence', async ({ page
   await page.reload()
   await expect(notice.locator('strong')).toHaveText('طبق نافد')
 })
+
+test('a price typed without its thousands keeps the dish off the menu', async ({ page }) => {
+  await page.goto('/#menu')
+  await expect(page.locator('.card').first()).toBeVisible()
+  await expect(page.locator('[data-item="short-price"]')).toHaveCount(0)
+})
